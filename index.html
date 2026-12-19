@@ -748,32 +748,69 @@ function engine(){
   const nav=cash+mv;list.forEach(p=>p.w=nav>0?p.mv/nav:0);
   return{pos:list,open:list.filter(p=>p.qty>0).sort((a,b)=>b.mv-a.mv),closed,cash,mv,nav,contrib,income,costs,pnl:nav-contrib};
 }
+/* Historial diario estimado: se rehace con las operaciones, los flujos y los precios conocidos de cada activo
+   (precio de cada operación, precios guardados en los cierres y último precio anotado), interpolando entre ellos. */
+const mkMark=(t,price,fx)=>{const h=Object.entries({...(S.marks[t]?.h||{}),[today()]:Math.round(price*fx*1e6)/1e6}).sort((a,b)=>a[0].localeCompare(b[0])).slice(-400);return {price,fx,date:today(),h:Object.fromEntries(h),updatedAt:new Date().toISOString()}};
+let HC=null;
+function hist(){const k=[S.trades,S.flows,S.navs,S.marks,today()];if(HC&&HC.k.every((x,i)=>x===k[i]))return HC.v;
+ const tr=S.trades.filter(t=>!t.void&&t.date).slice().sort((a,b)=>(a.date+(a.createdAt||'')).localeCompare(b.date+(b.createdAt||''))),fl=S.flows.filter(f=>f.date).slice().sort((a,b)=>a.date.localeCompare(b.date));
+ const first=[tr[0]?.date,fl[0]?.date].filter(Boolean).sort()[0],out=[];
+ if(first&&first<=today()){
+  const ob={},add=(t,d,v)=>{if(t&&d&&v>0)(ob[t]||(ob[t]=new Map())).set(d,v)};
+  tr.forEach(t=>add(t.ticker,t.date,num(t.price)*(num(t.fx)||1)));
+  S.navs.forEach(n=>Object.entries(n.px||{}).forEach(([t,v])=>add(t,n.date,num(v))));
+  Object.entries(S.marks).forEach(([t,m])=>{Object.entries(m.h||{}).forEach(([d,v])=>add(t,d,num(v)));add(t,m.date||today(),num(m.price)*(num(m.fx)||1))});
+  const OB={};for(const [t,m] of Object.entries(ob))OB[t]=[...m.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([d,v])=>[pd(d).getTime(),v]);
+  const px=(t,x)=>{const o=OB[t];if(!o)return 0;if(x<=o[0][0])return o[0][1];const z=o[o.length-1];if(x>=z[0])return z[1];let i=1;while(o[i][0]<x)i++;const [x0,v0]=o[i-1],[x1,v1]=o[i];return v0+(v1-v0)*(x-x0)/(x1-x0)};
+  const d=pd(first);d.setDate(d.getDate()-1);out.push({date:ymd(d),nav:0,origin:true});d.setDate(d.getDate()+1);
+  const q={},end=pd(today()),e0=OB.EUNL?OB.EUNL[0][0]:null;let cash=0,ti=0,fi=0;
+  for(;d<=end;d.setDate(d.getDate()+1)){const ds=ymd(d),x=d.getTime();
+   while(ti<tr.length&&tr[ti].date<=ds){const t=tr[ti++],n=num(t.qty),v=n*num(t.price)*(num(t.fx)||1),fee=num(t.fees);
+    if(t.side==='BUY'){q[t.ticker]=(q[t.ticker]||0)+n;cash-=v+fee}else{q[t.ticker]=Math.max(0,(q[t.ticker]||0)-n);cash+=v-fee}}
+   while(fi<fl.length&&fl[fi].date<=ds){const f=fl[fi++],a=num(f.amount);cash+=['deposit','dividend','interest'].includes(f.type)?a:-a}
+   let mv=0;for(const t in q)if(q[t]>1e-12)mv+=q[t]*px(t,x);
+   out.push({date:ds,nav:cash+mv,b:e0!=null&&x>=e0?px('EUNL',x):null})}}
+ HC={k,v:out};return out}
 function perf(nowNav){
-  const n=S.navs.slice().sort((a,b)=>a.date.localeCompare(b.date));
-  const pts=n.map(x=>({date:x.date,nav:num(x.nav),bench:num(x.bench)||null,live:false}));
-  const fd=S.flows.map(f=>f.date).filter(Boolean).sort()[0];
-  if(fd&&(!pts.length||fd<=pts[0].date)){const d=pd(fd);d.setDate(d.getDate()-1);pts.unshift({date:ymd(d),nav:0,bench:null,live:false,origin:true})}
-  if(!pts.length||pts[pts.length-1].date<today())pts.push({date:today(),nav:nowNav,bench:S.marks.EUNL?num(S.marks.EUNL.price):null,live:true});
-  const ext=f=>f.type==='deposit'?num(f.amount):f.type==='withdrawal'?-num(f.amount):0;
-  let idx=100,peak=100,mdd=0,b0=null;const rows=[],rets=[];
-  pts.forEach((p,i)=>{
-    const prev=i?pts[i-1]:null;
-    const F=S.flows.filter(f=>(prev?f.date>prev.date:true)&&f.date<=p.date).reduce((s,f)=>s+ext(f),0);
-    let r=null,br=null;
-    if(prev){const base=prev.nav+F;r=base>0?(p.nav-prev.nav-F)/base:0;idx*=1+r;rets.push(r);if(p.bench&&prev.bench)br=p.bench/prev.bench-1}
-    if(p.bench&&b0===null)b0=p.bench;
+  const H=hist(),off=new Map(S.navs.map(n=>[n.date,n])),seen=new Set(),daily=H.length>1;let pts;
+  if(daily){
+   pts=H.map(h=>{seen.add(h.date);const o=off.get(h.date);return o?{date:h.date,nav:num(o.nav),bench:num(o.bench)||h.b||null,official:true,e:h.nav}:{date:h.date,nav:h.nav,bench:h.b||null,est:!h.origin,origin:!!h.origin}});
+   S.navs.forEach(n=>{if(!seen.has(n.date))pts.push({date:n.date,nav:num(n.nav),bench:num(n.bench)||null,official:true})});
+   pts.sort((a,b)=>a.date.localeCompare(b.date));
+   const z=pts[pts.length-1];if(z.date===today()&&!z.official)Object.assign(z,{nav:z.nav,e:z.nav,live:true,est:false,bench:S.marks.EUNL?num(S.marks.EUNL.price):z.bench});
+   // la estimación pasa por cada cierre oficial y por el valor de hoy: se reparte la diferencia entre anclas
+   const A=pts.filter(p=>p.official||p.origin||p.live).map(p=>[pd(p.date).getTime(),p.live?nowNav-p.e:p.official&&p.e!=null?p.nav-p.e:0]);
+   if(A.length>1){let j=0;pts.forEach(p=>{if(!p.est)return;const x=pd(p.date).getTime();while(j<A.length-2&&A[j+1][0]<x)j++;const [x0,r0]=A[j],[x1,r1]=A[j+1];p.nav+=x1>x0?r0+(r1-r0)*Math.min(1,Math.max(0,(x-x0)/(x1-x0))):r0})}
+   if(z.live)z.nav=nowNav;
+  }else{
+   pts=S.navs.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(x=>({date:x.date,nav:num(x.nav),bench:num(x.bench)||null,official:true}));
+   const fd=S.flows.map(f=>f.date).filter(Boolean).sort()[0];
+   if(fd&&(!pts.length||fd<=pts[0].date)){const d=pd(fd);d.setDate(d.getDate()-1);pts.unshift({date:ymd(d),nav:0,bench:null,origin:true})}
+   if(!pts.length||pts[pts.length-1].date<today())pts.push({date:today(),nav:nowNav,bench:S.marks.EUNL?num(S.marks.EUNL.price):null,live:true});
+  }
+  const fl=S.flows.filter(f=>f.date).slice().sort((a,b)=>a.date.localeCompare(b.date)),ext=f=>f.type==='deposit'?num(f.amount):f.type==='withdrawal'?-num(f.amount):0;
+  let idx=100,peak=100,mdd=0,b0=null,bi=null,fi=0,cf=0;const rows=[];
+  pts.forEach((p,i)=>{let F=0;while(fi<fl.length&&fl[fi].date<=p.date)F+=ext(fl[fi++]);cf+=F;
+    const prev=i?pts[i-1]:null;let r=null,br=null;
+    if(prev){const base=prev.nav+F;r=base>0?(p.nav-prev.nav-F)/base:0;idx*=1+r;if(p.bench&&prev.bench)br=p.bench/prev.bench-1}
+    if(p.bench&&b0===null){b0=p.bench;bi=idx}
     peak=Math.max(peak,idx);mdd=Math.min(mdd,idx/peak-1);
-    rows.push({...p,flow:F,r,br,idx,bidx:p.bench&&b0?p.bench/b0*100:null});
+    rows.push({...p,flow:F,cf,r,br,idx,bidx:p.bench&&b0?p.bench/b0*bi:null});
   });
-  const span=pts.length>1?days(pts[0].date,pts[pts.length-1].date):0;
+  const span=rows.length>1?days(rows[0].date,rows[rows.length-1].date):0;
   const tot=idx/100-1,ann=span>=365?(1+tot)**(365/span)-1:null;
   const brows=rows.filter(r=>r.bidx!=null);
-  let btot=null;if(brows.length>1){const a=brows[0],z=brows[brows.length-1];btot=z.bidx/a.bidx-1}
-  let atot=null;if(brows.length>1){const a=brows[0],z=brows[brows.length-1];atot=z.idx/a.idx-1}
+  let btot=null,atot=null;if(brows.length>1){const a=brows[0],z=brows[brows.length-1];btot=z.bidx/a.bidx-1;atot=z.idx/a.idx-1}
+  // volatilidad y Sharpe: rentabilidades mensuales (semanales si el historial es corto), no diarias interpoladas
+  // volatilidad y Sharpe: solo con valoraciones reales (cierres de periodo), nunca con precios interpolados
+  const smp=rows.filter(r=>r.official||r.origin||r.live),rets=smp.slice(1).map((r,i)=>r.idx/smp[i].idx-1),sspan=smp.length>1?days(smp[0].date,smp[smp.length-1].date):0;
   let vol=null,sharpe=null;
-  if(rets.length>=3){const m=rets.reduce((a,b)=>a+b,0)/rets.length;const sd=Math.sqrt(rets.reduce((a,b)=>a+(b-m)**2,0)/(rets.length-1));const per=span/rets.length||30;vol=sd*Math.sqrt(365/per);
+  if(rets.length>=3){const m=rets.reduce((a,b)=>a+b,0)/rets.length;const sd=Math.sqrt(rets.reduce((a,b)=>a+(b-m)**2,0)/(rets.length-1));const per=sspan/rets.length||30;vol=sd*Math.sqrt(365/per);
     const a=ann??((1+tot)**(365/Math.max(span,1))-1);sharpe=vol>0?(a-num(S.settings.rf??2)/100)/vol:null}
-  return{rows,tot,ann,btot,alpha:btot==null?null:atot-btot,mdd,vol,sharpe,span,start:pts[0]?.date};
+  // tabla por periodos: cierres oficiales, fin de cada mes estimado, origen y hoy
+  const tb=daily?rows.filter((r,i)=>{const nx=rows[i+1];return r.origin||r.official||r.live||!nx||nx.date.slice(0,7)!==r.date.slice(0,7)}):rows;
+  const table=tb.map((r,i)=>{const p=tb[i-1];return {...r,flow:p?r.cf-p.cf:r.flow,r:p?r.idx/p.idx-1:null,br:p&&r.bidx!=null&&p.bidx!=null?r.bidx/p.bidx-1:null}});
+  return{rows,table,tot,ann,btot,alpha:btot==null?null:atot-btot,mdd,vol,sharpe,span,start:pts[0]?.date,est:rows.some(r=>r.est)};
 }
 const noMemo=p=>!p.memo||!p.memo.thesis||!p.memo.exit;
 
@@ -795,8 +832,8 @@ function drawCharts(){
   if(tr){trChart(svg,id,pts,h);continue}
   const W=svg.clientWidth||600,H=h,L=mini?4:40,R=mini?4:12,T=14,B=mini?22:26;
   const t0=pd(pts[0].date),t1=pd(pts[pts.length-1].date),sp=(t1-t0)||1;
-  const base=pts[0].idx,bb=pts.find(r=>r.bidx!=null)?.bidx;
-  const a=pts.map(r=>({d:r.date,v:r.idx/base*100,b:r.bidx!=null&&bb?r.bidx/bb*100:null,nav:r.nav}));
+  const base=pts[0].idx,bj=pts.findIndex(r=>r.bidx!=null),bb=bj<0?null:pts[bj].bidx,bs=bj<0?100:pts[bj].idx/base*100;
+  const a=pts.map(r=>({d:r.date,v:r.idx/base*100,b:r.bidx!=null&&bb?r.bidx/bb*bs:null,nav:r.nav}));
   const vs=a.flatMap(r=>[r.v,r.b].filter(x=>x!=null));let lo=Math.min(...vs),hi=Math.max(...vs);const pad=(hi-lo)*.15||1;lo-=pad;hi+=pad;
   const X=d=>L+(pd(d)-t0)/sp*(W-L-R),Y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
   const cs=getComputedStyle(document.body),ac=dark?'#ffffff':cs.color||'#000',gl=dark?'#ffffff14':cs.getPropertyValue('--ln').includes('(')?'#8883':cs.getPropertyValue('--ln');
@@ -934,12 +971,12 @@ V.capital=()=>{const e=engine();const f=S.flows.slice().sort((a,b)=>b.date.local
  <div class="card s12">${f.length?`<div class="tw"><table><thead><tr><th>Fecha</th><th class="l">Tipo</th><th class="l">Detalle</th><th>Importe</th><th></th></tr></thead><tbody>${f.map(x=>`<tr><td>${fdate(x.date)}</td><td class="l"><span class="pill ${neg(x)?'r':'g'}">${L[x.type]||esc(x.type)}</span></td><td class="l">${esc([x.ticker,x.note].filter(Boolean).join(' · '))}</td><td class="${sg(x)<0?'dn':'up'}">${sg(x)<0?'−':'+'}${EUR(Math.abs(num(x.amount)))}</td><td><button class="btn sm gh" data-act="delflow" data-id="${esc(x.id)}">Borrar</button></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">${IC.cash}<b>Empieza por aquí</b>Registra tu aportación inicial de capital.</div>`}</div></div>`};
 
 V.rendimiento=()=>{const e=engine(),pf=perf(e.nav);
- return `<div class="ph"><div><h1>Rendimiento</h1><p>Rentabilidad ponderada en el tiempo, encadenando tus cierres de periodo, frente al índice de referencia.</p></div><div class="btns"><button class="btn p" data-act="nav">${IC.flag}Cerrar periodo</button></div></div>
- <div class="grid">${kpi('Rentabilidad acumulada',P(pf.tot),C(pf.tot))}${kpi('Anualizada',pf.ann==null?'—':P(pf.ann),C(pf.ann),pf.ann==null?'Disponible a partir de 1 año':'')}${kpi('Frente al índice',pf.alpha==null?'—':P(pf.alpha),C(pf.alpha),pf.btot==null?'Anota el nivel del índice en cada cierre':'Índice '+P(pf.btot))}${kpi('Máxima caída',P(pf.mdd),pf.mdd<0?'dn':'')}
- ${kpi('Volatilidad anual',pf.vol==null?'—':E(pf.vol*100,1)+' %','',pf.vol==null?'A partir de 3 cierres':'')}${kpi('Ratio de Sharpe',pf.sharpe==null?'—':E(pf.sharpe,2),'',`Tipo sin riesgo ${E(num(S.settings.rf??2),1)} %`)}${kpi('Días de historial',pf.span)}${kpi('Cierres registrados',S.navs.length)}
+ return `<div class="ph"><div><h1>Rendimiento</h1><p>${pf.est?'Historial estimado día a día con los precios de tus operaciones y los últimos precios que has anotado. Cada cierre de periodo lo fija como oficial.':'Rentabilidad ponderada en el tiempo, encadenando tus cierres de periodo, frente al índice de referencia.'}</p></div><div class="btns"><button class="btn p" data-act="nav">${IC.flag}Cerrar periodo</button></div></div>
+ <div class="grid">${kpi('Rentabilidad acumulada',P(pf.tot),C(pf.tot))}${kpi('Anualizada',pf.ann==null?'—':P(pf.ann),C(pf.ann),pf.ann==null?'Disponible a partir de 1 año':'')}${kpi('Frente al índice',pf.alpha==null?'—':P(pf.alpha),C(pf.alpha),pf.btot==null?'Anota el nivel del índice en cada cierre':'Índice '+P(pf.btot))}${kpi('Máxima caída',P(pf.mdd),pf.mdd<0?'dn':'',pf.est?'Estimada con tus precios':'')}
+ ${kpi('Volatilidad anual',pf.vol==null?'—':E(pf.vol*100,1)+' %','',pf.vol==null?`Con 3 cierres de periodo (llevas ${S.navs.length})`:'Con tus cierres de periodo')}${kpi('Ratio de Sharpe',pf.sharpe==null?'—':E(pf.sharpe,2),'',pf.sharpe==null?'Con 3 cierres de periodo':`Tipo sin riesgo ${E(num(S.settings.rf??2),1)} %`)}${kpi('Días de historial',pf.span)}${kpi('Cierres registrados',S.navs.length)}
  <div class="card s12"><div class="hd"><div><h2>Evolución base 100</h2><p>AMS frente a ${esc(S.settings.bench||'MSCI World (EUNL)')}</p></div>${rangeSeg()}</div>${area('chPerf',pf.rows,false)}</div>
- <div class="card s12"><div class="hd"><div><h2>Cierres de periodo</h2><p>Rentabilidad de cada periodo descontando las aportaciones</p></div></div><div class="tw"><table><thead><tr><th>Fecha</th><th>Valor liquidativo</th><th>Flujos netos</th><th>AMS</th><th>Índice</th><th>Diferencia</th><th>Base 100</th><th></th></tr></thead><tbody>
- ${pf.rows.slice().reverse().map(r=>`<tr><td>${fdate(r.date)} ${r.live?'<span class="pill g">En vivo</span>':''}${r.origin?'<span class="pill">Origen</span>':''}</td><td>${EUR(r.nav)}</td><td>${EUR(r.flow)}</td><td class="${C(r.r)}">${r.r==null?'—':P(r.r)}</td><td class="${C(r.br)}">${P(r.br)}</td><td class="${C((r.r??0)-(r.br??0))}">${r.r==null||r.br==null?'—':P(r.r-r.br)}</td><td>${E(r.idx,1)}</td><td>${r.live||r.origin?'':`<button class="btn sm gh" data-act="delnav" data-id="${esc(r.date)}">Borrar</button>`}</td></tr>`).join('')}
+ <div class="card s12"><div class="hd"><div><h2>Evolución por periodos</h2><p>Cierres oficiales y, donde no los hay, estimación a fin de mes. Rentabilidad descontando aportaciones.</p></div></div><div class="tw"><table><thead><tr><th>Fecha</th><th>Valor liquidativo</th><th>Flujos netos</th><th>AMS</th><th>Índice</th><th>Diferencia</th><th>Base 100</th><th></th></tr></thead><tbody>
+ ${pf.table.slice().reverse().map(r=>`<tr><td>${fdate(r.date)} ${r.live?'<span class="pill g">En vivo</span>':''}${r.origin?'<span class="pill">Origen</span>':''}${r.official?'<span class="pill">Cierre</span>':''}${r.est?'<span class="pill w">Estimado</span>':''}</td><td>${EUR(r.nav)}</td><td>${EUR(r.flow)}</td><td class="${C(r.r)}">${r.r==null?'—':P(r.r)}</td><td class="${C(r.br)}">${P(r.br)}</td><td class="${C((r.r??0)-(r.br??0))}">${r.r==null||r.br==null?'—':P(r.r-r.br)}</td><td>${E(r.idx,1)}</td><td>${r.official?`<button class="btn sm gh" data-act="delnav" data-id="${esc(r.date)}">Borrar</button>`:''}</td></tr>`).join('')}
  </tbody></table></div></div></div>`};
 
 function expo(e,key){const m={};e.open.forEach(p=>{const k=p[key]||'—';m[k]=(m[k]||0)+p.mv});m[key==='ccy'?'EUR':'Liquidez']=(m[key==='ccy'?'EUR':'Liquidez']||0)+Math.max(0,e.cash);
@@ -1268,7 +1305,7 @@ function openPrices(){const e=engine();const list=e.open.map(p=>({t:p.ticker,n:p
 $('pxRows').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.matches('input')){ev.preventDefault();const all=[...$('pxRows').querySelectorAll('input')],i=all.indexOf(ev.target);if(all[i+1])all[i+1].focus();else $('fPrices').requestSubmit()}});
 async function savePrices(){const e=engine();let n=0;
  for(const i of $('pxRows').querySelectorAll('input')){if(i.value==='')continue;const t=i.dataset.t,p=e.pos.find(x=>x.ticker===t);
-  const d={price:num(i.value),fx:p?p.fx:1,date:today(),updatedAt:new Date().toISOString()};await put('marks',t,d);S.marks[t]={...d,id:t};n++}
+  const d=mkMark(t,num(i.value),p?p.fx:1);await put('marks',t,d);S.marks[t]={...d,id:t};n++}
  return n}
 $('fPrices').addEventListener('submit',async ev=>{ev.preventDefault();try{const n=await savePrices();$('dPrices').close();toast(n?n+' precios actualizados':'Sin cambios')}catch{}});
 $('pxNav').addEventListener('click',async()=>{try{await savePrices();$('dPrices').close();setTimeout(()=>ACT.nav(),150)}catch{}});
@@ -1289,8 +1326,8 @@ $('fFlow').addEventListener('submit',async ev=>{ev.preventDefault();const a=num(
  try{await put('flows',uid(),d);$('dFlow').close();toast('Movimiento registrado')}catch{}});
 let markT=null;
 $('fMark').addEventListener('submit',async ev=>{ev.preventDefault();const p=engine().pos.find(x=>x.ticker===markT);
- try{await put('marks',markT,{price:num($('kPx').value),fx:num($('kFx').value)||(p?p.fx:1),date:today(),updatedAt:new Date().toISOString()});$('dMark').close();toast('Precio de '+markT+' actualizado')}catch{}});
-$('fNav').addEventListener('submit',async ev=>{ev.preventDefault();const d={date:$('nDate').value,nav:num($('nNav').value),bench:$('nBench').value===''?null:num($('nBench').value),note:$('nNote').value.trim(),createdAt:new Date().toISOString()};
+ try{await put('marks',markT,mkMark(markT,num($('kPx').value),num($('kFx').value)||(p?p.fx:1)));$('dMark').close();toast('Precio de '+markT+' actualizado')}catch{}});
+$('fNav').addEventListener('submit',async ev=>{ev.preventDefault();const d={date:$('nDate').value,nav:num($('nNav').value),bench:$('nBench').value===''?null:num($('nBench').value),note:$('nNote').value.trim(),px:Object.fromEntries(engine().open.map(p=>[p.ticker,Math.round(p.px*p.fx*1e6)/1e6])),createdAt:new Date().toISOString()};
  try{await put('navs',d.date,d);$('dNav').close();toast('Periodo cerrado a '+fdate(d.date))}catch{}});
 let voidId=null;
 $('fVoid').addEventListener('submit',async ev=>{ev.preventDefault();const t=S.trades.find(x=>x.id===voidId),w=$('vWhy').value.trim();if(!t||!w)return;
