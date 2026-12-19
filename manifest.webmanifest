@@ -1,0 +1,48 @@
+{
+  "name": "AMS Private Capital",
+  "short_name": "AMS",
+  "description": "Gestión de cartera de AMS Private Capital",
+  "id": "./",
+  "start_url": "./#resumen",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Plan",
+      "url": "./#plan"
+    },
+    {
+      "name": "Actividad",
+      "url": "./#actividad"
+    }
+  ]
+}
