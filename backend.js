@@ -9,6 +9,19 @@
   const COLS = ['trades', 'flows', 'memos', 'marks', 'navs', 'letters', 'orders', 'settings'];
   let client = null, userP = null;
 
+  const cloud = !!(cfg.supabaseUrl && cfg.supabaseAnonKey);
+  window.AMS_CLOUD = cloud;
+  /* La librería de Supabase solo se descarga en modo nube: en modo dispositivo la app arranca sin red */
+  function loadSb() {
+    if (window.supabase) return Promise.resolve();
+    return new Promise((res, rej) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+      s.onload = res; s.onerror = () => rej(err('unavailable', 'No se pudo descargar el módulo de la nube'));
+      document.head.appendChild(s);
+    });
+  }
+
   function sb() {
     if (!client) {
       if (!window.supabase || !cfg.supabaseUrl || !cfg.supabaseAnonKey) return null;
@@ -249,7 +262,10 @@
 
   /* App instalable y sin conexión */
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-    addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => {
+      /* busca versión nueva cada vez que vuelves a la app */
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') r.update().catch(() => {}); });
+    }).catch(() => {}));
   }
 
   const downloads = {
@@ -267,11 +283,11 @@
     use: async name => {
       if (name === 'downloads') return downloads;
       if (name !== 'db') return null;
-      if (!sb()) {
+      if (!cloud) {
         dbP = dbP || gate().then(makeLocalDb);
         return dbP;
       }
-      dbP = dbP || currentUser().then(u => u ? makeDb(u) : null);
+      dbP = dbP || loadSb().then(currentUser).then(u => u ? makeDb(u) : null);
       return dbP;
     }
   });

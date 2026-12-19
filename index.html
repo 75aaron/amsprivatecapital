@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>AMS Private Capital</title>
 <meta name="description" content="Plataforma privada de gestión de patrimonio con aspecto de software institucional de fondos y private equity: menú lateral, panel principal con valor liquidativo, gráfico de rendimiento frente al índice y distribución de activos. Registra operaciones en un libro inmutable, tesis de inversión, caja, riesgo y genera informes y cartas para inversores. En el móvil se convierte en una app de banca privada con pestañas inferiores, botón central de acción, hojas deslizantes, ficha de cada posición, calendario de órdenes y proyección de interés compuesto. También conocido como portfolio management system, blotter o investor portal.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -14,11 +14,39 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AMS">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@500&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<script>
+/* Arranque protegido: si algo falla al abrir, muestra qué ha pasado y cómo repararlo */
+(function(){
+var errs=[],shown=false,lt=0,D=document.documentElement;
+function booted(){return D.getAttribute('data-booted')==='1'}
+function txt(e){var r=e&&e.reason;return (e&&e.message)||(r&&(r.message||String(r)))||'Error desconocido'}
+function note(m){if(errs.indexOf(m)<0)errs.push(m);if(!booted()){clearTimeout(lt);lt=setTimeout(function(){if(!booted())show()},1500)}else if(window.AMS_ONERR)window.AMS_ONERR(m)}
+addEventListener('error',function(e){var t=e.target;if(t&&t!==window){if(t.tagName==='SCRIPT')note('No se pudo cargar '+String(t.src).split('/').pop());return}if(/ResizeObserver|^Script error/.test(e.message||''))return;note(txt(e)+(e.filename?' · '+(String(e.filename).split('/').pop().split(/[?#]/)[0]||'index.html')+':'+e.lineno:''))},true);
+addEventListener('unhandledrejection',function(e){note(txt(e))});
+setTimeout(function(){if(!booted()&&!document.getElementById('amsPin')&&!document.getElementById('amsAuth'))show()},9000);
+function repair(){var p=[];try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}))}catch(x){}try{if(window.caches)p.push(caches.keys().then(function(k){return Promise.all(k.map(function(n){return caches.delete(n)}))}))}catch(x){}
+ var go=function(){location.replace(location.pathname+'#resumen');setTimeout(function(){location.reload()},50)};Promise.all(p).then(go,go);setTimeout(go,4000)}
+function show(){if(shown)return;shown=true;var d=document.createElement('div');d.id='amsRescue';d.setAttribute('role','alertdialog');
+ d.style.cssText='position:fixed;inset:0;z-index:99;background:#000;color:#fff;font:16px/1.45 -apple-system,system-ui,sans-serif;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));overflow:auto';
+ var e=errs.length?'<div style="background:#161617;border-radius:14px;padding:12px 14px;font:13px/1.45 ui-monospace,Menlo,monospace;color:#ff8a80;word-break:break-word">'+errs.slice(0,6).map(function(m){return String(m).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}).join('<br>')+'</div>':'';
+ d.innerHTML='<svg width="64" height="64" style="color:#fff;display:block" viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="32" cy="32" r="30.2" stroke-width="1.5"/><circle cx="32" cy="32" r="27" stroke-width=".7"/><circle cx="32" cy="32" r="23.6" stroke-width=".9" stroke-dasharray=".9 2.05"/><path d="M32 5.2v7.4M32 51.4v7.4" stroke-width="1"/><path d="M20.4 43.6V24.4M43.6 43.6V24.4" stroke-width="3.1"/><path d="M20.4 24.4L32 40.2l11.6-15.8" stroke-width="1.6" stroke-linejoin="miter"/><path d="M17.2 43.6h6.4M40.4 43.6h6.4M17.6 24.4h4.4M42 24.4h4.4" stroke-width="1.3"/><path d="M32 22.2v25.6" stroke-width=".9"/><g fill="currentColor" stroke="none"><path d="M32 13.6l1.15 2.6 2.8.25-2.12 1.85.64 2.75L32 19.6l-2.47 1.45.64-2.75-2.12-1.85 2.8-.25z"/><circle cx="32" cy="47.2" r="1"/></g></svg><h1 style="font:700 26px/1.15 system-ui;margin:0">La app no ha terminado de cargar</h1><p style="margin:0;color:#a1a1a6">Tus datos siguen guardados en este dispositivo. Pulsa <b style="color:#fff">Reintentar</b>. Si vuelve a pasar, <b style="color:#fff">Reparar</b> borra solo la copia de la app guardada para usar sin conexión y la descarga de nuevo; tus operaciones no se tocan.</p>'+e+'<button type="button" id="rsRetry" style="font:600 17px system-ui;min-height:54px;border-radius:99px;border:0;background:#fff;color:#000">Reintentar</button><button type="button" id="rsFix" style="font:600 17px system-ui;min-height:54px;border-radius:99px;border:0;background:#1c1c1e;color:#fff">Reparar y recargar</button><p style="margin:0;color:#636366;font-size:12px">AMS · versión 10 · '+(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)?'app de inicio':'navegador')+' · '+String(navigator.userAgent).replace(/^.*?\(([^)]*)\).*$/,'$1').slice(0,60)+'</p>';
+ (document.body||D).appendChild(d);d.querySelector('#rsRetry').onclick=function(){location.reload()};d.querySelector('#rsFix').onclick=function(){this.textContent='Reparando…';repair()}}
+window.AMS_RESCUE=show;window.AMS_REPAIR=repair;
+try{var th=localStorage.getItem('ams:theme');if(th==='light'||th==='dark')D.setAttribute('data-theme',th)}catch(x){}
+/* sin zoom: iOS ignora user-scalable en algunas versiones */
+document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});
+document.addEventListener('gesturechange',function(e){e.preventDefault()},{passive:false});
+document.addEventListener('touchmove',function(e){if(e.scale!==undefined&&e.scale!==1)e.preventDefault()},{passive:false});
+})();
+</script>
 <style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:600 800;font-display:swap;src:url(fonts/intertight-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:600 800;font-display:swap;src:url(fonts/intertight-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#000000);--sf:light-dark(#ffffff,#0c0c0c);--sf2:light-dark(#f3f3f4,#161617);--sf3:light-dark(#e7e7e9,#252527);
 --ln:light-dark(#ececee,#1e1e20);--ink:light-dark(#000000,#ffffff);--mu:light-dark(#6e6e73,#8e8e93);--fa:light-dark(#a1a1a6,#5a5a5f);
@@ -29,6 +57,9 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
+html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(pointer:coarse){input,select,textarea,.imb textarea{font-size:16px!important}}
+button,a,[data-act],.li,.tab{touch-action:manipulation}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 .num,td,.kv,.tab{font-variant-numeric:tabular-nums}
 .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px}
@@ -229,6 +260,12 @@ label .chips{margin-top:2px}
 /* ===== App móvil ===== */
 .mhead,.mtab{display:none}
 :root{--mk:light-dark(#000000,#ffffff);--mkx:light-dark(#ffffff,#000000)}
+@supports not (color:light-dark(#000,#fff)){
+:root{--bg:#ffffff;--sf:#ffffff;--sf2:#f3f3f4;--sf3:#e7e7e9;--ln:#ececee;--ink:#000000;--mu:#6e6e73;--fa:#a1a1a6;--ac:#000000;--acs:#f3f3f4;--acx:#ffffff;--up:#00a05a;--dn:#e3342a;--warn:#b26b00;--warns:#fff4e0;--bench:#b4b4b9;--mk:#000000;--mkx:#ffffff}.hero{border-color:transparent}
+@media(prefers-color-scheme:dark){:root{--bg:#000000;--sf:#0c0c0c;--sf2:#161617;--sf3:#252527;--ln:#1e1e20;--ink:#ffffff;--mu:#8e8e93;--fa:#5a5a5f;--ac:#ffffff;--acs:#1a1a1b;--acx:#000000;--up:#2fd07b;--dn:#ff5a4f;--warn:#f5b453;--warns:#2a1f0c;--bench:#5a5a5f;--mk:#ffffff;--mkx:#000000}.hero{border-color:#212937}}
+:root[data-theme=light]{--bg:#ffffff;--sf:#ffffff;--sf2:#f3f3f4;--sf3:#e7e7e9;--ln:#ececee;--ink:#000000;--mu:#6e6e73;--fa:#a1a1a6;--ac:#000000;--acs:#f3f3f4;--acx:#ffffff;--up:#00a05a;--dn:#e3342a;--warn:#b26b00;--warns:#fff4e0;--bench:#b4b4b9;--mk:#000000;--mkx:#ffffff}:root[data-theme=light] .hero{border-color:transparent}
+:root[data-theme=dark]{--bg:#000000;--sf:#0c0c0c;--sf2:#161617;--sf3:#252527;--ln:#1e1e20;--ink:#ffffff;--mu:#8e8e93;--fa:#5a5a5f;--ac:#ffffff;--acs:#1a1a1b;--acx:#000000;--up:#2fd07b;--dn:#ff5a4f;--warn:#f5b453;--warns:#2a1f0c;--bench:#5a5a5f;--mk:#ffffff;--mkx:#000000}:root[data-theme=dark] .hero{border-color:#212937}
+}
 @media(max-width:820px){
  :root{--r:16px;--serif:'Inter Tight',Inter,sans-serif}
  body{font-size:15.5px}
@@ -362,6 +399,59 @@ label .chips{margin-top:2px}
 .tri{width:9px;height:9px;fill:currentColor;flex:none;vertical-align:baseline}.tri.d{transform:rotate(180deg)}
 .splash{display:grid;place-items:center;min-height:60vh;color:var(--ink)}.splash svg{width:76px;height:76px;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.45}}
+/* ===== iconos y accesos rápidos ===== */
+.kic{display:none}
+.fresh{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;background:var(--sf2);border-radius:20px;padding:16px;margin:22px 0 4px}
+.trh+.fresh{margin-top:24px}
+.fresh>i{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+.fresh svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9}
+.fresh b{display:block;font:700 16.5px/1.25 'Inter Tight',Inter,sans-serif}
+.fresh p{margin:4px 0 12px;color:var(--mu);font-size:14px;line-height:1.45}
+.fresh .fb{display:flex;gap:8px;flex-wrap:wrap}.fresh .btn{min-height:42px;border-radius:99px}.fresh .btn:not(.p){background:var(--bg);color:var(--ink)}
+.fresh .btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mgrid a{display:grid;gap:2px;justify-items:center;align-content:center;text-align:center;background:var(--sf2);border-radius:18px;padding:14px 6px 12px;color:var(--ink);text-decoration:none;min-height:96px;transition:transform .12s}
+.mgrid a:active{transform:scale(.97)}
+.mgrid .ic{width:40px;height:40px;border-radius:50%;background:var(--bg);display:grid;place-items:center;margin-bottom:6px}
+.mgrid svg,.seg3+svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9}
+.mgrid b{font:600 13.5px/1.2 Inter}.mgrid small{display:none}
+.seg3{display:flex;background:var(--sf2);border-radius:99px;padding:3px;gap:2px}
+.seg3 button{border:0;background:none;color:var(--mu);font:600 13px Inter;min-height:34px;padding:0 11px;border-radius:99px;cursor:pointer}
+.seg3 button.on{background:var(--ink);color:var(--bg)}
+.step i svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.1}
+@media(max-width:820px){.step i{width:32px;height:32px;background:var(--bg);color:var(--ink)}.step i svg{width:17px;height:17px}}
+.step.done i{background:var(--up);color:#fff}
+@media(max-width:820px){
+ .qk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 4px;margin:26px -6px 0}
+ .qk button{display:grid;justify-items:center;align-content:start;gap:8px;border:0;background:none;color:var(--ink);font:500 12.5px/1.2 Inter;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+ .qk i{width:56px;height:56px;border-radius:50%;background:var(--sf2);display:grid;place-items:center;transition:transform .12s,background .12s}
+ .qk button.p i{background:var(--ink);color:var(--bg)}
+ .qk svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:2}
+ .qk button:active i{transform:scale(.9);background:var(--sf3)}.qk button.p:active i{background:var(--ink);opacity:.8}
+ .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+ .tile{background:var(--sf2);border-radius:18px;padding:12px 14px 13px;display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:9px;align-items:center;align-content:start}
+ .tile i{width:30px;height:30px;border-radius:50%;background:var(--bg);display:grid;place-items:center;color:var(--ink)}
+ .tile b,.tile small{grid-column:1/-1}.tile b{margin-top:8px}
+ .tile svg,.kic svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2}
+ .tile span{color:var(--mu);font-size:13px}
+ .tile b{font:650 20px/1.2 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+ .tile b.up{color:var(--up)}.tile b.dn{color:var(--dn)}
+ .tile small{color:var(--mu);font-size:12px;margin-top:2px}
+ .grid>.card.kp{background:var(--sf2);border-radius:18px;padding:12px 14px 13px;display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:9px;align-items:center;align-content:start}
+ .kic{display:grid;width:30px;height:30px;border-radius:50%;background:var(--bg);place-items:center;font-style:normal;color:var(--ink)}
+ .card.kp>:not(.kic):not(.k:nth-child(2)){grid-column:1/-1}
+ .card.kp>.k:nth-child(2){line-height:1.25}
+ .card.kp .v{font-size:21px;margin-top:8px}
+ .card.kp .k{font-size:13px}.card.kp .k:last-child:not(:nth-child(2)){font-size:12px;line-height:1.35}
+ .mgrid{margin-top:4px}
+ #moreB .list .li{width:100%}
+ #moreB .seg3{justify-self:end}
+ #moreB .li:has(.seg3){grid-template-columns:44px minmax(0,1fr) auto}
+ .ph p{font-size:14.5px;line-height:1.45}
+ .btn:active,.li:active,.passet:active{opacity:.65}
+ .btn,.li,.passet,.trr button{transition:opacity .12s}
+}
+
 .tsum,.swipe,.mcrest{display:none}
 dialog.pad{display:none}
 
@@ -683,7 +773,6 @@ dialog.pad{display:none}
 <dialog class="pal" id="dPal"><input id="palIn" placeholder="Escribe: comprar 70 ASML · precios · cerrar periodo…" autocomplete="off" aria-label="Buscar acción"><ul id="palList"></ul><div class="palf">Atajos: <kbd>N</kbd> nueva operación · <kbd>P</kbd> precios · <kbd>O</kbd> orden planificada · <kbd>Ctrl K</kbd> este buscador</div></dialog>
 <div class="toast" id="toast" role="status"><span id="toastT"></span><button type="button" id="toastB" hidden></button></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script src="backend.js"></script>
 <script>
@@ -710,6 +799,35 @@ const logo=t=>{const k=LOGO[String(t||'').toUpperCase()];return k?`<span class="
 document.addEventListener('error',ev=>{const i=ev.target,s=i?.parentElement;if(i?.tagName==='IMG'&&s?.classList.contains('im')){s.outerHTML=ini(s.dataset.t||'')}},true);
 const TRI=v=>!v||!isFinite(v)?'':`<svg class="tri${v<0?' d':''}" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.5l4.5 7h-9z"/></svg><span class="vh">${v<0?'baja ':'sube '}</span>`;
 const IC={buy:'<svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',sell:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>',cash:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>',doc:'<svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>',plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',dl:'<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',flag:'<svg viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>'};
+
+Object.assign(IC,{
+ trend:'<svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>',
+ down:'<svg viewBox="0 0 24 24"><path d="M3 7l6 6 4-4 8 8M21 11v6h-6"/></svg>',
+ shield:'<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>',
+ report:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 16v-3M12 16V8M16 16v-5"/></svg>',
+ bulb:'<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.3 1 2.1h5c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>',
+ sliders:'<svg viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>',
+ imp:'<svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>',
+ up:'<svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>',
+ cal:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+ letter:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>',
+ wrench:'<svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.3 5.3L3.5 17.5a1.4 1.4 0 0 0 0 2l1 1a1.4 1.4 0 0 0 2 0l5.9-5.9a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.3-.6-.6-2.3z"/></svg>',
+ moon:'<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',
+ lock:'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+ target:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg>',
+ wave:'<svg viewBox="0 0 24 24"><path d="M2 12c2.2-5 4.3-5 6.5 0s4.3 5 6.5 0 4.3-5 7-1"/></svg>',
+ scale:'<svg viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 8h14M5 8l-2.5 6h5zM19 8l-2.5 6h5z"/></svg>',
+ clock:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ pct:'<svg viewBox="0 0 24 24"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>',
+ pie:'<svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>',
+ more:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/></svg>',
+ check:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+ phone:'<svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></svg>'});
+const tile=(ic,k,v,c='',sub='')=>`<div class="tile"><i>${ic}</i><span>${k}</span><b class="${c}">${v}</b>${sub?`<small>${sub}</small>`:''}</div>`;
+const STANDALONE=!!(navigator.standalone||matchMedia('(display-mode: standalone)').matches);
+function setTheme(t){try{t==='auto'?localStorage.removeItem('ams:theme'):localStorage.setItem('ams:theme',t)}catch{}
+ t==='auto'?document.documentElement.removeAttribute('data-theme'):document.documentElement.setAttribute('data-theme',t)}
+const curTheme=()=>document.documentElement.getAttribute('data-theme')||'auto';
 
 const S={settings:{},trades:[],flows:[],memos:[],marks:{},navs:[],letters:[],orders:[],loaded:new Set(),range:'all',q:'',showVoid:true};
 let db=null,dl=null;
@@ -877,7 +995,8 @@ const BOOKC={Core:'#2f6fed',Satélite:'#0c6b52',Riesgo:'#c2410c',Liquidez:'#a3ac
 
 /* ---------- vistas ---------- */
 const V={},TITLE={resumen:'Resumen',cartera:'Cartera',operaciones:'Operaciones',research:'Research',capital:'Capital y caja',rendimiento:'Rendimiento',riesgo:'Riesgo',informes:'Informes',mandato:'Mandato'};
-const kpi=(k,v,c='',sub='')=>`<div class="card s3"><div class="k">${k}</div><div class="v ${c}">${v}</div>${sub?`<div class="k" style="margin-top:4px">${sub}</div>`:''}</div>`;
+const KIC={'Rentabilidad acumulada':'trend','Anualizada':'cal','Frente al índice':'target','Máxima caída':'down','Volatilidad anual':'wave','Ratio de Sharpe':'scale','Días de historial':'clock','Cierres registrados':'flag'};
+const kpi=(k,v,c='',sub='')=>`<div class="card s3 kp">${KIC[k]&&IC[KIC[k]]?`<i class="kic">${IC[KIC[k]]}</i>`:''}<div class="k">${k}</div><div class="v ${c}">${v}</div>${sub?`<div class="k" style="margin-top:4px">${sub}</div>`:''}</div>`;
 const rangeSeg=()=>`<div class="seg" role="group" aria-label="Periodo">${[['1m','1M'],['3m','3M'],['ytd','Año'],['all','Todo']].map(([k,t])=>`<button data-range="${k}" class="${S.range===k?'on':''}" type="button">${t}</button>`).join('')}</div>`;
 function hello(){const h=new Date().getHours();return h<13?'Buenos días':h<21?'Buenas tardes':'Buenas noches'}
 
@@ -919,9 +1038,10 @@ V.resumen=()=>{const e=engine(),pf=perf(e.nav),s=S.settings;
   ${ideas.length?`<div class="feed">${ideas.slice(0,5).map(m=>`<div data-view="${esc(m.ticker)}" style="cursor:pointer">${logo(m.ticker)}<div><b>${esc(m.name||m.ticker)}</b><span>${esc(m.entry||m.thesis||'')}</span></div><span class="dots" aria-label="Convicción ${esc(m.conv)} de 5">${[1,2,3,4,5].map(i=>`<i class="${i<=num(m.conv)?'on':''}"></i>`).join('')}</span></div>`).join('')}</div>`:`<div class="empty">No hay ideas en vigilancia.</div>`}</div>
  </div>`};
 
+const SIC={mandato:IC.sliders,trimport:IC.imp,flow:IC.cash,order:IC.cal,trade:IC.plus,prices:IC.trend,nav:IC.flag};
 function setupCard(){const s=S.settings;if(S.trades.length>2&&S.navs.length)return '';
  const st=[['Mandato','Pon tu nombre y tus reglas',!!s.manager,'mandato'],['Importar','Trae tu historial de Trade Republic',S.trades.some(t=>t.src==='tr')||S.flows.some(f=>f.src==='tr'),'trimport'],['Capital','Anota tu aportación inicial',S.flows.some(f=>f.type==='deposit'),'flow'],['Órdenes','Planifica tus tramos',S.orders.length>0,'order'],['Primera operación','Registra una compra',S.trades.length>0,'trade'],['Precios','Actualízalos de una vez',Object.keys(S.marks).length>0,'prices'],['Cierre','Primer cierre de periodo',S.navs.length>0,'nav']];
- return `<div class="card" style="margin-bottom:18px"><div class="hd"><div><h2>Primeros pasos</h2><p>${st.filter(x=>x[2]).length} de ${st.length} completados · cada paso abre su formulario</p></div></div><div class="steps">${st.map(([t,d,ok,k],i)=>`<button type="button" class="step ${ok?'done':''}" data-act="setup" data-t="${k}"><i>${ok?'✓':i+1}</i><b>${t}</b><span class="mu">${d}</span></button>`).join('')}</div></div>`}
+ return `<div class="card" style="margin-bottom:18px"><div class="hd"><div><h2>Primeros pasos</h2><p>${st.filter(x=>x[2]).length} de ${st.length} completados · cada paso abre su formulario</p></div></div><div class="steps">${st.map(([t,d,ok,k],i)=>`<button type="button" class="step ${ok?'done':''}" data-act="setup" data-t="${k}"><i>${ok?IC.check:SIC[k]||i+1}</i><b>${t}</b><span class="mu">${d}</span></button>`).join('')}</div></div>`}
 
 function holdTable(e,lim){const rows=lim?e.open.slice(0,lim):e.open;
  if(!rows.length)return `<div class="empty">${IC.doc}<b>Aún no hay posiciones</b>Registra tu aportación en Capital y tu primera operación con el botón Operación.<br><button type="button" class="btn sm" data-act="trimport" style="margin-top:14px">${IC.dl}Importar de Trade Republic</button></div>`;
@@ -1045,16 +1165,18 @@ const monthName=k=>pd(k+'-01').toLocaleDateString('es-ES',{month:'long',year:'nu
 
 const trRange=()=>`<div class="trr" role="group" aria-label="Periodo">${[['1w','1S'],['1m','1M'],['3m','3M'],['1y','1A'],['all','Máx.']].map(([k,t])=>`<button type="button" data-range="${k}" class="${S.range===k?'on':''}" aria-pressed="${S.range===k}">${t}</button>`).join('')}</div>`;
 const CAL='<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',UPD='<svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>';
-MV.resumen=()=>{const e=engine(),pf=perf(e.nav),pts=inRange(pf.rows),ch=chg(pts),nx=pend()[0],ck=checksOf(e),ok=ck.filter(c=>c[0]).length,un=e.open.reduce((s,p)=>s+p.unreal,0);
+function fresh(){if(S.trades.length||S.flows.length||S.loaded.size<COLS.length||window.AMS_CLOUD)return '';
+ return `<div class="fresh"><i>${IC.phone}</i><div><b>${STANDALONE?'Esta app empieza vacía':'Aún no hay datos en este dispositivo'}</b><p>${STANDALONE?'En iPhone, la app de la pantalla de inicio guarda sus datos aparte de Safari. Trae aquí tu historial:':'Trae tu historial en un paso:'} importa el archivo de Trade Republic o restaura tu copia de seguridad.</p><div class="fb"><button type="button" class="btn p" data-act="trimport">${IC.imp}Importar</button><button type="button" class="btn" data-act="import">${IC.up}Restaurar copia</button></div></div></div>`}
+MV.resumen=()=>{const e=engine(),pf=perf(e.nav),pts=inRange(pf.rows),ch=chg(pts),nx=pend()[0],ck=checksOf(e),ok=ck.filter(c=>c[0]).length,un=e.open.reduce((s,p)=>s+p.unreal,0),F=fresh();
  return `<section class="trh"><div class="k">Patrimonio</div><div class="mbig" id="heroV">${EUR(e.nav)}</div>
  <div class="trc ${C(ch.pl)}" id="heroC">${TRI(ch.pl)}${EUR(Math.abs(ch.pl))} (${E(Math.abs(ch.pc*100))} %)<span>${RL[S.range]||''}</span></div></section>
- <div class="trchart">${area('chM',pf.rows,false,200,true,true)}</div>${pts.length>=2?trRange():''}
- <div class="trq"><button type="button" class="p" data-act="trade">${IC.plus}Comprar</button><button type="button" data-act="sellpick">${IC.sell}Vender</button><button type="button" data-act="order">${CAL}Planificar</button><button type="button" data-act="prices">${UPD}Precios</button><button type="button" data-act="flow">${IC.cash}Ingreso</button><button type="button" data-act="nav">${IC.flag}Cierre</button></div>
+ ${F||`<div class="trchart">${area('chM',pf.rows,false,200,true,true)}</div>${pts.length>=2?trRange():''}`}
+ <div class="qk"><button type="button" class="p" data-act="trade"><i>${IC.plus}</i>Comprar</button><button type="button" data-act="sellpick"><i>${IC.sell}</i>Vender</button><button type="button" data-act="trimport"><i>${IC.imp}</i>Importar</button><button type="button" data-act="prices"><i>${IC.trend}</i>Precios</button><button type="button" data-act="flow"><i>${IC.cash}</i>Aportar</button><button type="button" data-act="order"><i>${IC.cal}</i>Planificar</button><button type="button" data-act="nav"><i>${IC.flag}</i>Cierre</button><button type="button" data-act="sheet"><i>${IC.more}</i>Más</button></div>
  ${setupCard()?`<div class="msec"><h2>Primeros pasos</h2></div>`+setupCard().replace(/<div class="hd">.*?<\/div><\/div>/,''):''}
  ${nx?`<div class="msec"><h2>Siguiente orden</h2><a href="#plan">Plan</a></div>${nextCard(nx)}`:''}
  <div class="msec"><h2>Inversiones</h2><a href="#cartera">Ver todo</a></div>${posList(e.open.slice(0,6),e)}
  <div class="msec"><h2>Rendimiento</h2><a href="#rendimiento">Detalle</a></div>
- <div class="kvl"><div><span>Rentabilidad (TWR)</span><b class="${C(pf.tot)}">${P(pf.tot)}</b></div><div><span>Frente al índice</span><b class="${C(pf.alpha)}">${P(pf.alpha)}</b></div><div><span>Máxima caída</span><b>${P(pf.mdd)}</b></div><div><span>Resultado latente</span><b class="${C(un)}">${un<0?'−':'+'}${EUR(Math.abs(un))}</b></div><div><span>Invertido</span><b>${e.nav?E(e.mv/e.nav*100,0):0} %</b></div></div>
+ <div class="tiles">${tile(IC.trend,'Rentabilidad',P(pf.tot),C(pf.tot))}${tile(IC.target,'Frente al índice',P(pf.alpha),C(pf.alpha))}${tile(IC.down,'Máxima caída',P(pf.mdd),pf.mdd<0?'dn':'')}${tile(IC.pct,'Latente',(un<0?'−':'+')+EUR(Math.abs(un)),C(un),(e.nav?E(e.mv/e.nav*100,0):0)+' % invertido')}</div>
  <div class="msec"><h2>Actividad</h2><a href="#actividad">Ver todo</a></div>${actList(acts().slice(0,4))}
  <div class="msec"><h2>Control del proceso</h2><span class="pill ${ok===ck.length?'g':'w'}">${ok} de ${ck.length}</span></div>
  <div class="card">${ck.map(([g,t,d])=>`<div class="check"><i style="background:${g?'var(--up)':'var(--warn)'}">${g?'✓':'!'}</i><div>${esc(t)}<span>${esc(d)}</span></div></div>`).join('')}</div>`};
@@ -1114,8 +1236,12 @@ function txSheet(key){const i=key.indexOf(':'),col=key.slice(0,i),id=key.slice(i
  else{$('txT').textContent=(FT[x.type]||x.type)+' · '+EUR(num(x.amount));$('txS').textContent=fdate(x.date);
   $('txB').innerHTML=`<div class="stat" style="margin:0">${row('Tipo',FT[x.type]||esc(x.type))}${row('Importe',EUR(num(x.amount)))}${row('Fecha',fdate(x.date))}${row('Ticker',esc(x.ticker||'—'))}</div>${x.note?`<div><h3>Nota</h3><p>${esc(x.note)}</p></div>`:''}<div class="btns"><button class="btn gh" data-act="delflow" data-id="${esc(x.id)}" style="color:var(--dn)">Borrar movimiento</button></div>`}
  open('dTx')}
-function moreSheet(){const L=[['rendimiento','Rendimiento','TWR, volatilidad, Sharpe y cierres'],['riesgo','Riesgo','Exposición y calidad del proceso'],['research','Research','Tesis de inversión'],['capital','Capital y caja','Aportaciones, dividendos y costes'],['informes','Informes','Ficha para inversores y cartas'],['mandato','Mandato','Reglas, comisión y copia de seguridad']];
- $('moreS').textContent=(S.settings.name||'AMS Private Capital')+' · '+$('sync').textContent;$('moreB').innerHTML=`<div class="list">${L.map(([h,t,d])=>`<a class="li" href="#${h}" data-close-sheet>${ini(t.slice(0,2).toUpperCase())}<div><b>${t}</b><small>${d}</small></div><div class="r"><b class="mu">›</b></div></a>`).join('')}</div><div class="list" style="margin-top:14px"><button type="button" class="li" data-act="trimport"><span class="ic">${IC.dl}</span><div><b>Importar de Trade Republic</b><small>Operaciones, aportaciones y dividendos</small></div><div class="r"><b class="mu">›</b></div></button></div><div class="bigbtns"><button class="btn" data-act="backup">${IC.dl}Copia</button><button class="btn" data-act="import">Restaurar</button></div>`;
+function moreSheet(){const L=[['rendimiento','Rendimiento','TWR, volatilidad, Sharpe y cierres',IC.trend],['riesgo','Riesgo','Exposición y calidad del proceso',IC.shield],['research','Research','Tesis de inversión',IC.bulb],['capital','Capital y caja','Aportaciones, dividendos y costes',IC.cash],['informes','Informes','Ficha para inversores y cartas',IC.report],['mandato','Mandato','Reglas, comisión y copia de seguridad',IC.sliders]];
+ const row=(attrs,ic,t,d)=>`<button type="button" class="li" ${attrs}><span class="ic">${ic}</span><div><b>${t}</b><small>${d}</small></div><div class="r"><b class="chev">›</b></div></button>`;
+ const lock=$('logout')&&!$('logout').hidden&&!window.AMS_CLOUD;let hasPin=false;try{const p=localStorage.getItem('ams:v1:_pin');hasPin=!!p&&p!=='none'}catch{}
+ $('moreS').textContent=(S.settings.name||'AMS Private Capital')+' · '+$('sync').textContent;$('moreB').innerHTML=`<div class="mgrid">${L.map(([h,t,d,ic])=>`<a href="#${h}" data-close-sheet><span class="ic">${ic}</span><b>${t}</b><small>${d}</small></a>`).join('')}</div>
+ <div class="msec"><h2>Datos</h2></div><div class="list">${row('data-act="trimport"',IC.imp,'Importar de Trade Republic','Operaciones, aportaciones y dividendos')}${row('data-act="backup"',IC.dl,'Copia de seguridad','Descarga todos tus datos en un archivo')}${row('data-act="import"',IC.up,'Restaurar copia','Añade lo que falte desde un archivo')}</div>
+ <div class="msec"><h2>App</h2></div><div class="list"><div class="li"><span class="ic">${IC.moon}</span><div><b>Apariencia</b></div><div class="seg3" role="group" aria-label="Apariencia">${[['auto','Auto'],['light','Claro'],['dark','Oscuro']].map(([k,t])=>`<button type="button" data-theme-set="${k}" class="${curTheme()===k?'on':''}" aria-pressed="${curTheme()===k}">${t}</button>`).join('')}</div></div>${lock?(hasPin?row('data-act="lock"',IC.lock,'Bloquear ahora','Pide el código para volver a entrar'):row('data-act="lock"',IC.lock,'Crear código de acceso','Protege la app con 4 dígitos')):''}${row('data-act="repair"',IC.wrench,'Reparar la app','Si no carga bien. Tus datos no se tocan')}</div>`;
  open('dMore')}
 
 Object.assign(TITLE,{plan:'Plan',actividad:'Actividad'});
@@ -1279,7 +1405,7 @@ $('dPad').addEventListener('input',ev=>{if(ev.target.id==='padQ')$('padL').inner
 $('dPad').addEventListener('keydown',ev=>{if(ev.target.id==='padQ'){if(ev.key==='Enter'){ev.preventDefault();$('padL').querySelector('[data-ptk]')?.click()}return}
  if(!PAD.t||ev.metaKey||ev.ctrlKey)return;if(/^[0-9]$/.test(ev.key))padKey(ev.key);else if(ev.key===','||ev.key==='.')padKey(',');else if(ev.key==='Backspace')padKey('del');else if(ev.key==='Enter'){if($('padGo').disabled)return;padGo()}else return;ev.preventDefault()});
 (()=>{const sw=$('tSwipe'),k=sw.querySelector('.knob');let x0=null,dx=0,max=1,moved=false;
- const go=()=>$('fTrade').requestSubmit($('tSave'));
+ const go=()=>{const f=$('fTrade');f.requestSubmit?f.requestSubmit($('tSave')):$('tSave').click()};
  k.addEventListener('pointerdown',ev=>{x0=ev.clientX;dx=0;moved=false;max=Math.max(1,sw.clientWidth-k.offsetWidth-10);try{k.setPointerCapture(ev.pointerId)}catch{}sw.classList.add('drag')});
  k.addEventListener('pointermove',ev=>{if(x0==null)return;dx=Math.max(0,Math.min(max,ev.clientX-x0));if(dx>6)moved=true;k.style.transform=`translateX(${dx}px)`;sw.style.setProperty('--p',dx/max)});
  const end=()=>{if(x0==null)return;x0=null;sw.classList.remove('drag');const ok=dx>=max*.82;k.style.transform=ok?`translateX(${max}px)`:'';sw.style.setProperty('--p',ok?1:0);
@@ -1473,13 +1599,16 @@ const ACT={
  nav:()=>{const e=engine();if(e.open.some(p=>!p.markDate||p.markDate<today())&&!ACT.nav.skip){toast('Hay precios sin actualizar hoy','Actualizar',()=>openPrices())}$('fNav').reset();$('nDate').value=today();$('nNav').value=e.nav.toFixed(2);if(S.marks.EUNL)$('nBench').value=S.marks.EUNL.price;open('dNav')},
  letter:()=>{$('fLetter').reset();$('lDate').value=today();open('dLetter')},
  import:()=>{$('fImport').reset();open('dImport')},trimport:()=>trOpen(),
+ lock:()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());$('logout').click()},
+ repair:()=>{if(confirm('Se volverá a descargar la app. Tus operaciones y ajustes se quedan en este dispositivo. ¿Continuar?'))window.AMS_REPAIR?.()},
  csv:()=>{const h=['fecha','lado','ticker','nombre','titulos','precio','divisa','tipo_cambio','comisiones_eur','importe_eur','libro','clase','sector','region','broker','motivo','sellada','anulada','motivo_anulacion'];const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
   save('AMS_operaciones_'+today()+'.csv','\ufeff'+[h.join(';'),...S.trades.slice().sort((x,y)=>x.date.localeCompare(y.date)).map(x=>[x.date,x.side,x.ticker,x.name,x.qty,x.price,x.ccy,x.fx,x.fees,num(x.qty)*num(x.price)*(num(x.fx)||1),x.book,x.cls,x.sector,x.region,x.broker,x.reason,x.createdAt,x.void?'si':'no',x.voidReason].map(q).join(';'))].join('\n'))},
  backup:()=>save('AMS_copia_'+today()+'.json',JSON.stringify({exported:new Date().toISOString(),settings:S.settings,trades:S.trades,flows:S.flows,memos:S.memos,marks:S.marks,navs:S.navs,letters:S.letters,orders:S.orders},null,1)),
- dlrep:()=>{const css=document.querySelector('style').textContent;save('AMS_informe_'+today()+'.html',`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(S.settings.name||'AMS Private Capital')} · Informe ${today()}</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet"><style>${css}:root{color-scheme:light}body{background:#f4f5f7}main{max-width:1000px}@media print{body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}main{padding:0}}</style></head><body><main>${reportHTML(false).replace(/<span class="logo im" data-t="([^"]*)"><img[^>]*><\/span>/g,(x,t)=>ini(t))}</main></body></html>`)}
+ dlrep:()=>{const css=document.querySelector('style').textContent.replace(/@font-face\{[^}]*\}/g,'');save('AMS_informe_'+today()+'.html',`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(S.settings.name||'AMS Private Capital')} · Informe ${today()}</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet"><style>${css}:root{color-scheme:light}body{background:#f4f5f7}main{max-width:1000px}@media print{body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}main{padding:0}}</style></head><body><main>${reportHTML(false).replace(/<span class="logo im" data-t="([^"]*)"><img[^>]*><\/span>/g,(x,t)=>ini(t))}</main></body></html>`)}
 };
 document.addEventListener('click',ev=>{
  const r=ev.target.closest('[data-range]');if(r){S.range=r.dataset.range;render();return}
+ const th=ev.target.closest('[data-theme-set]');if(th){setTheme(th.dataset.themeSet);th.parentElement.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b===th);b.setAttribute('aria-pressed',b===th)});render();return}
  const pj=ev.target.closest('[data-proj]');if(pj){S.projY=+pj.dataset.proj;render();return}
  const af=ev.target.closest('[data-af]');if(af){S.af=af.dataset.af;render();return}
  const cs=ev.target.closest('[data-close-sheet]');if(cs)cs.closest('dialog')?.close();
@@ -1517,7 +1646,8 @@ addEventListener('keydown',ev=>{if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase(
  const k=ev.key.toLowerCase();if(k==='n'){ev.preventDefault();openTrade()}else if(k==='p'){ev.preventDefault();openPrices()}else if(k==='o'){ev.preventDefault();openOrder()}});
 
 /* ---------- conexión ---------- */
-render();
+render();document.documentElement.setAttribute('data-booted','1');
+window.AMS_ONERR=m=>toast('Algo ha fallado: '+String(m).slice(0,90),'Reparar',()=>window.AMS_RESCUE?.());
 (async()=>{
  const cu=window.claude?.use;
  if(!cu){$('sync').textContent='Sin conexión';return}
