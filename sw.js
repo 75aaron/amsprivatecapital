@@ -1,7 +1,7 @@
 /* AMS Private Capital · funcionamiento sin conexión
    Página y código: primero la red (máx. 3,5 s) y, si no llega, la copia guardada.
    Logos, fuentes e iconos: la copia guardada (no cambian). */
-const V = 'ams-v10';
+const V = 'ams-v11';
 const CORE = ['./', 'index.html', 'backend.js', 'config.js', 'manifest.webmanifest'];
 const STATIC = ['icon.svg', 'icon-512.png', 'icon-180.png',
   'fonts/inter-latin.woff2', 'fonts/inter-latin-ext.woff2', 'fonts/intertight-latin.woff2', 'fonts/intertight-latin-ext.woff2', 'fonts/mono-latin.woff2',
@@ -43,6 +43,7 @@ self.addEventListener('fetch', e => {
     }
     return;
   }
-  /* librería de la nube (solo modo nube) */
+  /* librería de la nube (solo modo nube). Las cotizaciones y todo lo demás van siempre a la red, sin caché */
+  if (u.hostname !== 'cdn.jsdelivr.net') return;
   e.respondWith(caches.match(r).then(hit => hit || fetch(r).then(res => { if (res.ok || res.type === 'opaque') { const c = res.clone(); caches.open(V).then(x => x.put(r, c)); } return res; })));
 });

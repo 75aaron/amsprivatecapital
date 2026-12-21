@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AMS">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.onvista.de https://api.coingecko.com; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <script>
 /* Arranque protegido: si algo falla al abrir, muestra qué ha pasado y cómo repararlo */
@@ -31,7 +31,7 @@ function repair(){var p=[];try{if(navigator.serviceWorker&&navigator.serviceWork
 function show(){if(shown)return;shown=true;var d=document.createElement('div');d.id='amsRescue';d.setAttribute('role','alertdialog');
  d.style.cssText='position:fixed;inset:0;z-index:99;background:#000;color:#fff;font:16px/1.45 -apple-system,system-ui,sans-serif;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));overflow:auto';
  var e=errs.length?'<div style="background:#161617;border-radius:14px;padding:12px 14px;font:13px/1.45 ui-monospace,Menlo,monospace;color:#ff8a80;word-break:break-word">'+errs.slice(0,6).map(function(m){return String(m).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}).join('<br>')+'</div>':'';
- d.innerHTML='<svg width="64" height="64" style="color:#fff;display:block" viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="32" cy="32" r="30.2" stroke-width="1.5"/><circle cx="32" cy="32" r="27" stroke-width=".7"/><circle cx="32" cy="32" r="23.6" stroke-width=".9" stroke-dasharray=".9 2.05"/><path d="M32 5.2v7.4M32 51.4v7.4" stroke-width="1"/><path d="M20.4 43.6V24.4M43.6 43.6V24.4" stroke-width="3.1"/><path d="M20.4 24.4L32 40.2l11.6-15.8" stroke-width="1.6" stroke-linejoin="miter"/><path d="M17.2 43.6h6.4M40.4 43.6h6.4M17.6 24.4h4.4M42 24.4h4.4" stroke-width="1.3"/><path d="M32 22.2v25.6" stroke-width=".9"/><g fill="currentColor" stroke="none"><path d="M32 13.6l1.15 2.6 2.8.25-2.12 1.85.64 2.75L32 19.6l-2.47 1.45.64-2.75-2.12-1.85 2.8-.25z"/><circle cx="32" cy="47.2" r="1"/></g></svg><h1 style="font:700 26px/1.15 system-ui;margin:0">La app no ha terminado de cargar</h1><p style="margin:0;color:#a1a1a6">Tus datos siguen guardados en este dispositivo. Pulsa <b style="color:#fff">Reintentar</b>. Si vuelve a pasar, <b style="color:#fff">Reparar</b> borra solo la copia de la app guardada para usar sin conexión y la descarga de nuevo; tus operaciones no se tocan.</p>'+e+'<button type="button" id="rsRetry" style="font:600 17px system-ui;min-height:54px;border-radius:99px;border:0;background:#fff;color:#000">Reintentar</button><button type="button" id="rsFix" style="font:600 17px system-ui;min-height:54px;border-radius:99px;border:0;background:#1c1c1e;color:#fff">Reparar y recargar</button><p style="margin:0;color:#636366;font-size:12px">AMS · versión 10 · '+(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)?'app de inicio':'navegador')+' · '+String(navigator.userAgent).replace(/^.*?\(([^)]*)\).*$/,'$1').slice(0,60)+'</p>';
+ d.innerHTML='<svg width="64" height="64" style="color:#fff;display:block" viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="32" cy="32" r="30.2" stroke-width="1.5"/><circle cx="32" cy="32" r="27" stroke-width=".7"/><circle cx="32" cy="32" r="23.6" stroke-width=".9" stroke-dasharray=".9 2.05"/><path d="M32 5.2v7.4M32 51.4v7.4" stroke-width="1"/><path d="M20.4 43.6V24.4M43.6 43.6V24.4" stroke-width="3.1"/><path d="M20.4 24.4L32 40.2l11.6-15.8" stroke-width="1.6" stroke-linejoin="miter"/><path d="M17.2 43.6h6.4M40.4 43.6h6.4M17.6 24.4h4.4M42 24.4h4.4" stroke-width="1.3"/><path d="M32 22.2v25.6" stroke-width=".9"/><g fill="currentColor" stroke="none"><path d="M32 13.6l1.15 2.6 2.8.25-2.12 1.85.64 2.75L32 19.6l-2.47 1.45.64-2.75-2.12-1.85 2.8-.25z"/><circle cx="32" cy="47.2" r="1"/></g></svg><h1 style="font:700 26px/1.15 system-ui;margin:0">La app no ha terminado de cargar</h1><p style="margin:0;color:#a1a1a6">Tus datos siguen guardados en este dispositivo. Pulsa <b style="color:#fff">Reintentar</b>. Si vuelve a pasar, <b style="color:#fff">Reparar</b> borra solo la copia de la app guardada para usar sin conexión y la descarga de nuevo; tus operaciones no se tocan.</p>'+e+'<button type="button" id="rsRetry" style="font:600 17px system-ui;min-height:54px;border-radius:99px;border:0;background:#fff;color:#000">Reintentar</button><button type="button" id="rsFix" style="font:600 17px system-ui;min-height:54px;border-radius:99px;border:0;background:#1c1c1e;color:#fff">Reparar y recargar</button><p style="margin:0;color:#636366;font-size:12px">AMS · versión 11 · '+(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)?'app de inicio':'navegador')+' · '+String(navigator.userAgent).replace(/^.*?\(([^)]*)\).*$/,'$1').slice(0,60)+'</p>';
  (document.body||D).appendChild(d);d.querySelector('#rsRetry').onclick=function(){location.reload()};d.querySelector('#rsFix').onclick=function(){this.textContent='Reparando…';repair()}}
 window.AMS_RESCUE=show;window.AMS_REPAIR=repair;
 try{var th=localStorage.getItem('ams:theme');if(th==='light'||th==='dark')D.setAttribute('data-theme',th)}catch(x){}
@@ -399,6 +399,19 @@ label .chips{margin-top:2px}
 .tri{width:9px;height:9px;fill:currentColor;flex:none;vertical-align:baseline}.tri.d{transform:rotate(180deg)}
 .splash{display:grid;place-items:center;min-height:60vh;color:var(--ink)}.splash svg{width:76px;height:76px;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.45}}
+/* ===== precios en vivo ===== */
+.lvs{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;border:0;background:none;padding:6px 0 0;margin:0;color:var(--mu);font:500 13px/1.35 Inter;cursor:pointer;text-align:left;font-variant-numeric:tabular-nums}
+.lvs i{width:7px;height:7px;border-radius:50%;background:var(--fa);flex:none}
+.lvs i.on{background:var(--up);box-shadow:0 0 0 3px color-mix(in srgb,var(--up) 22%,transparent);animation:pulse 2s ease-in-out infinite}
+.lvs i.spin{width:11px;height:11px;background:none;border:2px solid var(--fa);border-top-color:var(--ink);animation:rot .8s linear infinite}
+.lvs b{font-weight:600;color:var(--ink)}.lvs b.up{color:var(--up)}.lvs b.dn{color:var(--dn)}
+.hero .lvs{color:#aeb8c7}.hero .lvs b{color:#fff}.hero .lvs b.up{color:#2fd07b}.hero .lvs b.dn{color:#ff7a70}
+@keyframes rot{to{transform:rotate(360deg)}}
+.swt{width:46px;height:28px;border-radius:99px;background:var(--sf3);position:relative;display:block;transition:background .15s;flex:none}
+.swt i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .15s}
+.swt.on{background:var(--up)}.swt.on i{transform:translateX(18px)}
+@media(prefers-reduced-motion:reduce){.lvs i.on,.lvs i.spin{animation:none}}
+
 /* ===== iconos y accesos rápidos ===== */
 .kic{display:none}
 .fresh{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;background:var(--sf2);border-radius:20px;padding:16px;margin:22px 0 4px}
@@ -861,11 +874,79 @@ function engine(){
     else if(f.type==='dividend'||f.type==='interest'){cash+=a;income+=a;if(f.ticker&&pos[f.ticker])pos[f.ticker].divs+=a}
     else{cash-=a;costs+=a}}
   let mv=0;const list=Object.values(pos);
-  for(const p of list){const m=S.marks[p.ticker];p.px=m?num(m.price):p.lastPx;p.fx=m&&num(m.fx)?num(m.fx):p.lastFx;p.markDate=m?m.date:null;
+  for(const p of list){const m=S.marks[p.ticker];p.px=m?num(m.price):p.lastPx;p.fx=m&&num(m.fx)?num(m.fx):p.lastFx;p.markDate=m?m.date:null;p.live=null;
+    const lv=LIVE_ON&&LV[p.ticker];if(lv&&lv.px>0&&(!m||!m.updatedAt||lv.f>=m.updatedAt)){if(p.ccy&&p.ccy!=='EUR'){if(lv.pxc>0){p.px=lv.pxc;p.fx=lv.px/lv.pxc}else p.px=lv.px/(p.fx||1)}else{p.px=lv.px;p.fx=1}p.live=lv;p.markDate=ymd(new Date(lv.f))}
     p.mv=p.qty*p.px*p.fx;p.unreal=p.mv-p.cost;p.total=p.unreal+p.realized+p.divs;mv+=p.mv;p.memo=S.memos.find(x=>x.ticker===p.ticker)}
   const nav=cash+mv;list.forEach(p=>p.w=nav>0?p.mv/nav:0);
   return{pos:list,open:list.filter(p=>p.qty>0).sort((a,b)=>b.mv-a.mv),closed,cash,mv,nav,contrib,income,costs,pnl:nav-contrib};
 }
+/* ---------- precios en vivo ----------
+   Cotización de LS Exchange (la bolsa de Lang & Schwarz, donde ejecuta Trade Republic) desde la API pública de onvista;
+   cripto desde CoinGecko. Solo se envía el ISIN o el símbolo del activo: nunca cantidades, importes ni datos tuyos.
+   El precio en vivo se usa al momento; en la base de datos se guarda como mucho una vez al día por activo
+   (con el cierre del día anterior), para que el historial tenga precios reales sin llenar el registro de cambios. */
+const jl=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch{return d}};
+let LV=jl('ams:live',{}),OV=jl('ams:ov',{}),LIVE_ON=(()=>{try{return localStorage.getItem('ams:liveoff')!=='1'}catch{return true}})();
+let LR=0,LB=0,LTm=0,LERR='',PDOWN=0;
+const OVA='https://api.onvista.de/api/v1/instruments/',OVT=['STOCK','FUND','ETF','ETC'],MKT=['_LSX','@_LUSG','_GAT','_GER','_TRO'];
+const CG={BTC:'bitcoin',ETH:'ethereum',SOL:'solana',XRP:'ripple',ADA:'cardano',DOGE:'dogecoin',LTC:'litecoin',DOT:'polkadot',LINK:'chainlink',AVAX:'avalanche-2',BCH:'bitcoin-cash',XLM:'stellar',UNI:'uniswap',MATIC:'matic-network',POL:'polygon-ecosystem-token',TRX:'tron',ETC:'ethereum-classic',ATOM:'cosmos',SHIB:'shiba-inu',PEPE:'pepe',AAVE:'aave',EOS:'eos',SAND:'the-sandbox',SUSHI:'sushi',COMP:'compound-governance-token',BNB:'binancecoin',NEAR:'near',ALGO:'algorand'};
+const benchNow=()=>{const l=LIVE_ON&&LV.EUNL,m=S.marks.EUNL;return l&&l.px>0&&(!m||!m.updatedAt||l.f>=m.updatedAt)?l.px:m?num(m.price):null};
+const isinOf=t=>{const x=S.trades.filter(y=>y.ticker===t&&y.isin).slice(-1)[0];if(x)return x.isin;for(const k in ISIN)if(ISIN[k]===t)return k;return /^[A-Z]{2}[A-Z0-9]{9}\d$/.test(t)?t:null};
+const hm=d=>new Date(d).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+async function jget(u){const c=window.AbortController?new AbortController():null,tm=setTimeout(()=>c&&c.abort(),9000);
+ try{const r=await fetch(u,{cache:'no-store',credentials:'omit',signal:c?c.signal:undefined});if(!r.ok){const e=new Error('HTTP '+r.status);e.status=r.status;throw e}return await r.json()}finally{clearTimeout(tm)}}
+async function ovRes(isin){const o=OV[isin];if(o&&(!o.none||Date.now()-o.at<6048e5))return o;
+ const j=await jget(OVA+'query?searchValue='+encodeURIComponent(isin)),x=(j.list||[]).find(y=>y.isin===isin&&OVT.includes(y.entityType));
+ OV[isin]=x?{type:x.entityType,id:String(x.entityValue)}:{none:1,at:Date.now()};try{localStorage.setItem('ams:ov',JSON.stringify(OV))}catch{}return OV[isin]}
+function ovPick(j,ccy){const L=((j&&j.quoteList)||{}).list||[],ok=L.filter(q=>num(q.last)>0&&q.datetimeLast&&q.market),eur=ok.filter(q=>q.isoCurrency==='EUR'),late=a=>a.slice().sort((x,y)=>String(y.datetimeLast).localeCompare(String(x.datetimeLast)))[0];
+ let q=null;for(const c of MKT){q=eur.find(x=>x.market.codeMarket===c);if(q)break}q=q||late(eur);if(!q)return null;
+ let qc=null;if(ccy&&ccy!=='EUR'){const m=j.quote;qc=m&&m.isoCurrency===ccy&&num(m.last)>0?m:late(ok.filter(x=>x.isoCurrency===ccy))||null}
+ return {px:num(q.last),prev:num(q.previousLast)||null,prevDate:q.datetimePreviousLast?ymd(new Date(q.datetimePreviousLast)):null,at:q.datetimeLast,src:q.market.name||'Bolsa',pxc:qc?num(qc.last):null}}
+const sane=(t,px)=>{const p=engine.last&&engine.last.pos.find(x=>x.ticker===t),ref=p?p.px*p.fx:num(S.marks[t]?.price)*(num(S.marks[t]?.fx)||1);return !ref||(px>ref*.5&&px<ref*2)};
+async function liveRefresh(force){const got=[],miss=[];
+ if(!LIVE_ON||LR||!db||S.loaded.size<COLS.length)return {got,miss,skip:1};
+ if(!force&&(document.visibilityState==='hidden'||Date.now()<LB))return {got,miss,skip:1};
+ LR=1;paintLive();
+ try{const e=engine();engine.last=e;const want=[...new Set(e.open.map(p=>p.ticker).concat('EUNL'))],cr=want.filter(t=>CG[t]&&!isinOf(t));
+  if(cr.length){try{const j=await jget('https://api.coingecko.com/api/v3/simple/price?vs_currencies=eur&include_24hr_change=true&include_last_updated_at=true&ids='+cr.map(t=>CG[t]).join(','));
+    for(const t of cr){const r=j[CG[t]];if(r&&r.eur>0&&sane(t,r.eur)){const pct=r.eur_24h_change!=null?r.eur_24h_change/100:null;LV[t]={px:r.eur,prev:pct!=null?r.eur/(1+pct):null,pct,at:new Date((r.last_updated_at||Date.now()/1e3)*1e3).toISOString(),src:'CoinGecko',f:new Date().toISOString()};got.push(t)}else miss.push(t)}}
+   catch(err){if(err&&err.status===429)LB=Date.now()+12e4;miss.push(...cr)}}
+  for(const t of want){if(cr.includes(t))continue;const isin=isinOf(t);if(!isin){if(t!=='EUNL')miss.push(t);continue}
+   try{const r=await ovRes(isin);if(!r||r.none){if(t!=='EUNL')miss.push(t);continue}
+    const p=e.pos.find(x=>x.ticker===t),q=ovPick(await jget(OVA+r.type+'/'+r.id+'/snapshot'),p&&p.ccy);
+    if(!q||!sane(t,q.px)){miss.push(t);continue}
+    LV[t]={...q,pct:q.prev?q.px/q.prev-1:null,f:new Date().toISOString()};got.push(t)}
+   catch(err){if(err&&err.status===429){LB=Date.now()+12e4;LERR='La fuente de precios pide esperar: reintento en 2 min';break}if(t!=='EUNL')miss.push(t)}
+   await new Promise(r=>setTimeout(r,180))}
+  try{localStorage.setItem('ams:live',JSON.stringify(LV))}catch{}
+  if(got.length){if(Date.now()>=LB)LERR='';await liveKeep(got)}else if(!LERR)LERR=navigator.onLine===false?'Sin conexión: precios de la última vez':'No se han podido traer precios';
+ }finally{LR=0;LTm=Date.now();paintLive();if(got.length)safeRender()}
+ return {got,miss}}
+/* una vez al día por activo: precio de hoy y cierre real del día anterior en el historial */
+async function liveKeep(ts){const e=engine();
+ for(const t of ts){const lv=LV[t],m=S.marks[t];if(!lv||!(lv.px>0)||(m&&m.date===today()))continue;
+  const p=e.pos.find(x=>x.ticker===t),ne=p&&p.ccy&&p.ccy!=='EUR',price=ne?(lv.pxc>0?lv.pxc:lv.px/(p.fx||1)):lv.px,fx=ne?(lv.pxc>0?lv.px/lv.pxc:(p.fx||1)):1;
+  const d=mkMark(t,price,fx);d.src='live';d.venue=lv.src;d.updatedAt=lv.f;
+  if(lv.prev>0&&lv.prevDate&&lv.prevDate<today())d.h=Object.fromEntries(Object.entries({...d.h,[lv.prevDate]:Math.round(lv.prev*1e6)/1e6}).sort((a,b)=>a[0].localeCompare(b[0])).slice(-400));
+  try{BULK=true;await put('marks',t,d);S.marks[t]={...d,id:t}}catch{}finally{BULK=false}}}
+function dayChg(e){let v=0,b=0;for(const p of e.open){const l=p.live;if(!l||!(l.prev>0))continue;const now=p.qty*p.px*p.fx,was=now*l.prev/l.px;v+=now-was;b+=was}return b?{v,p:v/b}:null}
+function liveTxt(){if(!LIVE_ON)return '';const e=engine(),ls=e.open.map(p=>p.live).filter(Boolean);
+ if(!ls.length)return LR?'<i class="spin"></i>Trayendo precios en vivo…':`<i></i>${esc(LERR||'Toca para traer precios en vivo')}`;
+ const at=ls.map(x=>x.at).sort().pop(),age=(Date.now()-new Date(at))/6e4,src=[...new Set(ls.map(x=>x.src))].join(', '),d=dayChg(e);
+ const when=age<30?'En vivo · '+hm(at):'Última cotización '+new Date(at).toLocaleString('es-ES',{weekday:'short',hour:'2-digit',minute:'2-digit'});
+ return `<i class="${LR?'spin':age<30?'on':''}"></i><span>${when} · ${esc(src)}${LERR?' · '+esc(LERR):''}</span>${d?`<b class="${C(d.v)}">Hoy ${d.v<0?'−':'+'}${EUR(Math.abs(d.v))} (${P(d.p)})</b>`:''}`}
+const liveLine=()=>LIVE_ON&&engine().open.length?`<button type="button" class="lvs" data-act="live" aria-live="polite">${liveTxt()}</button>`:'';
+function paintLive(){const h=liveTxt();document.querySelectorAll('.lvs').forEach(x=>x.innerHTML=h)}
+function safeRender(n=0){const a=document.activeElement,busy=PDOWN||(a&&$('view').contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName));if(busy&&n<40)return setTimeout(()=>safeRender(n+1),1500);render()}
+addEventListener('pointerdown',()=>PDOWN=1,true);addEventListener('pointerup',()=>PDOWN=0,true);addEventListener('pointercancel',()=>PDOWN=0,true);
+setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()-LTm>55e3)liveRefresh();else paintLive()},15e3);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-LTm>15e3)liveRefresh()});
+addEventListener('online',()=>liveRefresh(true));
+async function livePrices(){if(!LIVE_ON)return openPrices();toast('Actualizando precios…');const r=await liveRefresh(true);
+ if(r.skip&&LR)return;const m=r.miss.filter((x,i,a)=>a.indexOf(x)===i);
+ if(m.length)toast(`${r.got.filter(x=>x!=='EUNL').length?'Precios al día. ':''}Sin cotización en vivo: ${m.join(', ')}`,'Anotar',()=>openPrices());
+ else if(r.got.length)toast('Precios al día · '+[...new Set(r.got.map(t=>LV[t].src))].join(', '),'Editar a mano',()=>openPrices());
+ else toast(LERR||'No se han podido traer precios','Anotar a mano',()=>openPrices())}
 /* Historial diario estimado: se rehace con las operaciones, los flujos y los precios conocidos de cada activo
    (precio de cada operación, precios guardados en los cierres y último precio anotado), interpolando entre ellos. */
 const mkMark=(t,price,fx)=>{const h=Object.entries({...(S.marks[t]?.h||{}),[today()]:Math.round(price*fx*1e6)/1e6}).sort((a,b)=>a[0].localeCompare(b[0])).slice(-400);return {price,fx,date:today(),h:Object.fromEntries(h),updatedAt:new Date().toISOString()}};
@@ -895,7 +976,7 @@ function perf(nowNav){
    pts=H.map(h=>{seen.add(h.date);const o=off.get(h.date);return o?{date:h.date,nav:num(o.nav),bench:num(o.bench)||h.b||null,official:true,e:h.nav}:{date:h.date,nav:h.nav,bench:h.b||null,est:!h.origin,origin:!!h.origin}});
    S.navs.forEach(n=>{if(!seen.has(n.date))pts.push({date:n.date,nav:num(n.nav),bench:num(n.bench)||null,official:true})});
    pts.sort((a,b)=>a.date.localeCompare(b.date));
-   const z=pts[pts.length-1];if(z.date===today()&&!z.official)Object.assign(z,{nav:z.nav,e:z.nav,live:true,est:false,bench:S.marks.EUNL?num(S.marks.EUNL.price):z.bench});
+   const z=pts[pts.length-1];if(z.date===today()&&!z.official)Object.assign(z,{nav:z.nav,e:z.nav,live:true,est:false,bench:benchNow()??z.bench});
    // la estimación pasa por cada cierre oficial y por el valor de hoy: se reparte la diferencia entre anclas
    const A=pts.filter(p=>p.official||p.origin||p.live).map(p=>[pd(p.date).getTime(),p.live?nowNav-p.e:p.official&&p.e!=null?p.nav-p.e:0]);
    if(A.length>1){let j=0;pts.forEach(p=>{if(!p.est)return;const x=pd(p.date).getTime();while(j<A.length-2&&A[j+1][0]<x)j++;const [x0,r0]=A[j],[x1,r1]=A[j+1];p.nav+=x1>x0?r0+(r1-r0)*Math.min(1,Math.max(0,(x-x0)/(x1-x0))):r0})}
@@ -904,7 +985,7 @@ function perf(nowNav){
    pts=S.navs.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(x=>({date:x.date,nav:num(x.nav),bench:num(x.bench)||null,official:true}));
    const fd=S.flows.map(f=>f.date).filter(Boolean).sort()[0];
    if(fd&&(!pts.length||fd<=pts[0].date)){const d=pd(fd);d.setDate(d.getDate()-1);pts.unshift({date:ymd(d),nav:0,bench:null,origin:true})}
-   if(!pts.length||pts[pts.length-1].date<today())pts.push({date:today(),nav:nowNav,bench:S.marks.EUNL?num(S.marks.EUNL.price):null,live:true});
+   if(!pts.length||pts[pts.length-1].date<today())pts.push({date:today(),nav:nowNav,bench:benchNow(),live:true});
   }
   const fl=S.flows.filter(f=>f.date).slice().sort((a,b)=>a.date.localeCompare(b.date)),ext=f=>f.type==='deposit'?num(f.amount):f.type==='withdrawal'?-num(f.amount):0;
   let idx=100,peak=100,mdd=0,b0=null,bi=null,fi=0,cf=0;const rows=[];
@@ -1017,7 +1098,7 @@ V.resumen=()=>{const e=engine(),pf=perf(e.nav),s=S.settings;
  return `<div class="ph"><div><h1>${hello()}</h1><p>${esc(s.name||'AMS Private Capital')} · valoración a ${fdate(today())} · referencia ${esc(s.bench||'MSCI World (EUNL)')}</p></div><div class="btns"><button class="btn" data-act="prices">Precios</button><button class="btn" data-act="flow">${IC.cash}Capital</button><button class="btn" data-act="nav">${IC.flag}Cerrar periodo</button><button class="btn p" data-act="trade">${IC.plus}Operación</button></div></div>
  ${setupCard()}
  <div class="grid">
- <div class="card hero s8"><div class="hd"><div><div class="k">Valor liquidativo</div><div class="big">${EUR(e.nav)}</div>
+ <div class="card hero s8"><div class="hd"><div><div class="k">Valor liquidativo</div><div class="big">${EUR(e.nav)}</div>${liveLine()}
   <div class="btns" style="margin-top:10px"><span class="pill ${pf.tot>=0?'g':'r'}">${P(pf.tot)} desde inicio</span><span class="pill ${e.pnl>=0?'g':'r'}">${e.pnl>=0?'+':''}${EUR(e.pnl)} de resultado</span>${pf.alpha!=null?`<span class="pill ${pf.alpha>=0?'g':'r'}">${P(pf.alpha)} frente al índice</span>`:''}</div></div>${rangeSeg()}</div>
   ${area('chHero',pf.rows,true)}
   <div class="k" style="display:flex;gap:16px;margin-top:6px"><span><b style="color:#ffffff">━</b> AMS (base 100)</span><span><b style="color:#5d687b">╍</b> ${esc(s.bench||'MSCI World')}</span></div></div>
@@ -1169,7 +1250,7 @@ function fresh(){if(S.trades.length||S.flows.length||S.loaded.size<COLS.length||
  return `<div class="fresh"><i>${IC.phone}</i><div><b>${STANDALONE?'Esta app empieza vacía':'Aún no hay datos en este dispositivo'}</b><p>${STANDALONE?'En iPhone, la app de la pantalla de inicio guarda sus datos aparte de Safari. Trae aquí tu historial:':'Trae tu historial en un paso:'} importa el archivo de Trade Republic o restaura tu copia de seguridad.</p><div class="fb"><button type="button" class="btn p" data-act="trimport">${IC.imp}Importar</button><button type="button" class="btn" data-act="import">${IC.up}Restaurar copia</button></div></div></div>`}
 MV.resumen=()=>{const e=engine(),pf=perf(e.nav),pts=inRange(pf.rows),ch=chg(pts),nx=pend()[0],ck=checksOf(e),ok=ck.filter(c=>c[0]).length,un=e.open.reduce((s,p)=>s+p.unreal,0),F=fresh();
  return `<section class="trh"><div class="k">Patrimonio</div><div class="mbig" id="heroV">${EUR(e.nav)}</div>
- <div class="trc ${C(ch.pl)}" id="heroC">${TRI(ch.pl)}${EUR(Math.abs(ch.pl))} (${E(Math.abs(ch.pc*100))} %)<span>${RL[S.range]||''}</span></div></section>
+ <div class="trc ${C(ch.pl)}" id="heroC">${TRI(ch.pl)}${EUR(Math.abs(ch.pl))} (${E(Math.abs(ch.pc*100))} %)<span>${RL[S.range]||''}</span></div>${liveLine()}</section>
  ${F||`<div class="trchart">${area('chM',pf.rows,false,200,true,true)}</div>${pts.length>=2?trRange():''}`}
  <div class="qk"><button type="button" class="p" data-act="trade"><i>${IC.plus}</i>Comprar</button><button type="button" data-act="sellpick"><i>${IC.sell}</i>Vender</button><button type="button" data-act="trimport"><i>${IC.imp}</i>Importar</button><button type="button" data-act="prices"><i>${IC.trend}</i>Precios</button><button type="button" data-act="flow"><i>${IC.cash}</i>Aportar</button><button type="button" data-act="order"><i>${IC.cal}</i>Planificar</button><button type="button" data-act="nav"><i>${IC.flag}</i>Cierre</button><button type="button" data-act="sheet"><i>${IC.more}</i>Más</button></div>
  ${setupCard()?`<div class="msec"><h2>Primeros pasos</h2></div>`+setupCard().replace(/<div class="hd">.*?<\/div><\/div>/,''):''}
@@ -1182,7 +1263,7 @@ MV.resumen=()=>{const e=engine(),pf=perf(e.nav),pts=inRange(pf.rows),ch=chg(pts)
  <div class="card">${ck.map(([g,t,d])=>`<div class="check"><i style="background:${g?'var(--up)':'var(--warn)'}">${g?'✓':'!'}</i><div>${esc(t)}<span>${esc(d)}</span></div></div>`).join('')}</div>`};
 
 MV.cartera=()=>{const e=engine(),un=e.open.reduce((s,p)=>s+p.unreal,0),re=e.closed.reduce((s,x)=>s+x.pnl,0),w=S.memos.filter(m=>m.status==='watch'),cost=e.open.reduce((s,p)=>s+p.cost,0);
- return `<h1 class="trt">Cartera</h1><div class="trh" style="padding:0"><div class="k">Valor de las inversiones</div><div class="mbig">${EUR(e.mv)}</div><div class="trc ${C(un)}">${TRI(un)}${EUR(Math.abs(un))} (${E(Math.abs(cost?un/cost*100:0))} %)<span>Resultado latente</span></div></div>
+ return `<h1 class="trt">Cartera</h1><div class="trh" style="padding:0"><div class="k">Valor de las inversiones</div><div class="mbig">${EUR(e.mv)}</div><div class="trc ${C(un)}">${TRI(un)}${EUR(Math.abs(un))} (${E(Math.abs(cost?un/cost*100:0))} %)<span>Resultado latente</span></div>${liveLine()}</div>
  <div class="msec"><h2>Asignación</h2><span class="k">${e.nav?E(e.mv/e.nav*100,0):0} % invertido</span></div><div class="card">${allocBar(e)}</div>
  <div class="msec"><h2>${e.open.length===1?'1 posición':e.open.length+' posiciones'}</h2><button type="button" data-act="prices">Actualizar precios</button></div>${posList(e.open,e)}
  <div class="msec"><h2>Resumen</h2></div><div class="kvl"><div><span>Patrimonio</span><b>${EUR(e.nav)}</b></div><div><span>Invertido</span><b>${EUR(e.mv)}</b></div><div><span>Efectivo</span><b>${EUR(e.cash)}</b></div><div><span>Resultado latente</span><b class="${C(un)}">${EUR(un)}</b></div><div><span>Resultado realizado</span><b class="${C(re)}">${EUR(re)}</b></div></div>
@@ -1220,7 +1301,7 @@ function posSheet(t){const e=engine(),p=e.pos.find(x=>x.ticker===t),m=S.memos.fi
  $('psT').textContent=(m?.name||p?.name||KNOWN[t]?.[0]||t);$('psS').textContent=t+' · '+(p?.book||m?.book||KNOWN[t]?.[1]||'')+(held?' · '+E(p.w*100,1)+' % de la cartera':' · sin posición');
  const val=[num(m?.bear),num(m?.base),num(m?.bull)];const vr=val[0]&&val[2]&&px&&val[2]>val[0]?Math.max(0,Math.min(100,(px-val[0])/(val[2]-val[0])*100)):null;
  $('psB').innerHTML=(held?`<div class="pshero"><div class="k">Tu posición</div><div class="mbig">${EUR(p.mv)}</div><div class="trc ${C(p.unreal)}">${TRI(p.unreal)}${EUR(Math.abs(p.unreal))} (${E(Math.abs(p.cost?p.unreal/p.cost*100:0))} %)<span>Desde la compra</span></div></div>
- <div class="kvl"><div><span>Títulos</span><b>${E(p.qty,4)}</b></div><div><span>Precio medio de compra</span><b>${EUR(p.cost/p.qty)}</b></div><div><span>Último precio · ${p.markDate?fdate(p.markDate):'de compra'}</span><b>${E(p.px)} ${esc(p.ccy)}</b></div><div><span>Peso en la cartera</span><b>${E(p.w*100,1)} %</b></div><div><span>Realizado + dividendos</span><b class="${C(p.realized+p.divs)}">${EUR(p.realized+p.divs)}</b></div></div>`:(px?`<div class="pshero"><div class="k">Último precio</div><div class="mbig">${E(px)}</div></div>`:''))+
+ <div class="kvl"><div><span>Títulos</span><b>${E(p.qty,4)}</b></div><div><span>Precio medio de compra</span><b>${EUR(p.cost/p.qty)}</b></div>${p.live?`<div><span>Cotización · ${esc(p.live.src)} · ${hm(p.live.at)}</span><b>${E(p.px)} ${esc(p.ccy)}</b></div>${p.live.pct!=null?`<div><span>Hoy</span><b class="${C(p.live.pct)}">${P(p.live.pct)}</b></div>`:''}`:`<div><span>Último precio · ${p.markDate?fdate(p.markDate):'de compra'}</span><b>${E(p.px)} ${esc(p.ccy)}</b></div>`}<div><span>Peso en la cartera</span><b>${E(p.w*100,1)} %</b></div><div><span>Realizado + dividendos</span><b class="${C(p.realized+p.divs)}">${EUR(p.realized+p.divs)}</b></div></div>`:(px?`<div class="pshero"><div class="k">Último precio</div><div class="mbig">${E(px)}</div></div>`:''))+
  `<div class="pslinks">${held?`<button class="btn" data-act="mark" data-t="${esc(t)}">${UPD}Precio</button>`:''}<button class="btn" data-act="order" data-t="${esc(t)}">${CAL}Planificar</button></div>`+
  (m?`<div><h3>Tesis</h3><p>${esc(m.thesis||'Sin tesis escrita.')}</p></div>${m.entry?`<div><h3>Condición de entrada</h3><p>${esc(m.entry)}</p></div>`:''}${m.exit?`<div><h3>Condición de salida</h3><p>${esc(m.exit)}</p></div>`:''}
   ${vr!=null?`<div><h3>Valoración (${esc(m.vccy||'')})</h3><div style="position:relative;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--dn),var(--warn),var(--up));margin:14px 0 8px"><i style="position:absolute;left:${vr}%;top:-5px;width:4px;height:18px;border-radius:2px;background:var(--ink);transform:translateX(-50%)"></i></div><div style="display:flex;justify-content:space-between;font-size:12.5px" class="mu"><span>Pesimista ${E(val[0])}</span><span>Base ${E(val[1])}</span><span>Optimista ${E(val[2])}</span></div></div>`:''}
@@ -1241,7 +1322,7 @@ function moreSheet(){const L=[['rendimiento','Rendimiento','TWR, volatilidad, Sh
  const lock=$('logout')&&!$('logout').hidden&&!window.AMS_CLOUD;let hasPin=false;try{const p=localStorage.getItem('ams:v1:_pin');hasPin=!!p&&p!=='none'}catch{}
  $('moreS').textContent=(S.settings.name||'AMS Private Capital')+' · '+$('sync').textContent;$('moreB').innerHTML=`<div class="mgrid">${L.map(([h,t,d,ic])=>`<a href="#${h}" data-close-sheet><span class="ic">${ic}</span><b>${t}</b><small>${d}</small></a>`).join('')}</div>
  <div class="msec"><h2>Datos</h2></div><div class="list">${row('data-act="trimport"',IC.imp,'Importar de Trade Republic','Operaciones, aportaciones y dividendos')}${row('data-act="backup"',IC.dl,'Copia de seguridad','Descarga todos tus datos en un archivo')}${row('data-act="import"',IC.up,'Restaurar copia','Añade lo que falte desde un archivo')}</div>
- <div class="msec"><h2>App</h2></div><div class="list"><div class="li"><span class="ic">${IC.moon}</span><div><b>Apariencia</b></div><div class="seg3" role="group" aria-label="Apariencia">${[['auto','Auto'],['light','Claro'],['dark','Oscuro']].map(([k,t])=>`<button type="button" data-theme-set="${k}" class="${curTheme()===k?'on':''}" aria-pressed="${curTheme()===k}">${t}</button>`).join('')}</div></div>${lock?(hasPin?row('data-act="lock"',IC.lock,'Bloquear ahora','Pide el código para volver a entrar'):row('data-act="lock"',IC.lock,'Crear código de acceso','Protege la app con 4 dígitos')):''}${row('data-act="repair"',IC.wrench,'Reparar la app','Si no carga bien. Tus datos no se tocan')}</div>`;
+ <div class="msec"><h2>App</h2></div><div class="list"><button type="button" class="li" data-act="livetoggle" role="switch" aria-checked="${LIVE_ON}"><span class="ic">${IC.trend}</span><div><b>Precios en vivo</b><small style="white-space:normal">Cada minuto desde LS Exchange. Solo se envía el ISIN, nunca cantidades</small></div><div class="r"><span class="swt ${LIVE_ON?'on':''}"><i></i></span></div></button><div class="li"><span class="ic">${IC.moon}</span><div><b>Apariencia</b></div><div class="seg3" role="group" aria-label="Apariencia">${[['auto','Auto'],['light','Claro'],['dark','Oscuro']].map(([k,t])=>`<button type="button" data-theme-set="${k}" class="${curTheme()===k?'on':''}" aria-pressed="${curTheme()===k}">${t}</button>`).join('')}</div></div>${lock?(hasPin?row('data-act="lock"',IC.lock,'Bloquear ahora','Pide el código para volver a entrar'):row('data-act="lock"',IC.lock,'Crear código de acceso','Protege la app con 4 dígitos')):''}${row('data-act="repair"',IC.wrench,'Reparar la app','Si no carga bien. Tus datos no se tocan')}</div>`;
  open('dMore')}
 
 Object.assign(TITLE,{plan:'Plan',actividad:'Actividad'});
@@ -1575,7 +1656,7 @@ async function trCommit(btn){const P=TRX.plan;if(!P)return;const B=trBuild(P),al
    for(const o of pend()){const m=Object.entries(ids).find(([id,t])=>!used.has(id)&&t.ticker===o.ticker&&t.side===(o.side||'BUY')&&Math.abs(days(o.date,t.date))<=5);
     if(m){used.add(m[0]);await doneOrder(o.id,m[0],now);lk++;hit++}}
    if(!hit)break}
-  $('dTR').close();toast(`${n} registros importados de Trade Republic`+(lk?` · ${lk} ${lk>1?'órdenes ejecutadas':'orden ejecutada'}`:''),'Actualizar precios',()=>openPrices())}
+  $('dTR').close();toast(`${n} registros importados de Trade Republic`+(lk?` · ${lk} ${lk>1?'órdenes ejecutadas':'orden ejecutada'}`:''),'Precios',()=>livePrices());liveRefresh(true)}
  catch{toast(`Se importaron ${n} de ${all.length}. Vuelve a elegir el archivo para completar el resto`);btn.disabled=false}
  finally{BULK=false}}
 $('dTR').addEventListener('change',async ev=>{const t=ev.target;
@@ -1591,12 +1672,13 @@ document.addEventListener('submit',async ev=>{if(ev.target.id!=='fSet')return;ev
 
 function confirmBtn(b,fn){if(b.dataset.sure){fn()}else{b.dataset.sure=1;const t=b.textContent;b.textContent='¿Seguro?';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent=t}},3000)}}
 const ACT={
- trade:t=>MOB.matches?openPad(t,'BUY'):openTrade(t),sell:t=>MOB.matches?openPad(t,'SELL'):openTrade(t,'SELL'),sellpick:()=>MOB.matches?openPad('','SELL'):openTrade('','SELL'),sheet:()=>open('dAct'),more:()=>moreSheet(),pal:()=>palOpen(),pos:t=>posSheet(t),tx:k=>txSheet(k),viewmemo:t=>viewMemo(t),memo:t=>openMemo(t),order:t=>openOrder(t),prices:()=>openPrices(),
+ trade:t=>MOB.matches?openPad(t,'BUY'):openTrade(t),sell:t=>MOB.matches?openPad(t,'SELL'):openTrade(t,'SELL'),sellpick:()=>MOB.matches?openPad('','SELL'):openTrade('','SELL'),sheet:()=>open('dAct'),more:()=>moreSheet(),pal:()=>palOpen(),pos:t=>posSheet(t),tx:k=>txSheet(k),viewmemo:t=>viewMemo(t),memo:t=>openMemo(t),order:t=>openOrder(t),prices:()=>livePrices(),live:()=>{if(!LR)liveRefresh(true)},
+ livetoggle:()=>{LIVE_ON=!LIVE_ON;try{LIVE_ON?localStorage.removeItem('ams:liveoff'):localStorage.setItem('ams:liveoff','1')}catch{}render();moreSheet();if(LIVE_ON)liveRefresh(true)},
  exec:id=>{const o=S.orders.find(x=>x.id===id);if(o)openTrade(o.ticker,o.side,{amt:num(o.amount),why:'Orden planificada'+(o.note?': '+o.note:''),orderId:id})},
  setup:k=>{location.hash=k==='mandato'?'mandato':'resumen';if(k!=='mandato')ACT[k]()},
  flow:()=>{$('fFlow').reset();$('fDate').value=today();open('dFlow')},
  mark:t=>{markT=t;const p=engine().pos.find(x=>x.ticker===t);$('markInfo').textContent=(p?.name||t)+' · precio en '+(p?.ccy||'EUR');$('kPx').value=p?.px??'';$('kFx').value=p?.fx??1;open('dMark')},
- nav:()=>{const e=engine();if(e.open.some(p=>!p.markDate||p.markDate<today())&&!ACT.nav.skip){toast('Hay precios sin actualizar hoy','Actualizar',()=>openPrices())}$('fNav').reset();$('nDate').value=today();$('nNav').value=e.nav.toFixed(2);if(S.marks.EUNL)$('nBench').value=S.marks.EUNL.price;open('dNav')},
+ nav:()=>{const e=engine();if(e.open.some(p=>!p.markDate||p.markDate<today())&&!ACT.nav.skip){toast('Hay precios sin actualizar hoy','Actualizar',()=>openPrices())}$('fNav').reset();$('nDate').value=today();$('nNav').value=e.nav.toFixed(2);if(benchNow()!=null)$('nBench').value=benchNow();open('dNav')},
  letter:()=>{$('fLetter').reset();$('lDate').value=today();open('dLetter')},
  import:()=>{$('fImport').reset();open('dImport')},trimport:()=>trOpen(),
  lock:()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());$('logout').click()},
@@ -1647,6 +1729,7 @@ addEventListener('keydown',ev=>{if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase(
 
 /* ---------- conexión ---------- */
 render();document.documentElement.setAttribute('data-booted','1');
+addEventListener('ams-update',()=>toast('Hay una versión nueva de la app','Actualizar',()=>location.reload()));
 window.AMS_ONERR=m=>toast('Algo ha fallado: '+String(m).slice(0,90),'Reparar',()=>window.AMS_RESCUE?.());
 (async()=>{
  const cu=window.claude?.use;
@@ -1660,7 +1743,7 @@ window.AMS_ONERR=m=>toast('Algo ha fallado: '+String(m).slice(0,90),'Reparar',()
    if(c==='settings')S.settings=rows.find(r=>r.id==='main')||{};
    else if(c==='marks'){S.marks={};rows.forEach(r=>S.marks[r.id]=r)}
    else S[c]=rows;
-   if(!snap.metadata.fromCache){S.loaded.add(c);if(S.loaded.size===COLS.length){clearTimeout(timer);$('sync').textContent=window.AMS_MODE_LABEL||'Sincronizado'}}
+   if(!snap.metadata.fromCache){S.loaded.add(c);if(S.loaded.size===COLS.length){clearTimeout(timer);$('sync').textContent=window.AMS_MODE_LABEL||'Sincronizado';if(!liveRefresh.started){liveRefresh.started=1;setTimeout(()=>liveRefresh(true),300)}}}
    if(!rq)rq=requestAnimationFrame(()=>{rq=0;render()});
   },err=>{clearTimeout(timer);$('sync').textContent='Error de conexión ('+(err?.code||'?')+')'})}
 })();
