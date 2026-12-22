@@ -31,7 +31,7 @@ function repair(){var p=[];try{if(navigator.serviceWorker&&navigator.serviceWork
 function show(){if(shown)return;shown=true;var d=document.createElement('div');d.id='amsRescue';d.setAttribute('role','alertdialog');
  d.style.cssText='position:fixed;inset:0;z-index:99;background:#000;color:#fff;font:16px/1.45 -apple-system,system-ui,sans-serif;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));overflow:auto';
  var e=errs.length?'<div style="background:#161617;border-radius:14px;padding:12px 14px;font:13px/1.45 ui-monospace,Menlo,monospace;color:#ff8a80;word-break:break-word">'+errs.slice(0,6).map(function(m){return String(m).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}).join('<br>')+'</div>':'';
- d.innerHTML='<svg width="64" height="64" style="color:#fff;display:block" viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="32" cy="32" r="30.2" stroke-width="1.5"/><circle cx="32" cy="32" r="27" stroke-width=".7"/><circle cx="32" cy="32" r="23.6" stroke-width=".9" stroke-dasharray=".9 2.05"/><path d="M32 5.2v7.4M32 51.4v7.4" stroke-width="1"/><path d="M20.4 43.6V24.4M43.6 43.6V24.4" stroke-width="3.1"/><path d="M20.4 24.4L32 40.2l11.6-15.8" stroke-width="1.6" stroke-linejoin="miter"/><path d="M17.2 43.6h6.4M40.4 43.6h6.4M17.6 24.4h4.4M42 24.4h4.4" stroke-width="1.3"/><path d="M32 22.2v25.6" stroke-width=".9"/><g fill="currentColor" stroke="none"><path d="M32 13.6l1.15 2.6 2.8.25-2.12 1.85.64 2.75L32 19.6l-2.47 1.45.64-2.75-2.12-1.85 2.8-.25z"/><circle cx="32" cy="47.2" r="1"/></g></svg><h1 style="font:700 26px/1.15 system-ui;margin:0">La app no ha terminado de cargar</h1><p style="margin:0;color:#a1a1a6">Tus datos siguen guardados en este dispositivo. Pulsa <b style="color:#fff">Reintentar</b>. Si vuelve a pasar, <b style="color:#fff">Reparar</b> borra solo la copia de la app guardada para usar sin conexión y la descarga de nuevo; tus operaciones no se tocan.</p>'+e+'<button type="button" id="rsRetry" style="font:600 17px system-ui;min-height:54px;border-radius:99px;border:0;background:#fff;color:#000">Reintentar</button><button type="button" id="rsFix" style="font:600 17px system-ui;min-height:54px;border-radius:99px;border:0;background:#1c1c1e;color:#fff">Reparar y recargar</button><p style="margin:0;color:#636366;font-size:12px">AMS · versión 17 · '+(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)?'app de inicio':'navegador')+' · '+String(navigator.userAgent).replace(/^.*?\(([^)]*)\).*$/,'$1').slice(0,60)+'</p>';
+ d.innerHTML='<svg width="64" height="64" style="color:#fff;display:block" viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="32" cy="32" r="30.2" stroke-width="1.5"/><circle cx="32" cy="32" r="27" stroke-width=".7"/><circle cx="32" cy="32" r="23.6" stroke-width=".9" stroke-dasharray=".9 2.05"/><path d="M32 5.2v7.4M32 51.4v7.4" stroke-width="1"/><path d="M20.4 43.6V24.4M43.6 43.6V24.4" stroke-width="3.1"/><path d="M20.4 24.4L32 40.2l11.6-15.8" stroke-width="1.6" stroke-linejoin="miter"/><path d="M17.2 43.6h6.4M40.4 43.6h6.4M17.6 24.4h4.4M42 24.4h4.4" stroke-width="1.3"/><path d="M32 22.2v25.6" stroke-width=".9"/><g fill="currentColor" stroke="none"><path d="M32 13.6l1.15 2.6 2.8.25-2.12 1.85.64 2.75L32 19.6l-2.47 1.45.64-2.75-2.12-1.85 2.8-.25z"/><circle cx="32" cy="47.2" r="1"/></g></svg><h1 style="font:700 26px/1.15 system-ui;margin:0">La app no ha terminado de cargar</h1><p style="margin:0;color:#a1a1a6">Tus datos siguen guardados en este dispositivo. Pulsa <b style="color:#fff">Reintentar</b>. Si vuelve a pasar, <b style="color:#fff">Reparar</b> borra solo la copia de la app guardada para usar sin conexión y la descarga de nuevo; tus operaciones no se tocan.</p>'+e+'<button type="button" id="rsRetry" style="font:600 17px system-ui;min-height:54px;border-radius:99px;border:0;background:#fff;color:#000">Reintentar</button><button type="button" id="rsFix" style="font:600 17px system-ui;min-height:54px;border-radius:99px;border:0;background:#1c1c1e;color:#fff">Reparar y recargar</button><p style="margin:0;color:#636366;font-size:12px">AMS · versión 18 · '+(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)?'app de inicio':'navegador')+' · '+String(navigator.userAgent).replace(/^.*?\(([^)]*)\).*$/,'$1').slice(0,60)+'</p>';
  (document.body||D).appendChild(d);d.querySelector('#rsRetry').onclick=function(){location.reload()};d.querySelector('#rsFix').onclick=function(){this.textContent='Reparando…';repair()}}
 window.AMS_RESCUE=show;window.AMS_REPAIR=repair;
 try{var th=localStorage.getItem('ams:theme');if(th==='light'||th==='dark')D.setAttribute('data-theme',th)}catch(x){}
@@ -911,6 +911,12 @@ dialog.pad{display:none}
 .vzvr .vzvn span{font-weight:650}.vzvr .vzvn b{font-weight:750}
 .vzsh{display:flex;justify-content:space-between;gap:8px 16px;align-items:center;margin-top:12px;padding:12px 14px;background:var(--sf2);border-radius:14px;font-size:14px;flex-wrap:wrap}
 .vzsh>b{white-space:nowrap}
+.vzbq{display:flex;align-items:center;gap:12px;margin:2px 0 12px;padding:10px 12px;background:var(--sf2);border-radius:14px}
+.vzbq>div:nth-child(2){flex:1;min-width:0}.vzbq b{display:block;font-size:14px}.vzbq small{display:block;color:var(--mu);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vzbq small i.on{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gg,#21c26b);margin-right:5px;vertical-align:1px}
+.vzbqn{text-align:right;flex:none}.vzbqn b{font-size:16px}
+.incq{display:block;margin:4px 0 4px}.incq input{width:100%}
+#incS .li small{white-space:normal}
 .vzlg{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:12.5px;color:var(--mu);margin-top:10px}
 .vzlg i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:7px}
 .vzlg i.a{background:var(--ink)}.vzlg i.b{background:repeating-linear-gradient(90deg,var(--mu) 0 4px,transparent 4px 7px)}.vzlg i.c{background:var(--bench)}
@@ -1321,7 +1327,7 @@ async function liveRefresh(force){const got=[],miss=[];
    catch(err){if(err&&err.status===429)LB=Date.now()+12e4;miss.push(...cr)}}
   for(const t of want){if(cr.includes(t))continue;const isin=isinOf(t);if(!isin){if(t!==BT)miss.push(t);continue}
    try{const r=await ovRes(isin);if(!r||r.none){if(t!==BT)miss.push(t);continue}
-    const p=e.pos.find(x=>x.ticker===t),q=ovPick(ovNote(isin,await jget(OVA+r.type+'/'+r.id+'/snapshot')),p&&p.ccy);
+    const p=e.pos.find(x=>x.ticker===t),q=ovPick(eodRef(isin,ovNote(isin,await jget(OVA+r.type+'/'+r.id+'/snapshot'))),p&&p.ccy);
     if(!q||!sane(t,q.px)){miss.push(t);continue}
     LV[t]={...q,pct:q.prev?q.px/q.prev-1:null,f:new Date().toISOString()};got.push(t)}
    catch(err){if(err&&err.status===429){LB=Date.now()+12e4;LERR='La fuente de precios pide esperar: reintento en 2 min';break}if(t!==BT)miss.push(t)}
@@ -1393,20 +1399,15 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-hm]');if
    (precio de cada operación, precios guardados en los cierres y último precio anotado), interpolando entre ellos. */
 const mkMark=(t,price,fx)=>{const h=Object.entries({...(S.marks[t]?.h||{}),[today()]:Math.round(price*fx*1e6)/1e6}).sort((a,b)=>a[0].localeCompare(b[0])).slice(-400);return {price,fx,date:today(),h:Object.fromEntries(h),updatedAt:new Date().toISOString()}};
 let HC=null;
-function hist(){const BK=bInfo().k,k=[S.trades,S.flows,S.navs,S.marks,today(),EODV,BK,LIVE_ON];if(HC&&HC.k.every((x,i)=>x===k[i]))return HC.v;
+function hist(){const BK=bInfo().k,k=[S.trades,S.flows,S.navs,S.marks,today(),EODV,BK,LIVE_ON,LTm];if(HC&&HC.k.every((x,i)=>x===k[i]))return HC.v;
  const tr=S.trades.filter(t=>!t.void&&t.date).slice().sort((a,b)=>(a.date+(a.createdAt||'')).localeCompare(b.date+(b.createdAt||''))),fl=S.flows.filter(f=>f.date).slice().sort((a,b)=>a.date.localeCompare(b.date));
  const first=[tr[0]?.date,fl[0]?.date].filter(Boolean).sort()[0],out=[];
  if(first&&first<=today()){
-  const ob={},add=(t,d,v)=>{if(t&&d&&v>0)(ob[t]||(ob[t]=new Map())).set(d,v)};
-  tr.forEach(t=>add(t.ticker,t.date,num(t.price)*(num(t.fx)||1)));
-  S.navs.forEach(n=>Object.entries(n.px||{}).forEach(([t,v])=>add(t,n.date,num(v))));
-  Object.entries(S.marks).forEach(([t,m])=>{Object.entries(m.h||{}).forEach(([d,v])=>add(t,d,num(v)));add(t,m.date||today(),num(m.price)*(num(m.fx)||1))});
-  const OB={};for(const [t,m] of Object.entries(ob))OB[t]=[...m.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([d,v])=>[pd(d).getTime(),v]);
-  const pxo=(t,x)=>{const o=OB[t];if(!o)return 0;if(x<=o[0][0])return o[0][1];const z=o[o.length-1];if(x>=z[0])return z[1];let i=1;while(o[i][0]<x)i++;const [x0,v0]=o[i-1],[x1,v1]=o[i];return v0+(v1-v0)*(x-x0)/(x1-x0)};
+  const OB=obsAll(),pxo=(t,x)=>pxoA(OB[t],x);
   // precio de cada día: cierre real del día (o el último hábil), precio en vivo hoy y, si no hay historial, la estimación de antes
   const T=today(),ISO={},iso=t=>ISO[t]??(ISO[t]=isinOf(t)||'');
   const lvp=t=>{const l=LIVE_ON&&LV[t],m=S.marks[t];if(l&&l.px>0&&(!m||!m.updatedAt||l.f>=m.updatedAt))return l.px;return m&&m.date===T?num(m.price)*(num(m.fx)||1):null};
-  const price=(t,ds,x)=>{if(ds===T){const l=lvp(t);if(l)return [l,1]}const i=iso(t);if(i){const v=eodAt(i,ds);if(v!=null)return [v,1]}return [pxo(t,x),0]};
+  const price=(t,ds,x)=>{if(ds===T){const l=lvp(t);if(l)return [l,1]}const i=iso(t);if(i){const v=eodAt(i,ds);if(v!=null)return [v,1];const a=ancAt(i,ds);if(a)return [a,1]}return [pxo(t,x),0]};
   const bOK=eodHas(BK),bT=bInfo().t,e0=OB[bT]?OB[bT][0][0]:null;
   const d=pd(first);d.setDate(d.getDate()-1);out.push({date:ymd(d),nav:0,mv:0,cash:0,iflow:0,origin:true,x:1,b:bOK?eodAt(BK,ymd(d)):null});d.setDate(d.getDate()+1);
   const q={},end=pd(T);let cash=0,ti=0,fi=0;
@@ -1415,7 +1416,7 @@ function hist(){const BK=bInfo().k,k=[S.trades,S.flows,S.navs,S.marks,today(),EO
     if(t.side==='BUY'){q[t.ticker]=(q[t.ticker]||0)+n;cash-=v+fee;iflow+=v+fee}else{q[t.ticker]=Math.max(0,(q[t.ticker]||0)-n);cash+=v-fee;iflow-=v-fee}}
    while(fi<fl.length&&fl[fi].date<=ds){const f=fl[fi++],a=num(f.amount);cash+=['deposit','dividend','interest'].includes(f.type)?a:-a}
    let mv=0,ex=1;for(const t in q)if(q[t]>1e-12){const [p,o]=price(t,ds,x);mv+=q[t]*p;if(!o)ex=0}
-   let b=null,bx=0;if(bOK){b=ds===T?(benchNow()??eodAt(BK,ds)):eodAt(BK,ds);bx=b!=null?1:0}else if(e0!=null&&x>=e0)b=pxo(bT,x);
+   let b=null,bx=0;if(bOK){b=ds===T?(benchNow()??eodAt(BK,ds)):eodAt(BK,ds);bx=b!=null?1:0}if(b==null){const a=ds===T?benchNow():ancAt(BK,ds);if(a){b=a;bx=1}else if(e0!=null&&x>=e0)b=pxo(bT,x)}
    out.push({date:ds,nav:cash+mv,mv,cash,iflow,b,x:ex,bx})}}
  HC={k,v:out};return out}
 function perf(nowNav,mode){
@@ -1629,9 +1630,9 @@ V.capital=()=>{const e=engine();const f=S.flows.slice().sort((a,b)=>b.date.local
  <div class="card s12">${f.length?`<div class="tw"><table><thead><tr><th>Fecha</th><th class="l">Tipo</th><th class="l">Detalle</th><th>Importe</th><th></th></tr></thead><tbody>${f.map(x=>`<tr><td>${fdate(x.date)}</td><td class="l"><span class="pill ${neg(x)?'r':'g'}">${L[x.type]||esc(x.type)}</span></td><td class="l">${esc([x.ticker,x.note].filter(Boolean).join(' · '))}</td><td class="${sg(x)<0?'dn':'up'}">${sg(x)<0?'−':'+'}${EUR(Math.abs(num(x.amount)))}</td><td><button class="btn sm gh" data-act="delflow" data-id="${esc(x.id)}">Borrar</button></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">${IC.cash}<b>Empieza por aquí</b>Registra tu aportación inicial de capital.</div>`}</div></div>`};
 
 V.rendimiento=()=>{const e=engine(),pf=perf(e.nav),pm=VZ.pm==='all'?'all':'inv',pc=pm==='inv'?perf(e.mv,'inv'):pf;VZD.dd=pc.rows.filter(r=>r.idx!=null).reduce((a,r)=>{const pk=Math.max(a.pk,r.idx);a.pk=pk;if(!r.origin)a.l.push({d:r.date,v:r.idx/pk-1});return a},{pk:0,l:[]}).l;
- return `<div class="ph"><div><h1>Rendimiento</h1><p>${pf.est?'Historial estimado día a día con los precios de tus operaciones y los últimos precios que has anotado. Cada cierre de periodo lo fija como oficial.':'Rentabilidad ponderada en el tiempo, encadenando tus cierres de periodo, frente al índice de referencia.'}</p></div><div class="btns">${incBtn()}${benchBtn()}<button class="btn p" data-act="nav">${IC.flag}Cerrar periodo</button></div></div>
- <div class="grid">${kpi(pm==='inv'?'Rentabilidad de lo invertido':'Rentabilidad acumulada',P(pc.tot),C(pc.tot),pm==='inv'?'Sin contar el efectivo':'Con el efectivo')}${kpi('Anualizada',pc.ann==null?'—':P(pc.ann),C(pc.ann),pc.ann==null?'Disponible a partir de 1 año':'')}${kpi('Frente al '+esc(bName()),pc.alpha==null?'—':(pc.alpha<0?'−':'+')+E(Math.abs(pc.alpha*100),2)+' pts',C(pc.alpha),pc.btot==null?'Sin historial del índice todavía':'Índice '+P(pc.btot))}${kpi('Máxima caída',P(pc.mdd),pc.mdd<0?'dn':'',pc.est?'Estimada con tus precios':'Con cierres diarios')}
- <div class="card s12 vz"><div class="hd vzh"><div><h2>Evolución frente al ${esc(bName())}</h2><p>${pm==='inv'?'Lo invertido: tus compras, sin el efectivo':'Toda la cartera, con el efectivo que aún no has invertido'} · ${INC()?'desde el '+fdate(INC())+', inicio del fondo':'cierres diarios reales'}</p></div><div class="btns">${vzSeg('pm',pm,[['inv','Lo invertido'],['all','Con efectivo']])}${rangeSeg()}</div></div>${area('chPerf',pc.rows,false)}${benchLegend(false)}</div>
+ return `<div class="ph"><div><h1>Rendimiento</h1><p>${pf.est?'Historial estimado día a día entre los precios conocidos: cierres reales de referencia, tus operaciones y los precios guardados. Cada cierre de periodo lo fija como oficial.':'Rentabilidad ponderada en el tiempo, encadenando tus cierres de periodo, frente al índice de referencia.'}</p></div><div class="btns">${incBtn()}${benchBtn()}<button class="btn p" data-act="nav">${IC.flag}Cerrar periodo</button></div></div>
+ <div class="grid">${kpi(pm==='inv'?'Rentabilidad de lo invertido':'Rentabilidad acumulada',P(pc.tot),C(pc.tot),pm==='inv'?'Sin contar el efectivo':'Con el efectivo')}${kpi('Anualizada',pc.ann==null?'—':P(pc.ann),C(pc.ann),pc.ann==null?'Disponible a partir de 1 año':'')}${kpi('Frente al '+esc(bName()),pc.alpha==null?'—':(pc.alpha<0?'−':'+')+E(Math.abs(pc.alpha*100),2)+' pts',C(pc.alpha),pc.btot==null?'Sin historial del índice todavía':'Índice '+P(pc.btot))}${kpi('Máxima caída',P(pc.mdd),pc.mdd<0?'dn':'',pc.est?'Estimada entre precios conocidos':'Con cierres diarios')}
+ <div class="card s12 vz"><div class="hd vzh"><div><h2>Evolución frente al ${esc(bName())}</h2><p>${pm==='inv'?'Lo invertido: tus compras, sin el efectivo':'Toda la cartera, con el efectivo que aún no has invertido'} · ${INC()?'desde el '+fdate(INC())+', inicio del fondo':eodHas(bInfo().k)?'cierres diarios reales':'cierres reales y, entre ellos, estimado'}</p></div><div class="btns">${vzSeg('pm',pm,[['inv','Lo invertido'],['all','Con efectivo']])}${rangeSeg()}</div></div>${area('chPerf',pc.rows,false)}${benchLegend(false)}</div>
  ${vsCard(e,false)}${posVsCard(e)}
  <div class="card s12 vz"><div class="hd"><div><h2>Estadísticas</h2><p>${pm==='inv'?'Lo invertido':'Toda la cartera'} con rentabilidades diarias reales frente al ${esc(bName())} · tipo sin riesgo ${E(num(S.settings.rf??2),1)} %</p></div></div>${tearCard(pc,pm)}</div>
  <div class="card s7 vz"><div class="hd"><div><h2>Caídas desde el máximo</h2><p>Cuánto llegaste a estar por debajo de tu mejor momento</p></div></div><svg class="vzdd" id="vzDD" data-k="dd" width="100%" height="120" role="img" aria-label="Caída desde el máximo"></svg></div>
@@ -1788,7 +1789,7 @@ function moreSheet(){const L=[['propuestas','Propuestas',prAll().length?'Tu prop
  const lock=$('logout')&&!$('logout').hidden&&!window.AMS_CLOUD;let hasPin=false;try{const p=localStorage.getItem('ams:v1:_pin');hasPin=!!p&&p!=='none'}catch{}
  $('moreS').textContent=(S.settings.name||'AMS Private Capital')+' · '+$('sync').textContent;$('moreB').innerHTML=`<div class="mgrid">${L.map(([h,t,d,ic])=>`<a href="#${h}" data-close-sheet><span class="ic">${ic}</span><b>${t}</b><small>${d}</small></a>`).join('')}</div>
  <div class="msec"><h2>Datos</h2></div><div class="list">${row('data-act="trimport"',IC.imp,'Importar de Trade Republic','Operaciones, aportaciones y dividendos')}${row('data-act="cash"',IC.scale,'Cuadrar el efectivo','Compáralo con tu saldo en Trade Republic')}${row('data-act="backup"',IC.dl,'Copia de seguridad','Descarga todos tus datos en un archivo')}${row('data-act="import"',IC.up,'Restaurar copia','Añade lo que falte desde un archivo')}</div>
- <div class="msec"><h2>App</h2></div><div class="list"><button type="button" class="li" data-act="livetoggle" role="switch" aria-checked="${LIVE_ON}"><span class="ic">${IC.trend}</span><div><b>Precios en vivo</b><small style="white-space:normal">Cada minuto desde LS Exchange, y los cierres diarios para compararte con el índice. Solo se envía el ISIN, nunca cantidades</small></div><div class="r"><span class="swt ${LIVE_ON?'on':''}"><i></i></span></div></button><div class="li"><span class="ic">${IC.moon}</span><div><b>Apariencia</b></div><div class="seg3" role="group" aria-label="Apariencia">${[['auto','Auto'],['light','Claro'],['dark','Oscuro']].map(([k,t])=>`<button type="button" data-theme-set="${k}" class="${curTheme()===k?'on':''}" aria-pressed="${curTheme()===k}">${t}</button>`).join('')}</div></div>${lock?(hasPin?row('data-act="lock"',IC.lock,'Bloquear ahora','Pide el código para volver a entrar'):row('data-act="lock"',IC.lock,'Crear código de acceso','Protege la app con 4 dígitos')):''}${row('data-act="repair"',IC.wrench,'Reparar la app','Si no carga bien. Tus datos no se tocan')}</div>`;
+ <div class="msec"><h2>App</h2></div><div class="list"><button type="button" class="li" data-act="livetoggle" role="switch" aria-checked="${LIVE_ON}"><span class="ic">${IC.trend}</span><div><b>Precios en vivo</b><small style="white-space:normal">Cada minuto desde LS Exchange, con los cierres reales que trae esa consulta para compararte con el índice. Solo se envía el ISIN, nunca cantidades</small></div><div class="r"><span class="swt ${LIVE_ON?'on':''}"><i></i></span></div></button><div class="li"><span class="ic">${IC.moon}</span><div><b>Apariencia</b></div><div class="seg3" role="group" aria-label="Apariencia">${[['auto','Auto'],['light','Claro'],['dark','Oscuro']].map(([k,t])=>`<button type="button" data-theme-set="${k}" class="${curTheme()===k?'on':''}" aria-pressed="${curTheme()===k}">${t}</button>`).join('')}</div></div>${lock?(hasPin?row('data-act="lock"',IC.lock,'Bloquear ahora','Pide el código para volver a entrar'):row('data-act="lock"',IC.lock,'Crear código de acceso','Protege la app con 4 dígitos')):''}${row('data-act="repair"',IC.wrench,'Reparar la app','Si no carga bien. Tus datos no se tocan')}</div>`;
  open('dMore')}
 
 Object.assign(TITLE,{plan:'Plan',actividad:'Actividad',propuestas:'Propuestas'});
@@ -1861,7 +1862,7 @@ function fillTicker(t){t=String(t||'').trim().toUpperCase();if(!t)return;$('tTic
  if(k){set('tName',k[0]);set('tBook',k[1]);set('tCls',k[2]);set('tSec',k[3]);set('tReg',k[4])}
  if(m){set('tName',m.name);set('tBook',m.book)}
  if(last){set('tName',last.name);set('tCcy',last.ccy);set('tFx',last.fx);set('tBook',last.book);set('tCls',last.cls);set('tSec',last.sector);set('tReg',last.region)}
- if(mk)set('tPx',mk.price);else if(last)set('tPx',last.price);
+ {const l=curLive(t,last?.ccy||'EUR');if(l){set('tPx',+l.px.toFixed(l.px<10?4:2));if(l.fx!==1)set('tFx',+l.fx.toFixed(6))}else if(mk)set('tPx',mk.price);else if(last)set('tPx',last.price);if(!l)padLive(t)}
  tPrev()}
 $('tTicker').addEventListener('change',()=>fillTicker($('tTicker').value));
 $('tTicker').addEventListener('input',()=>{const t=$('tTicker').value.trim().toUpperCase();if(KNOWN[t]||S.memos.some(m=>m.ticker===t)||S.trades.some(x=>x.ticker===t))fillTicker(t);else tPrev()});
@@ -1907,7 +1908,14 @@ $('tAgain').addEventListener('click',()=>saveTrade(true));
 
 /* pantalla de orden con teclado (móvil) */
 const PAD={t:'',side:'BUY',mode:'amt',s:'',oid:null,why:''};
+function curLive(t,ccy){const l=LIVE_ON&&((LV[t]&&LV[t].px>0&&LV[t])||(typeof PLV!=='undefined'&&PLV[t]&&PLV[t].px>0&&PLV[t]));if(!l||Date.now()-new Date(l.f||l.at)>6*36e5)return null;
+ if(!ccy||ccy==='EUR')return {px:l.px,fx:1,eur:l.px,src:l.src,at:l.at};return l.pxc>0?{px:l.pxc,fx:l.px/l.pxc,eur:l.px,src:l.src,at:l.at}:null}
+var PADL={};
+function padLive(t){(async()=>{if(!LIVE_ON||PADL[t]>Date.now()||Date.now()<LB)return;PADL[t]=Date.now()+3e5;const i=isinOf(t)||(()=>{const c=typeof prCur==='function'&&prCur();const x=c&&[...c.p.items,...(c.p.watch||[])].find(y=>y.t===t);return x&&x.isin})();if(!i)return;
+ try{const r=await ovRes(i);if(!r||r.none)return;const q=ovPick(eodRef(i,ovNote(i,await jget(OVA+r.type+'/'+r.id+'/snapshot'))));if(q&&q.px>0&&sane(t,q.px)){LV[t]={...q,pct:q.prev?q.px/q.prev-1:null,f:new Date().toISOString()};try{localStorage.setItem('ams:live',JSON.stringify(LV))}catch{}
+  if($('dPad').open&&PAD.t===t)padUpd();if($('dTrade').open&&$('tTicker').value.trim().toUpperCase()===t&&!$('tPx').value){fillTicker(t)}}}catch(err){if(err&&err.status===429)LB=Date.now()+12e4}})()}
 function padPx(t){const p=engine().pos.find(x=>x.ticker===t),mk=S.marks[t],last=S.trades.filter(x=>x.ticker===t&&!x.void).slice(-1)[0];
+ {const cc=p?.ccy||last?.ccy||'EUR',l=curLive(t,cc);if(l)return {px:l.px,fx:l.fx,eur:l.eur,ccy:cc,p:p&&p.qty>0?p:null,live:1}}
  const px=num(mk?.price)||num(last?.price),fx=num(mk?.fx)||num(p?.fx)||num(last?.fx)||1;return{px,fx,eur:px*fx,ccy:p?.ccy||last?.ccy||'EUR',p:p&&p.qty>0?p:null}}
 function padCands(){const e=engine();if(PAD.side==='SELL')return e.open.map(p=>[p.ticker,p.name,E(p.qty,4)+' tít. · '+EUR(p.mv)]);
  const seen=new Set(),out=[],add=(t,n,x)=>{if(!t||seen.has(t))return;seen.add(t);out.push([t,n||KNOWN[t]?.[0]||t,x])};
@@ -1929,7 +1937,7 @@ function padRender(){document.querySelectorAll('[data-pside]').forEach(b=>{b.cla
  <div class="pchips">${chips}<button type="button" class="chip" data-pm>${PAD.mode==='amt'?'Por títulos':'Por importe'}</button></div>
  <div class="keys">${['1','2','3','4','5','6','7','8','9',',','0','del'].map(k=>`<button type="button" data-k="${k}"${k==='del'?' aria-label="Borrar"':''}>${k==='del'?'<svg viewBox="0 0 24 24"><path d="M9 6h11v12H9l-6-6z"/><path d="M12.5 10l4 4M16.5 10l-4 4"/></svg>':k}</button>`).join('')}</div>
  <button type="button" class="btn p pgo" id="padGo">Revisar orden</button>`;padUpd()}
-function padUpd(){const i=padPx(PAD.t),v=num(PAD.s.replace(',','.')),e=engine(),[ip,dp]=PAD.s.split(',');
+function padUpd(){const i=padPx(PAD.t);if(PAD.t&&!i.live)padLive(PAD.t);const v=num(PAD.s.replace(',','.')),e=engine(),[ip,dp]=PAD.s.split(',');
  const shown=(ip?Number(ip).toLocaleString('es-ES'):'0')+(dp!=null?','+dp:'');
  $('padV').innerHTML=esc(shown)+`<small>${PAD.mode==='amt'?'€':'títulos'}</small>`;$('padV').style.fontSize=shown.length>9?'42px':shown.length>6?'52px':'';
  $('padS').textContent=!i.eur?'El precio lo indicas en el siguiente paso':PAD.mode==='amt'?`≈ ${E(v/i.eur,4)} títulos a ${EUR(i.eur)}`:`≈ ${EUR(v*i.eur)} a ${EUR(i.eur)}`;
@@ -2270,6 +2278,7 @@ function prItem(it,p,e){const inv=prInv(it.t,p.since),tg=num(it.target),rem0=tg-
 function prPx(it,e){const p=e.pos.find(x=>x.ticker===it.t&&x.qty>0),lv=LIVE_ON&&PLV[it.t],ref=num(it.px);
  if(p&&p.live)return {px:p.px*p.fx,src:p.live.src,at:p.live.at,live:1,prev:p.live.prev};
  if(lv&&lv.px>0&&Date.now()-new Date(lv.f)<6*36e5)return {px:lv.px,src:lv.src,at:lv.at,live:1,prev:lv.prev};
+ {const l2=LIVE_ON&&LV[it.t];if(l2&&l2.px>0&&Date.now()-new Date(l2.f)<6*36e5)return {px:l2.px,src:l2.src,at:l2.at,live:1,prev:l2.prev}}
  if(p&&p.px>0&&p.markDate&&p.markDate>=(it.pxAt||'').slice(0,10))return {px:p.px*p.fx,src:'Tu último precio',at:p.markDate};
  return {px:ref,src:'Precio de la propuesta',at:it.pxAt,ref:1}}
 function prCond(it,px){const c=it.cond;if(!c||!(px>0))return null;let v,ok,ed,max;
@@ -2292,7 +2301,7 @@ async function prLive(force){const c=prCur();if(!c||!LIVE_ON||PLR||(typeof LB!==
  if(!force&&(Date.now()-PLT<6e4||document.visibilityState==='hidden'))return;
  const e=engine(),held=new Set(e.open.filter(p=>p.live).map(p=>p.ticker)),L=[...c.p.items,...(c.p.watch||[])].filter(x=>x.isin&&!held.has(x.t));if(!L.length)return;
  PLR=1;PLT=Date.now();let got=0;
- try{for(const x of L){try{const r=await ovRes(x.isin);if(!r||r.none)continue;const q=ovPick(await jget(OVA+r.type+'/'+r.id+'/snapshot')),ref=num(x.px);
+ try{for(const x of L){try{const r=await ovRes(x.isin);if(!r||r.none)continue;const q=ovPick(eodRef(x.isin,await jget(OVA+r.type+'/'+r.id+'/snapshot'))),ref=num(x.px);
     if(q&&q.px>0&&(!ref||(q.px>ref*.5&&q.px<ref*2))){PLV[x.t]={px:q.px,prev:q.prev,at:q.at,src:q.src,f:new Date().toISOString()};got++}}
    catch(err){if(err&&err.status===429){try{LB=Date.now()+12e4}catch{}break}}
    await new Promise(r=>setTimeout(r,180))}
@@ -2409,7 +2418,7 @@ function bInfo(){const s=S.settings||{},k=/^[A-Z]{2}[A-Z0-9]{9}\d$/.test(s.bix||
 const bName=()=>bInfo().n;
 
 /* --- historial real de cierres diarios (onvista): solo se envía el ISIN --- */
-const EODK='ams:eod';let EOD=jl(EODK,{}),EODR=0,EODV=0,EODE='';
+const EODK='ams:eod';let EOD=jl(EODK,{}),EODR=0,EODV=0,EODE='',EODB=(()=>{try{return +localStorage.getItem('ams:eodb')||0}catch{return 0}})();
 const eodSave=()=>{try{localStorage.setItem(EODK,JSON.stringify(EOD))}catch{try{for(const k in EOD)if(EOD[k].d){const e=Object.entries(EOD[k].d).sort((a,b)=>a[0].localeCompare(b[0]));EOD[k].d=Object.fromEntries(e.slice(-300))}localStorage.setItem(EODK,JSON.stringify(EOD))}catch{}}};
 function eodRange(from){const d=days(from,today());return d<=7?'W1':d<=31?'M1':d<=92?'M3':d<=183?'M6':d<=366?'Y1':d<=1096?'Y3':d<=1827?'Y5':'MAX'}
 function ovNote(isin,j){try{const L=((j&&j.quoteList)||{}).list||[],eur=L.filter(q=>q.isoCurrency==='EUR'&&q.market&&q.market.idNotation);let q=null;for(const c of MKT){q=eur.find(x=>x.market.codeMarket===c);if(q)break}q=q||eur[0];
@@ -2419,9 +2428,39 @@ function eodParse(j){const T=j&&(j.datetimeLast||j.datetime||j.date),L=j&&(j.las
  for(let i=0;i<T.length;i++){const v=num(L[i]);if(!(v>0))continue;const t=T[i];let ds;
   if(typeof t==='string'&&/^\d{4}-\d{2}-\d{2}/.test(t))ds=t.slice(0,10);else{const ms=typeof t==='number'?(t<1e12?t*1e3:t):Date.parse(t);if(!ms)continue;ds=new Date(ms+2*36e5).toISOString().slice(0,10)}
   out.push([ds,v])}return out}
+/* cierres de referencia: la misma consulta de precio trae cierres reales de fechas fijas (hace 1 y 4 semanas, 3 y 6 meses, 1 año…) y el cierre de ayer.
+   Se guardan aparte del historial diario y se van acumulando: cada día que abres la app se añade el cierre del día anterior. */
+function eodRef(isin,j){try{if(!isin||!j)return j;const c=j.cnPerformance,L=((j.quoteList)||{}).list||[];if(!c||!c.idNotation)return j;
+ const q=L.find(x=>x.market&&x.market.idNotation===c.idNotation)||(j.quote&&j.quote.market&&j.quote.market.idNotation===c.idNotation?j.quote:null);if(!q||q.isoCurrency!=='EUR')return j;
+ const T=today(),A={},H={},ok=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}/.test(d)&&d.slice(0,10)<T;
+ for(const k of ['W1','W4','M3','M6','W52','Y3','Y5','Y7','Cy']){const d=c['date'+k+'Last'],v=num(c['lastPrice'+k]);if(ok(d)&&v>0)A[d.slice(0,10)]=v}
+ if(num(q.previousLast)>0&&q.datetimePreviousLast){const d=ymd(new Date(q.datetimePreviousLast));if(d<T)A[d]=num(q.previousLast)}
+ for(const [k,hp,lp] of [['W1','highPriceW1','lowPriceW1'],['M1','highPriceM1','lowPriceM1'],['M3','highPriceM3','lowPriceM3'],['M6','highPriceM6','lowPriceM6'],['W52','highPriceW52','lowPriceW52']]){
+  const dh=c['date'+k+'High'],dl=c['date'+k+'Low'];if(ok(dh)&&num(c[hp])>0)H[dh.slice(0,10)]=num(c[hp]);if(ok(dl)&&num(c[lp])>0)H[dl.slice(0,10)]=num(c[lp])}
+ const o=EOD[isin]||{},a={...(o.a||{})},h={...(o.h||{})};let ch=0;
+ for(const [d,v] of Object.entries(A))if(a[d]!==v){a[d]=v;ch=1}for(const [d,v] of Object.entries(H))if(!a[d]&&h[d]!==v){h[d]=v;ch=1}
+ if(ch){const cut=x=>Object.fromEntries(Object.entries(x).sort((p,r)=>p[0].localeCompare(r[0])).slice(-500));EOD[isin]={...o,a:cut(a),h:cut(h),asrc:q.market.name||'LS Exchange'};EODV++;eodSave();HC=null}}catch{}return j}
+function ancAt(isin,ds){const a=EOD[isin]&&EOD[isin].a;if(!a)return null;if(a[ds]>0)return a[ds];const w=pd(ds).getDay();if(w===6||w===0){const f=pd(ds);f.setDate(f.getDate()-(w===6?1:2));const k=ymd(f);if(a[k]>0)return a[k]}return null}
+const ancN=isin=>EOD[isin]&&EOD[isin].a?Object.keys(EOD[isin].a).length:0;
+/* precios conocidos de cada activo: cierres diarios, cierres de referencia, tus operaciones, tus cierres de periodo y los precios guardados */
+let OBC=null;
+function obsAll(){const BK=bInfo().k,bT=bInfo().t,k=[S.trades,S.navs,S.marks,EODV,BK];if(OBC&&OBC.k.every((x,i)=>x===k[i]))return OBC.v;
+ const ob={},add=(t,d,v,soft)=>{if(t&&d&&v>0){const m=ob[t]||(ob[t]=new Map());if(!soft||!m.has(d))m.set(d,v)}};
+ S.trades.filter(t=>!t.void&&t.date).forEach(t=>add(t.ticker,t.date,num(t.price)*(num(t.fx)||1)));
+ S.navs.forEach(n=>Object.entries(n.px||{}).forEach(([t,v])=>add(t,n.date,num(v))));
+ Object.entries(S.marks).forEach(([t,m])=>{Object.entries(m.h||{}).forEach(([d,v])=>add(t,d,num(v)));add(t,m.date||today(),num(m.price)*(num(m.fx)||1))});
+ const tk=new Set([...Object.keys(ob),bT]);
+ for(const t of tk){const i=t===bT?BK:isinOf(t),o=i&&EOD[i];if(!o)continue;Object.entries(o.a||{}).forEach(([d,v])=>add(t,d,num(v)));Object.entries(o.h||{}).forEach(([d,v])=>add(t,d,num(v),1));
+  if(o.d&&!(o.none))Object.entries(o.d).forEach(([d,v])=>add(t,d,num(v)))}
+ const v={};for(const [t,m] of Object.entries(ob))v[t]=[...m.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([d,x])=>[pd(d).getTime(),x]);
+ OBC={k,v};return v}
+function pxoA(o,x){if(!o||!o.length)return 0;if(x<=o[0][0])return o[0][1];const z=o[o.length-1];if(x>=z[0])return z[1];let i=1;while(o[i][0]<x)i++;const [x0,v0]=o[i-1],[x1,v1]=o[i];return v0+(v1-v0)*(x-x0)/(x1-x0)}
+/* valor del índice un día: cierre diario, cierre de referencia o, entre dos precios conocidos, una estimación */
+function bAt(ds){const B=bInfo(),T=today();if(ds===T){const n=benchNow();if(n)return n}const v=eodAt(B.k,ds);if(v)return v;const a=ancAt(B.k,ds);if(a)return a;
+ const o=obsAll()[B.t];if(!o||!o.length)return null;const x=pd(ds).getTime();if(x<o[0][0]-7*864e5)return null;return pxoA(o,x)||null}
 function eodWant(){const s=new Set(S.trades.filter(t=>!t.void).map(t=>isinOf(t.ticker)).filter(Boolean));s.add(bInfo().k);return [...s]}
 const EBO={};
-async function eodSync(force){if(!LIVE_ON||EODR||!db||S.loaded.size<COLS.length||Date.now()<LB)return;
+async function eodSync(force){if(!LIVE_ON||EODR||!db||S.loaded.size<COLS.length||Date.now()<LB||(!force&&Date.now()<EODB))return;
  const first=[...S.trades.map(t=>t.date),...S.flows.map(f=>f.date)].filter(Boolean).sort()[0];
  const y1=(()=>{const d=new Date();d.setDate(d.getDate()-400);return ymd(d)})(),from=first&&first<y1?first:y1;
  EODR=1;let ch=0;
@@ -2431,7 +2470,7 @@ async function eodSync(force){if(!LIVE_ON||EODR||!db||S.loaded.size<COLS.length|
     const j=await jget(OVA+r.type+'/'+r.id+'/eod_history?idNotation='+r.n+'&range='+eodRange(from)+'&startDate='+from),rows=eodParse(j);
     if(!rows.length){EOD[isin]={...(c||{}),f:from,at:Date.now(),none:1,d:(c&&c.d)||{}};continue}
     const d={...((c&&c.d)||{})};rows.forEach(([k,v])=>{d[k]=v});EOD[isin]={f:from,at:Date.now(),d,src:r.nm||'LS Exchange'};ch++;EODE=''}
-   catch(err){if(err&&err.status===429){LB=Date.now()+12e4;EODE='La fuente pide esperar';break}EBO[isin]=Date.now()+9e5;EODE='Sin conexión con la fuente'}
+   catch(err){const st=err&&err.status;if(st===429||st===403){EODB=Date.now()+12*36e5;try{localStorage.setItem('ams:eodb',String(EODB))}catch{}EODE='bloq';break}EBO[isin]=Date.now()+9e5;EODE='Sin conexión con la fuente'}
    await new Promise(r=>setTimeout(r,260))}}
  finally{EODR=0;if(ch){EODV++;eodSave();HC=null;safeRender()}}}
 const EA={};
@@ -2446,8 +2485,8 @@ function cmpRange(rows){const pts=inRange(rows),i=pts.findIndex(r=>r.bidx!=null)
  const p=z.idx/a.idx-1,b=z.bidx/a.bidx-1;return {p,b,d:p-b,from:a.date,to:z.date}}
 /* mismo dinero, mismas fechas: cada aportación (o cada compra) se invierte en el índice ese día */
 function shadow(mode){const H=hist(),B=bInfo(),T=today(),bt=benchNow(),inc=INC();let u=0,miss=0,put=0;
- const at=ds=>{const v=ds===T?bt:eodAt(B.k,ds);return v||eodAt(B.k,ds)};
- if(inc){const h0=H.filter(h=>h.date<inc).pop(),v0=h0?(mode==='inv'?h0.mv:h0.nav):0;if(v0>0){const v=at(h0.date)||firstAfter(B.k,h0.date);if(v){u+=v0/v;put+=v0}else miss++}}
+ const at=ds=>(ds===T?bt:null)||bAt(ds);
+ if(inc){const h0=H.filter(h=>h.date<inc).pop(),v0=h0?(mode==='inv'?h0.mv:h0.nav):0;if(v0>0){const v=at(h0.date);if(v){u+=v0/v;put+=v0}else miss++}}
  if(mode==='inv'){H.forEach(h=>{if(!h.iflow||(inc&&h.date<inc))return;const v=at(h.date);if(v){u+=h.iflow/v;put+=h.iflow}else miss++})}
  else{S.flows.filter(f=>f.date&&(!inc||f.date>=inc)&&(f.type==='deposit'||f.type==='withdrawal')).forEach(f=>{const a=(f.type==='deposit'?1:-1)*num(f.amount),v=at(f.date)||firstAfter(B.k,f.date);if(v){u+=a/v;put+=a}else miss++})}
  const now=bt||(eodArr(B.k).slice(-1)[0]||[])[1];return now&&!miss?{val:u*now,put}:null}
@@ -2455,10 +2494,10 @@ function firstAfter(isin,ds){const a=eodArr(isin);const x=a.find(r=>r[0]>=ds);re
 /* cada posición frente al índice desde que la compraste */
 function posVs(e){const B=bInfo(),T=today(),bt=benchNow(),inc=INC(),d0=incD0(),out=[];if(!bt)return out;
  for(const p of e.open){let u=0,q=0,c=0,ok=1,on=!inc;
-  const go=()=>{on=true;if(q>1e-9){const px=pxOn(p.ticker,d0),v=eodAt(B.k,d0)||firstAfter(B.k,d0);if(!px||!v){ok=0;return}c=q*px;u=c/v}};
+  const go=()=>{on=true;if(q>1e-9){const px=pxOn(p.ticker,d0),v=bAt(d0);if(!px||!v){ok=0;return}c=q*px;u=c/v}};
   S.trades.filter(t=>!t.void&&t.ticker===p.ticker).sort((a,b)=>(a.date+(a.createdAt||'')).localeCompare(b.date+(b.createdAt||''))).forEach(t=>{if(!on&&t.date>=inc)go();const n=num(t.qty);
    if(!on){q=t.side==='BUY'?q+n:Math.max(0,q-n);return}
-   const v=t.date===T?bt:eodAt(B.k,t.date);
+   const v=t.date===T?bt:bAt(t.date);
    if(t.side==='BUY'){if(!v){ok=0;return}const k=n*num(t.price)*(num(t.fx)||1)+num(t.fees);u+=k/v;c+=k;q+=n}else if(q>0){const f=Math.max(0,1-n/q);u*=f;c*=f;q=Math.max(0,q-n)}});
   if(!on)go();
   if(ok&&u>0&&c>0){const bv=u*bt;out.push({t:p.ticker,name:p.name,mv:p.mv,cost:c,bv,r:p.mv/c-1,br:bv/c-1,d:p.mv-bv})}}
@@ -2548,13 +2587,17 @@ function contribCard(e,mob){const inc=INC();const L=e.pos.map(p=>{const r=inc?si
 
 /* --- Inicio y Rendimiento: frente al índice --- */
 function benchBtn(){return `<button type="button" class="vzbb" data-act="bench">${esc(bName())}<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>`}
-function vsCard(e,mob){const B=bInfo(),A=perf(e.nav),I=perf(e.mv,'inv'),ca=cmpRange(A.rows),ci=cmpRange(I.rows),sh=shadow('all'),si=shadow('inv'),ok=eodHas(B.k);
+function bQuote(){const B=bInfo(),l=LIVE_ON&&LV[B.t];if(l&&l.px>0)return {px:l.px,pct:l.prev>0?l.px/l.prev-1:null,src:l.src,at:l.at,live:Date.now()-new Date(l.f)<6*36e5};
+ const m=S.marks[B.t];if(m&&num(m.price)>0)return {px:num(m.price)*(num(m.fx)||1),src:'Último precio guardado',d:m.date};const a=EOD[B.k]&&EOD[B.k].a,k=a&&Object.keys(a).sort().pop();return k?{px:a[k],src:'Cierre',d:k}:null}
+function bQuoteRow(){const B=bInfo(),q=bQuote();if(!q)return `<div class="vzbq">${logo(B.t)}<div><b>${esc(B.n)}</b><small>${LIVE_ON?(LR?'Trayendo el precio…':'Sin precio todavía: toca «En vivo» arriba para traerlo'):'Activa los precios en vivo en Más para ver su precio'}</small></div></div>`;
+ return `<div class="vzbq">${logo(B.t)}<div><b>${esc(B.n)}</b><small>${esc(B.t)} · ${q.live?'<i class="on"></i>':''}${esc(q.src||'')}${q.at?' · '+(q.live?hm(q.at):fdate(String(q.at).slice(0,10))):q.d?' · '+fdate(q.d):''}</small></div><div class="vzbqn"><b class="num">${EUR(q.px)}</b>${q.pct!=null?`<small class="num ${C(q.pct)}">${P(q.pct,2)} hoy</small>`:''}</div></div>`}
+function vsCard(e,mob){const B=bInfo(),A=perf(e.nav),I=perf(e.mv,'inv'),ca=cmpRange(A.rows),ci=cmpRange(I.rows),sh=shadow('all'),si=shadow('inv'),ok=eodHas(B.k),nA=ancN(B.k);
  const row=(t,s,c)=>c?`<div class="vzvr"><div><b>${t}</b><small>${s}</small></div><div class="vzvn"><span class="num ${C(c.p)}">${P(c.p)}</span><span class="mu num">${P(c.b)}</span><b class="num ${C(c.d)}">${c.d>=0?'+':'−'}${E(Math.abs(c.d*100),2)} pts</b></div></div>`:'';
  const body=ci||ca?`<div class="vzvh"><span></span><div class="vzvn"><span>Tú</span><span>${esc(B.n)}</span><span>Diferencia</span></div></div>${row('Lo invertido','Tus compras, sin contar el efectivo',ci)}${row('Toda la cartera','Con el efectivo que aún no has invertido',ca)}`
-  :`<p class="mu" style="margin:6px 0 0">${!LIVE_ON?'Activa los precios en vivo en Más para comparar con cierres reales.':EODR?'Trayendo los cierres diarios…':EBO[B.k]||(EOD[B.k]&&EOD[B.k].none)||EODE?'La fuente de precios no ha dado todavía el historial de este índice. Lo vuelvo a intentar solo; mientras, puedes elegir otro.':'En cuanto haya cierres diarios del índice aparecerá aquí la comparación.'}</p>`;
+  :`<p class="mu" style="margin:6px 0 0">${!LIVE_ON?'Activa los precios en vivo en Más para comparar con cierres reales.':EODR?'Trayendo los cierres del índice…':'En cuanto llegue el precio del índice aparecerá aquí la comparación. Se trae solo cuando la app está abierta con conexión.'}</p>`;
  const sv=si&&e.mv>0?`<div class="vzsh"><span>Si ${INC()?`lo que tenías invertido el ${fdate(incD0())} y cada compra posterior`:'cada compra'} la hubieras hecho en el ${esc(B.n)}, hoy valdría <b class="num">${EUR(si.val)}</b> en vez de <b class="num">${EUR(e.mv)}</b></span><b class="num ${C(e.mv-si.val)}">${sgn(e.mv-si.val)} ${e.mv-si.val>=0?'a tu favor':'en contra'}</b></div>`:'';
- const sub=ca||ci?(ok?`${RL[S.range]||''} · cierres diarios reales de ${esc(EOD[B.k].src||'LS Exchange')}`:`${RL[S.range]||''} · estimado con los precios de tus operaciones, hasta tener cierres diarios`):'Con cierres diarios reales, día a día';
- return box(mob,'Frente al índice',sub,benchBtn(),body+sv,'s12','vzv')}
+ const sub=ca||ci?(ok?`${RL[S.range]||''} · cierres diarios reales de ${esc(EOD[B.k].src||'LS Exchange')}`:nA?`${RL[S.range]||''} · ${nA} cierres reales del índice; entre ellos, estimado`:`${RL[S.range]||''} · estimado con los precios de tus operaciones`):'Con los cierres reales del índice';
+ return box(mob,'Frente al índice',sub,benchBtn(),bQuoteRow()+body+sv,'s12','vzv')}
 function benchLegend(mob){const B=bInfo();return `<div class="vzlg${mob?' m':''}"><span><i class="a"></i>Tu cartera</span>${mob?`<button type="button" class="vzbb" data-act="bench" aria-label="Cambiar el índice de comparación"><i class="b"></i>${esc(B.n)}<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>`:`<span><i class="b"></i>${esc(B.n)}</span>`}</div>`}
 function posVsCard(e){const L=posVs(e);if(!L.length)return '';const B=bInfo(),mx=Math.max(...L.map(x=>Math.max(Math.abs(x.r),Math.abs(x.br))))||.01;
  return box(false,`Cada inversión frente al ${esc(B.n)}`,(INC()?'Desde el '+fdate(INC())+': lo que valía cada una ese día cuenta como si la compraras entonces. ':'')+'Lo que ha hecho tu dinero en cada una, y lo que habría hecho en el índice con las mismas compras y fechas','',
@@ -2564,7 +2607,7 @@ function posVsCard(e){const L=posVs(e);if(!L.length)return '';const B=bInfo(),mx
 /* --- selector del índice --- */
 document.body.insertAdjacentHTML('beforeend',`<dialog class="dr sheet" id="dBench"><div class="drh"><div><h2>Comparar con</h2><p>Un fondo indexado real, con sus cierres diarios en euros</p></div><button class="btn gh sm" data-close type="button">Cerrar</button></div><div class="memo" id="benchB"></div></dialog>`);
 $('dBench').querySelector('[data-close]').addEventListener('click',()=>$('dBench').close());$('dBench').addEventListener('click',ev=>{if(ev.target===$('dBench'))$('dBench').close()});
-function benchSheet(){const B=bInfo();$('benchB').innerHTML=`<div class="list">${BENCH.map(b=>`<button type="button" class="li" data-bix="${b.k}">${logo(b.t)}<div><b>${esc(b.n)}</b><small>${esc(b.s)} · ${esc(b.t)} · ${esc(b.d)}</small></div><div class="r">${b.k===B.k?`<span class="pill g">${IC.check}</span>`:''}</div></button>`).join('')}</div>
+function benchSheet(){const B=bInfo();$('benchB').innerHTML=`<div class="list">${BENCH.map(b=>`<button type="button" class="li" data-bix="${b.k}">${logo(b.t)}<div><b>${esc(b.n)}</b><small>${esc(b.s)} · ${esc(b.t)} · ${esc(b.d)}${LIVE_ON&&LV[b.t]&&LV[b.t].px>0?' · '+EUR(LV[b.t].px):''}</small></div><div class="r">${b.k===B.k?`<span class="pill g">${IC.check}</span>`:''}</div></button>`).join('')}</div>
  <form id="benchF" class="vzbf"><label>Otro ETF o acción por ISIN<input id="benchI" placeholder="Por ejemplo IE00B5BMR087" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button class="btn" type="submit">Usar</button></form>
  <p class="vzf">Se compara con un fondo que podrías comprar: incluye su comisión y reinvierte los dividendos, así que es una comparación justa. Solo se envía el ISIN del índice.</p>`;$('dBench').showModal()}
 async function benchSet(k,name){const s={...S.settings};delete s.id;const p=BENCH.find(b=>b.k===k);s.bix=k;s.bench=p?`${p.n} (${p.t})`:(name||k);if(!p)s.bname=name||k;s.updatedAt=new Date().toISOString();
@@ -2590,7 +2633,7 @@ function monthsGrid(pf){const M={};pf.table.forEach(r=>{if(r.r==null||r.origin)r
  const cell=(y,i)=>{const k=y+'-'+String(i+1).padStart(2,'0'),m=M[k];if(!m)return `<i class="e"></i>`;const s=Math.min(1,Math.abs(m.r)/mx),lv=s>.66?3:s>.33?2:1;
   return `<i class="${m.r>=0?'u':'d'}${lv}" data-vt="${pd(k+'-01').toLocaleDateString('es-ES',{month:'long',year:'numeric'})}|Tú ${P(m.r,1)}|${m.b!=null?esc(bName())+' '+P(m.b,1):''}"><span>${E(m.r*100,1)}</span></i>`};
  return `<div class="vzm vz"><div class="vzmh"><span></span>${mn.map(m=>`<span>${m}</span>`).join('')}</div>${ys.map(y=>`<div class="vzmr"><span>${y}</span>${mn.map((_,i)=>cell(y,i)).join('')}</div>`).join('')}</div>`}
-function tearCard(pf,mode){const o=tear(pf);if(!o.n)return `<p class="mu" style="margin:0">Salen de los cierres diarios reales de tus inversiones y del índice. ${LIVE_ON?'Aparecerán en cuanto se descarguen.':'Activa los precios en vivo en Más para calcularlas.'}</p>`;const need=(m,v)=>v==null?`<small>Con ${m} días de cotización (llevas ${o.n})</small>`:'';
+function tearCard(pf,mode){const o=tear(pf);if(!o.n)return `<p class="mu" style="margin:0">Salen de los cierres diarios reales de tus inversiones y del índice, días seguidos. ${!LIVE_ON?'Activa los precios en vivo en Más para calcularlas.':Date.now()<EODB?'La fuente del historial diario no responde ahora. La app guarda el cierre de cada día que la abres, así que se irán completando solas; lo vuelve a intentar cada 12 horas.':'Aparecerán en cuanto se descarguen.'}</p>`;const need=(m,v)=>v==null?`<small>Con ${m} días de cotización (llevas ${o.n})</small>`:'';
  const K=[['Volatilidad anual',o.vol!=null?E(o.vol*100,1)+' %':'—','Cuánto se mueve al año',need(20,o.vol)],['Beta',o.beta!=null?E(o.beta,2):'—','1 = se mueve como el índice',need(20,o.beta)],['Correlación',o.corr!=null?E(o.corr,2):'—','1 = van siempre juntos',need(20,o.corr)],['Tracking error',o.te!=null?E(o.te*100,1)+' %':'—','Cuánto te separas del índice',need(20,o.te)],
   ['Sharpe',o.sharpe!=null?E(o.sharpe,2):'—','Rentabilidad por unidad de riesgo',need(60,o.sharpe)],['Sortino',o.sortino!=null?E(o.sortino,2):'—','Igual, contando solo las caídas',need(60,o.sortino)],['Ratio de información',o.ir!=null?E(o.ir,2):'—','Lo que ganas al índice por riesgo',need(60,o.ir)],
   ['Mejor día',o.best!=null?P(o.best):'—','',''],['Peor día',o.worst!=null?P(o.worst):'—','',''],['Días en positivo',o.pos!=null?E(o.pos*100,0)+' %':'—','',''],['Máxima caída',P(pf.mdd),'Desde el máximo','']];
@@ -2652,7 +2695,7 @@ function riskModel(e){const L=e.open.filter(p=>p.mv>0),B=bInfo();if(!L.length)re
  const sorted=rp.slice().sort((a,b)=>a-b),h95=sorted[Math.floor(.05*n)];
  return {L,w,rc,vol,mdd,beta,corr,n,from:dates[0],to:dates[dates.length-1],volP:sp*Math.sqrt(252),inv,var1m:1.645*sp*Math.sqrt(21)*inv,h95:-h95*inv,names:bIn?L.map(p=>p.ticker):[...L.map(p=>p.ticker),B.t]}}
 function riskCards(e){const m=riskModel(e),B=bInfo();
- if(!m)return '';if(m.miss||m.few!=null)return `<div class="card s12 vz"><div class="hd"><div><h2>Riesgo de tu cartera hoy</h2><p>Con un año de cierres diarios reales de cada inversión</p></div></div><p class="mu" style="margin:0">${!LIVE_ON?'Activa los precios en vivo en Más para calcularlo.':m.miss?`Falta el historial de ${esc(m.miss.join(', '))}. ${EODR?'Trayéndolo…':'Se trae solo cuando la app está abierta con conexión.'}`:'Hacen falta al menos 60 días con cierre de todas tus inversiones.'}</p></div>`;
+ if(!m)return '';if(m.miss||m.few!=null)return `<div class="card s12 vz"><div class="hd"><div><h2>Riesgo de tu cartera hoy</h2><p>Con un año de cierres diarios reales de cada inversión</p></div></div><p class="mu" style="margin:0">${!LIVE_ON?'Activa los precios en vivo en Más para calcularlo.':m.miss?`Falta el historial diario de ${esc(m.miss.join(', '))}. ${EODR?'Trayéndolo…':Date.now()<EODB?'La fuente del historial no responde ahora; la app guarda el cierre de cada día que la abres y lo vuelve a intentar cada 12 horas.':'Se trae solo cuando la app está abierta con conexión.'}`:'Hacen falta al menos 60 días con cierre de todas tus inversiones.'}</p></div>`;
  const st=[.1,.2,.3].map(f=>({f,l:(m.beta||1)*f*m.inv}));const mx=Math.max(...st.map(s=>s.l))||1;
  const cl=v=>{const a=Math.abs(v),k=a>.75?3:a>.45?2:a>.15?1:0;return v>=0?'cp'+k:'cn'+k};
  return `<div class="card s12 vz"><div class="hd"><div><h2>Riesgo de tu cartera hoy</h2><p>Con tus pesos de hoy y ${m.n} días de cierres reales (${fdate(m.from)} – ${fdate(m.to)})</p></div></div>
@@ -2689,7 +2732,7 @@ function incD0(){const i=INC();if(!i)return '';const d=pd(i);d.setDate(d.getDate
 function incH0(){const i=INC();return i?hist().filter(h=>h.date<i).pop()||null:null}
 Object.defineProperty(RL,'all',{get:()=>INC()?'Desde el '+fdate(INC()):'Desde el inicio',enumerable:true,configurable:true});
 /* precio en euros de un activo un día: cierre real, si no el último precio anotado y si no el de tu última operación */
-function pxOn(t,ds){const i=isinOf(t),v=i?eodAt(i,ds):null;if(v)return v;const m=S.marks[t];if(m&&m.h){const k=Object.keys(m.h).filter(d=>d<=ds).sort().pop();if(k&&num(m.h[k])>0)return num(m.h[k])}
+function pxOn(t,ds){const i=isinOf(t),v=i?eodAt(i,ds)||ancAt(i,ds):null;if(v)return v;{const o=obsAll()[t],x=pd(ds).getTime();if(o&&o.length&&x>=o[0][0]){const w=pxoA(o,x);if(w>0)return w}}const m=S.marks[t];if(m&&m.h){const k=Object.keys(m.h).filter(d=>d<=ds).sort().pop();if(k&&num(m.h[k])>0)return num(m.h[k])}
  const x=S.trades.filter(y=>!y.void&&y.ticker===t&&y.date<=ds).sort((a,b)=>a.date.localeCompare(b.date)).pop();return x?num(x.price)*(num(x.fx)||1):null}
 /* resultado de una posición desde el inicio del fondo: lo que valía ese día cuenta como si la compraras entonces */
 function sinceInc(p){const inc=INC(),d0=incD0();if(!inc)return {total:p.total,base:p.cost||0};const tr=S.trades.filter(t=>!t.void&&t.ticker===p.ticker);
@@ -2699,15 +2742,23 @@ function sinceInc(p){const inc=INC(),d0=incD0();if(!inc)return {total:p.total,ba
  const dv=S.flows.filter(f=>f.ticker===p.ticker&&f.date>=inc&&(f.type==='dividend'||f.type==='interest')).reduce((s,f)=>s+num(f.amount),0);
  return {total:(p.mv||0)+sells+dv-v0-buys,base:v0+buys}}
 function incNext(d){const x=pd(d);x.setDate(x.getDate()+1);const n=ymd(x);return n>today()?today():n}
+const incNorm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function incList(q){const Q=incNorm(q).trim(),T=today(),seen=new Set();
+ const tr=S.trades.filter(t=>!t.void&&t.date).map(t=>({d:t.date,at:t.createdAt||'',k:'t',side:t.side,tk:t.ticker,nm:t.name||t.ticker,v:num(t.qty)*num(t.price)*(num(t.fx)||1)}));
+ const fl=S.flows.filter(f=>f.date&&f.note).map(f=>({d:f.date,at:f.createdAt||'',k:'f',tk:f.ticker||'',nm:f.note,v:num(f.amount),cashSale:/venta|traspaso|operaci[oó]n corporativa/i.test(f.note)}));
+ let L=[...tr,...fl];L=Q?L.filter(x=>incNorm(x.nm+' '+x.tk).includes(Q)):L.filter(x=>x.k==='t'?x.side==='SELL':x.cashSale);
+ L=L.sort((a,b)=>(b.d+b.at).localeCompare(a.d+a.at)).filter(x=>{const k=x.k+'|'+(x.side||'')+'|'+x.tk+'|'+x.nm+'|'+x.d;if(seen.has(k))return false;seen.add(k);return true}).slice(0,40);
+ const row=x=>{const d=incNext(x.d),t=x.k==='t'?(x.side==='SELL'?'Venta de ':'Compra de ')+x.nm:x.nm;return `<button type="button" class="li" data-incd="${d}">${x.tk?logo(x.tk):`<span class="ic">${IC.doc}</span>`}<div><b>${esc(t)}</b><small>${fdate(x.d)} · ${EUR(Math.abs(x.v))} · se mide desde el ${fdate(d)}</small></div><div class="r">${INC()===d?`<span class="pill g">${IC.check}</span>`:''}</div></button>`};
+ if(L.length)return `<h3 class="k" style="margin:12px 0 6px">${Q?'Operaciones que coinciden':'Tus ventas'} · toca una y se mide desde el día siguiente</h3><div class="list">${L.map(row).join('')}</div>`;
+ return `<p class="mu" style="margin:12px 0 0">${Q?`No encuentro «${esc(q)}» en tus operaciones ni en tus movimientos de efectivo.`:'No hay ninguna venta guardada en AMS.'} Si esa venta la hiciste en Trade Republic, impórtala con su archivo de movimientos (Más → Importar de Trade Republic) y aparecerá aquí. Si esa empresa sigue saliendo en Cartera, es que la venta no está guardada. También puedes escribir la fecha abajo.</p>`}
 function incSheet(){const i=S.settings.inception||'';$('incI').value=i;$('incI').max=today();const f=firstAct();if(f)$('incI').min=f;$('incN').textContent=f?'Tu primera operación es del '+fdate(f)+'.':'';
- const seen=new Set(),sl=S.trades.filter(t=>!t.void&&t.side==='SELL'&&t.date).sort((a,b)=>(b.date+(b.createdAt||'')).localeCompare(a.date+(a.createdAt||''))).filter(t=>{const k=t.ticker+'|'+t.date;if(seen.has(k))return false;seen.add(k);return true}).slice(0,8);
- $('incS').innerHTML=sl.length?`<h3 class="k" style="margin:16px 0 6px">Empezar justo después de una venta</h3><div class="list">${sl.map(t=>{const d=incNext(t.date);return `<button type="button" class="li" data-incd="${d}">${logo(t.ticker)}<div><b>Después de vender ${esc(t.name||t.ticker)}</b><small>Vendida el ${fdate(t.date)} · se mide desde el ${fdate(d)}</small></div><div class="r">${INC()===d?`<span class="pill g">${IC.check}</span>`:''}</div></button>`}).join('')}</div><h3 class="k" style="margin:16px 0 0">O elige la fecha</h3>`:'';
- open('dInc')}
+ $('incQ').value='';$('incS').innerHTML=incList('');open('dInc')}
 async function incSet(v){const st={...S.settings};delete st.id;st.inception=v||'';try{await put('settings','main',st);S.settings={...S.settings,inception:v||''};HC=null;$('dInc').close();toast(v?'Rentabilidad medida desde el '+fdate(v):'Rentabilidad medida con todo el historial');render()}catch{toast('No se pudo guardar')}}
-document.body.insertAdjacentHTML('beforeend','<dialog class="dr sheet" id="dInc"><div class="drh"><div><h2>Inicio del fondo</h2><p class="mu">Desde este día se miden la rentabilidad, la comparación con el índice, las caídas y las estadísticas, como el historial de un fondo. Lo que tenías ese día cuenta como el valor de partida. No se borra nada: tus operaciones, tu patrimonio y lo anterior siguen igual.</p></div><button class="btn gh sm" data-close>Cerrar</button></div><div class="memo"><div id="incS"></div><form id="incF" class="vzbf"><label>Fecha de inicio<input type="date" id="incI" required></label><button class="btn p" type="submit">Guardar</button></form><p class="mu" id="incN" style="margin:10px 0 0;font-size:13px"></p><button type="button" class="btn gh" id="incX" style="margin-top:12px">Medir con todo el historial</button></div></dialog>');
+document.body.insertAdjacentHTML('beforeend','<dialog class="dr sheet" id="dInc"><div class="drh"><div><h2>Inicio del fondo</h2><p class="mu">Desde este día se miden la rentabilidad, la comparación con el índice, las caídas y las estadísticas, como el historial de un fondo. Lo que tenías ese día cuenta como el valor de partida. No se borra nada: tus operaciones, tu patrimonio y lo anterior siguen igual.</p></div><button class="btn gh sm" data-close>Cerrar</button></div><div class="memo"><label class="incq"><span class="vh">Buscar una operación</span><input type="search" id="incQ" placeholder="Busca la empresa que vendiste" autocomplete="off" enterkeyhint="search"></label><div id="incS"></div><h3 class="k" style="margin:16px 0 0">O escribe la fecha</h3><form id="incF" class="vzbf"><label>Fecha de inicio<input type="date" id="incI" required></label><button class="btn p" type="submit">Guardar</button></form><p class="mu" id="incN" style="margin:10px 0 0;font-size:13px"></p><button type="button" class="btn gh" id="incX" style="margin-top:12px">Medir con todo el historial</button></div></dialog>');
 $('incF').addEventListener('submit',ev=>{ev.preventDefault();const v=$('incI').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(v)||v>today()){toast('Elige una fecha de hoy o anterior');return}incSet(v)});
 $('incX').addEventListener('click',()=>incSet(''));
 $('dInc').addEventListener('click',ev=>{const b=ev.target.closest('[data-incd]');if(b)incSet(b.dataset.incd)});
+$('incQ').addEventListener('input',()=>{$('incS').innerHTML=incList($('incQ').value)});
 Object.assign(ACT,{inception:incSheet});
 function incBtn(){const i=INC();return `<button type="button" class="btn" data-act="inception">${IC.cal}${i?'Desde el '+fdate(i):'Medir desde…'}</button>`}
 $('openPal').addEventListener('click',palOpen);

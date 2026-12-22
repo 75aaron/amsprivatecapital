@@ -1,7 +1,7 @@
 /* AMS Private Capital · funcionamiento sin conexión
    Página y código: primero la red (máx. 3,5 s) y, si no llega, la copia guardada.
    Logos, fuentes e iconos: la copia guardada (no cambian). */
-const V = 'ams-v17';
+const V = 'ams-v18';
 const CORE = ['./', 'index.html', 'backend.js', 'config.js', 'manifest.webmanifest'];
 const STATIC = ['icon.svg', 'icon-512.png', 'icon-180.png',
   'fonts/inter-latin.woff2', 'fonts/inter-latin-ext.woff2', 'fonts/intertight-latin.woff2', 'fonts/intertight-latin-ext.woff2', 'fonts/mono-latin.woff2',
