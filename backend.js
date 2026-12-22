@@ -205,17 +205,17 @@
   const pinCss = `
   #amsPin{position:fixed;inset:0;z-index:60;background:#000;color:#fff;font:16px/1.4 Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:18px;overflow-y:auto;padding:calc(28px + env(safe-area-inset-top)) 24px calc(20px + env(safe-area-inset-bottom))}
   #amsPin .ptop{display:grid;justify-items:center;gap:10px;text-align:center;margin-top:auto}
-  #amsPin h1{font:700 24px 'Inter Tight',Inter,sans-serif;margin:10px 0 0}
+  #amsPin h1{font:700 22px 'Inter Tight',Inter,sans-serif;margin:10px 0 0}
   #amsPin p{margin:0;color:#8e8e93;font-size:15px;max-width:28ch}
   #amsPin .dots{display:flex;gap:18px;margin:12px 0 0}
-  #amsPin .dots i{display:block;width:14px;height:14px;border-radius:50%;border:1.5px solid #8e8e93;background:transparent}
-  #amsPin .dots i.on{background:#fff;border-color:#fff}
+  #amsPin .dots i{display:block;width:14px;height:14px;border-radius:2px;border:1.5px solid #8e8e93;background:transparent}
+  #amsPin .dots i.on{background:#ffa028;border-color:#ffa028}
   #amsPin .dots.bad{animation:sh .35s}
   @keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
   #amsPin .pad{display:grid;grid-template-columns:repeat(3,72px);gap:12px 26px;margin-bottom:auto}
-  #amsPin .pad button{width:72px;height:72px;border-radius:50%;border:0;background:#161617;color:#fff;font:500 28px 'Inter Tight',Inter;cursor:pointer}
-  #amsPin .pad button:active{background:#2a2a2c}
-  #amsPin .pad .x{background:none;font-size:15px;color:#8e8e93}
+  #amsPin .pad button{width:72px;height:72px;border-radius:6px;border:1px solid #26282d;background:#0c0d0f;color:#fff;font:500 26px 'JetBrains Mono',ui-monospace,monospace;cursor:pointer}
+  #amsPin .pad button:active{background:#ffa028;color:#000}
+  #amsPin .pad .x{background:none;border:0;font:500 14px Inter;color:#8e8e93}
   #amsPin .skip{background:none;border:0;color:#8e8e93;font:500 14px Inter;margin-top:6px;cursor:pointer;min-height:44px}
   @media (prefers-reduced-motion:reduce){#amsPin .dots.bad{animation:none}}`;
   function pinScreen(mode) {
