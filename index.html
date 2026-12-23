@@ -465,6 +465,24 @@ label .chips{margin-top:2px}
  .btn,.li,.passet,.trr button{transition:opacity .12s}
 }
 
+/* perfil (todas las pantallas) */
+#moreB a.li{color:var(--ink);text-decoration:none}
+.mav span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 13px 'Inter Tight',Inter,sans-serif;letter-spacing:.02em}
+button.avatar{border:0;cursor:pointer}
+.pfh{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--sf2);border-radius:20px;padding:14px 14px 14px 12px;margin-top:2px}
+.pfh b{display:block;font:700 19px/1.2 'Inter Tight',Inter,sans-serif;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pfh small{display:block;color:var(--mu);font:500 13px/1.4 Inter}
+.pfa{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 21px 'Inter Tight',Inter,sans-serif}
+.pfi{font:700 13px 'Inter Tight',Inter,sans-serif;background:var(--ink)!important;color:var(--bg)!important}
+.pfi.o{background:var(--sf3)!important;color:var(--ink)!important}
+.pfok{display:grid;place-items:center;color:var(--up)}.pfok svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4}
+.pfend{display:grid;gap:6px;justify-items:center;text-align:center;margin:30px 0 8px}
+.pfend small{color:var(--mu);font:500 13px/1.45 Inter;max-width:36ch}
+.pfout,.pfdel{width:100%;min-height:52px;border-radius:99px;border:0;background:var(--sf2);color:var(--ink);font:600 16px Inter;cursor:pointer}
+.pfdel{background:none;color:var(--dn);margin-top:14px;min-height:46px}
+.pfdel[data-sure]{background:var(--dn);color:#fff}
+.pfend .pfv{margin-top:18px;color:var(--fa)}
+
 .tsum,.swipe,.mcrest{display:none}
 dialog.pad{display:none}
 
@@ -917,6 +935,20 @@ dialog.pad{display:none}
 .outw{display:grid;gap:6px;font:600 13px Inter,sans-serif;color:var(--mu);margin:16px 0 4px}
 #outS .li small,#outB .li small,#outB .li b{white-space:normal}
 .outn{color:var(--mu);font-size:14px;line-height:1.45;margin:12px 0}
+@media(min-width:821px){#moreB .msec{margin:26px 2px 8px}#moreB .msec h2{font:700 15px 'Inter Tight',Inter,sans-serif;color:var(--mu);letter-spacing:0}
+ #moreB .list{background:var(--sf);border:1px solid var(--ln);border-radius:14px;overflow:hidden}
+ #moreB .li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border:0;border-bottom:1px solid var(--ln);width:100%;background:none;text-align:left;color:inherit;font:inherit;min-height:56px}
+ #moreB button.li,#moreB a.li{cursor:pointer}#moreB button.li:hover,#moreB a.li:hover{background:var(--sf2)}
+ #moreB .li:last-child{border-bottom:0}
+ #moreB .li .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--sf2)}
+ #moreB .li .ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+ #moreB .li b{display:block;font-weight:600}#moreB .li small{display:block;color:var(--mu);font-size:12.5px}
+ #moreB .li .r{text-align:right}#moreB .li .chev{color:var(--fa);font-size:20px;font-weight:400}
+ #moreB .li .seg3{justify-self:end}#moreB .li.lw .seg3{justify-self:start}
+ #moreB .mgrid a:hover{background:var(--sf3)}
+ #moreB .pfh .pfa{width:52px;height:52px;font-size:18px}#moreB .pfh{grid-template-columns:52px minmax(0,1fr) auto}
+ #moreB .li.lw{grid-template-columns:36px minmax(0,1fr)}
+ #mav{display:none}}
 @media(min-width:821px){#dOut .list,#dInc .list{background:var(--sf);border:1px solid var(--ln);border-radius:14px;overflow:hidden}
  #dOut .li,#dInc .li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border:0;border-bottom:1px solid var(--ln);width:100%;background:none;text-align:left;color:inherit;font:inherit}
  #dOut button.li,#dInc button.li{cursor:pointer}#dOut button.li:hover,#dInc button.li:hover{background:var(--sf2)}
@@ -1057,9 +1089,9 @@ dialog.pad{display:none}
   <div class="crumb" id="crumb">AMS <span>/ Resumen</span></div>
   <button class="search" id="openPal" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Buscar o ejecutar una acción<kbd>Ctrl K</kbd></button>
   <button class="btn p" data-act="trade" type="button"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Operación</span></button>
-  <div class="avatar" id="avatar" title="Gestor">AM</div>
+  <button type="button" class="avatar" id="avatar" data-act="more" title="Perfil y configuración" aria-label="Perfil y configuración">AM</button>
  </div>
- <header class="mhead" id="mhead"><button type="button" class="mback" id="mback" aria-label="Volver" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><a href="#resumen" class="mcrest" aria-label="AMS · Inicio"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="32" cy="32" r="30" stroke-width="2.8"/><circle cx="32" cy="32" r="25.2" stroke-width="1.3"/><path d="M32 4v6M32 54v6" stroke-width="2"/><path d="M20.4 43.6V24.4M43.6 43.6V24.4" stroke-width="4.4"/><path d="M20.4 24.4L32 40.2l11.6-15.8" stroke-width="2.6" stroke-linejoin="miter"/><path d="M16.8 43.6h7.2M40 43.6h7.2M17.2 24.4h5M41.8 24.4h5" stroke-width="2.2"/><path d="M32 22.2v25.6" stroke-width="1.5"/><path fill="currentColor" stroke="none" d="M32 12.6l1.5 3.3 3.6.35-2.7 2.4.8 3.5L32 20.3l-3.2 1.85.8-3.5-2.7-2.4 3.6-.35z"/></svg></a><div class="mt"><b id="mTitle">AMS Private Capital</b><span><i class="mdot"></i><span id="msync">Conectando…</span></span></div><button type="button" class="mic" data-act="pal" aria-label="Buscar o ejecutar una acción"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button><button type="button" class="mic" data-act="more" aria-label="Más secciones"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button></header>
+ <header class="mhead" id="mhead"><button type="button" class="mback" id="mback" aria-label="Volver" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><a href="#resumen" class="mcrest" aria-label="AMS · Inicio"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="32" cy="32" r="30" stroke-width="2.8"/><circle cx="32" cy="32" r="25.2" stroke-width="1.3"/><path d="M32 4v6M32 54v6" stroke-width="2"/><path d="M20.4 43.6V24.4M43.6 43.6V24.4" stroke-width="4.4"/><path d="M20.4 24.4L32 40.2l11.6-15.8" stroke-width="2.6" stroke-linejoin="miter"/><path d="M16.8 43.6h7.2M40 43.6h7.2M17.2 24.4h5M41.8 24.4h5" stroke-width="2.2"/><path d="M32 22.2v25.6" stroke-width="1.5"/><path fill="currentColor" stroke="none" d="M32 12.6l1.5 3.3 3.6.35-2.7 2.4.8 3.5L32 20.3l-3.2 1.85.8-3.5-2.7-2.4 3.6-.35z"/></svg></a><div class="mt"><b id="mTitle">AMS Private Capital</b><span><i class="mdot"></i><span id="msync">Conectando…</span></span></div><button type="button" class="mic" data-act="pal" aria-label="Buscar o ejecutar una acción"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button><button type="button" class="mic mav" data-act="more" aria-label="Perfil y configuración"><span id="mav">AM</span></button></header>
  <main id="view"><div class="splash" role="status"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="32" cy="32" r="30.2" stroke-width="1.5"/><circle cx="32" cy="32" r="27" stroke-width=".7"/><circle cx="32" cy="32" r="23.6" stroke-width=".9" stroke-dasharray=".9 2.05"/><path d="M32 5.2v7.4M32 51.4v7.4" stroke-width="1"/><path d="M20.4 43.6V24.4M43.6 43.6V24.4" stroke-width="3.1"/><path d="M20.4 24.4L32 40.2l11.6-15.8" stroke-width="1.6" stroke-linejoin="miter"/><path d="M17.2 43.6h6.4M40.4 43.6h6.4M17.6 24.4h4.4M42 24.4h4.4" stroke-width="1.3"/><path d="M32 22.2v25.6" stroke-width=".9"/><g fill="currentColor" stroke="none"><path d="M32 13.6l1.15 2.6 2.8.25-2.12 1.85.64 2.75L32 19.6l-2.47 1.45.64-2.75-2.12-1.85 2.8-.25z"/><circle cx="32" cy="47.2" r="1"/></g></svg><span class="vh">Cargando AMS…</span></div></main>
 </div>
 </div>
@@ -1086,7 +1118,8 @@ dialog.pad{display:none}
 <dialog class="dr pad" id="dPad" aria-label="Nueva orden"><div class="padh"><button type="button" class="pcl" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="seg2" role="group" aria-label="Tipo de orden"><button type="button" data-pside="BUY">Comprar</button><button type="button" data-pside="SELL">Vender</button></div><span></span></div><div id="padB"></div></dialog>
 <dialog class="dr sheet" id="dPos"><div class="drh"><div><h2 id="psT"></h2><p id="psS"></p></div><button class="btn gh sm" data-close type="button">Cerrar</button></div><div class="memo" id="psB"></div></dialog>
 <dialog class="dr sheet" id="dTx"><div class="drh"><div><h2 id="txT"></h2><p id="txS"></p></div><button class="btn gh sm" data-close type="button">Cerrar</button></div><div class="memo" id="txB"></div></dialog>
-<dialog class="dr sheet" id="dMore"><div class="drh"><div><h2>Más</h2><p id="moreS">Análisis, informes y configuración</p></div><button class="btn gh sm" data-close type="button">Cerrar</button></div><div class="memo" id="moreB"></div></dialog>
+<dialog class="dr" id="dAcc"><div class="drh"><div><h2 id="accT">Tu perfil</h2><p id="accP">El nombre con el que ves esta cuenta.</p></div><button class="btn gh sm" data-close type="button">Cerrar</button></div><form id="fAcc" class="memo" novalidate><label>Nombre de la cuenta<input id="accIn" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="Por ejemplo: Ahorro familiar"></label><div class="btns"><button class="btn p" type="submit" id="accGo">Guardar</button></div></form></dialog>
+<dialog class="dr sheet" id="dMore"><div class="drh"><div><h2>Perfil</h2><p id="moreS">Tu cuenta, secciones y configuración</p></div><button class="btn gh sm" data-close type="button">Cerrar</button></div><div class="memo" id="moreB"></div></dialog>
 
 <dialog class="dr" id="dTrade"><div class="drh"><div><h2 id="tTitle">Nueva operación</h2><p>Copia los datos de la confirmación de tu bróker. Quedará sellada: no se edita, solo se anula.</p></div><button class="btn gh sm" data-close type="button">Cerrar</button></div>
 <form id="fTrade" method="dialog" autocomplete="off">
@@ -1312,6 +1345,8 @@ function engine(){
    cripto desde CoinGecko. Solo se envía el ISIN o el símbolo del activo: nunca cantidades, importes ni datos tuyos.
    El precio en vivo se usa al momento; en la base de datos se guarda como mucho una vez al día por activo
    (con el cierre del día anterior), para que el historial tenga precios reales sin llenar el registro de cambios. */
+/* claves de cada cuenta: la primera usa las de siempre, las demás llevan su prefijo */
+const ACCK=k=>window.AMS_ACC?window.AMS_ACC.key(k):k;
 const jl=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch{return d}};
 let LV=jl('ams:live',{}),OV=jl('ams:ov',{}),LIVE_ON=(()=>{try{return localStorage.getItem('ams:liveoff')!=='1'}catch{return true}})();
 let LR=0,LB=0,LTm=0,LERR='',PDOWN=0;
@@ -1800,12 +1835,22 @@ function txSheet(key){const i=key.indexOf(':'),col=key.slice(0,i),id=key.slice(i
  else{$('txT').textContent=(FT[x.type]||x.type)+' · '+EUR(num(x.amount));$('txS').textContent=fdate(x.date);
   $('txB').innerHTML=`<div class="stat" style="margin:0">${row('Tipo',FT[x.type]||esc(x.type))}${row('Importe',EUR(num(x.amount)))}${row('Fecha',fdate(x.date))}${row('Ticker',esc(x.ticker||'—'))}</div>${x.note?`<div><h3>Nota</h3><p>${esc(x.note)}</p></div>`:''}<div class="btns"><button class="btn gh" data-act="delflow" data-id="${esc(x.id)}" style="color:var(--dn)">Borrar movimiento</button></div>`}
  open('dTx')}
-function moreSheet(){const L=[['propuestas','Propuestas',prAll().length?'Tu propuesta privada':'Privado · con tu código',IC.lock],['rendimiento','Rendimiento','Frente al índice, caídas y estadísticas',IC.trend],['riesgo','Riesgo','Riesgo hoy, escenarios y correlaciones',IC.shield],['research','Research','Tesis de inversión',IC.bulb],['capital','Capital y caja','Aportaciones, dividendos y costes',IC.cash],['informes','Informes','Ficha para inversores y cartas',IC.report],['mandato','Mandato','Reglas, comisión y copia de seguridad',IC.sliders]];
+/* Perfil: tu cuenta, las demás cuentas de este dispositivo, las secciones y toda la configuración, por apartados */
+const accNm=()=>window.AMS_ACC?window.AMS_ACC.name():((S.settings.manager||'').trim()||'Mi cuenta');
+const accIni=()=>window.AMS_ACC?window.AMS_ACC.ini(accNm()):(accNm().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase()||'AM');
+function moreSheet(){const A=window.AMS_ACC,L=[['propuestas','Propuestas',prAll().length?'Tu propuesta privada':'Privado · con tu código',IC.lock],['rendimiento','Rendimiento','Frente al índice, caídas y estadísticas',IC.trend],['riesgo','Riesgo','Riesgo hoy, escenarios y correlaciones',IC.shield],['research','Research','Tesis de inversión',IC.bulb],['capital','Capital y caja','Aportaciones, dividendos y costes',IC.cash],['informes','Informes','Ficha para inversores y cartas',IC.report]];
  const row=(attrs,ic,t,d)=>`<button type="button" class="li" ${attrs}><span class="ic">${ic}</span><div><b>${t}</b><small>${d}</small></div><div class="r"><b class="chev">›</b></div></button>`;
- const lock=$('logout')&&!$('logout').hidden&&!window.AMS_CLOUD;let hasPin=false;try{const p=localStorage.getItem('ams:v1:_pin');hasPin=!!p&&p!=='none'}catch{}
- $('moreS').textContent=(S.settings.name||'AMS Private Capital')+' · '+$('sync').textContent;$('moreB').innerHTML=`<div class="mgrid">${L.map(([h,t,d,ic])=>`<a href="#${h}" data-close-sheet><span class="ic">${ic}</span><b>${t}</b><small>${d}</small></a>`).join('')}</div>
- <div class="msec"><h2>Datos</h2></div><div class="list">${row('data-act="trimport"',IC.imp,'Importar de Trade Republic','Operaciones, aportaciones y dividendos')}${row('data-act="cash"',IC.scale,'Cuadrar el efectivo','Compáralo con tu saldo en Trade Republic')}${row('data-act="outsheet"',IC.outx,'Quitar del fondo','Operaciones que no siguieron el criterio del fondo')}${row('data-act="backup"',IC.dl,'Copia de seguridad','Descarga todos tus datos en un archivo')}${row('data-act="import"',IC.up,'Restaurar copia','Añade lo que falte desde un archivo')}</div>
- <div class="msec"><h2>App</h2></div><div class="list"><button type="button" class="li" data-act="livetoggle" role="switch" aria-checked="${LIVE_ON}"><span class="ic">${IC.trend}</span><div><b>Precios en vivo</b><small style="white-space:normal">Cada minuto desde LS Exchange, con los cierres reales que trae esa consulta para compararte con el índice. Solo se envía el ISIN, nunca cantidades</small></div><div class="r"><span class="swt ${LIVE_ON?'on':''}"><i></i></span></div></button><div class="li"><span class="ic">${IC.moon}</span><div><b>Apariencia</b></div><div class="seg3" role="group" aria-label="Apariencia">${[['auto','Auto'],['light','Claro'],['dark','Oscuro']].map(([k,t])=>`<button type="button" data-theme-set="${k}" class="${curTheme()===k?'on':''}" aria-pressed="${curTheme()===k}">${t}</button>`).join('')}</div></div>${lock?(hasPin?row('data-act="lock"',IC.lock,'Bloquear ahora','Pide el código para volver a entrar')+lockRows():row('data-act="lock"',IC.lock,'Crear código de acceso','Protege la app con 4 dígitos')):''}${row('data-act="repair"',IC.wrench,'Reparar la app','Si no carga bien. Tus datos no se tocan')}</div>`;
+ const sec=t=>`<div class="msec"><h2>${t}</h2></div>`;
+ const lock=!!window.AMS_LOCK&&!window.AMS_CLOUD,hasPin=lock&&window.AMS_LOCK.has(),acc=A?A.list():[],inc=INC(),n=S.trades.filter(t=>!t.void).length;
+ $('moreS').textContent='Tu cuenta, secciones y configuración';
+ $('moreB').innerHTML=`<div class="pfh"><span class="pfa" aria-hidden="true">${esc(accIni())}</span><div><b>${esc(accNm())}</b><small>${esc(S.settings.name||'AMS Private Capital')} · ${n} operaci${n===1?'ón':'ones'}</small><small>${esc($('sync').textContent)}</small></div>${A?`<button type="button" class="btn sm" data-act="accedit">Editar</button>`:''}</div>
+ ${A?sec('Cuentas')+`<div class="list">${acc.map(a=>a.cur?`<div class="li pfc"><span class="ic pfi">${esc(a.ini)}</span><div><b>${esc(a.name)}</b><small>Abierta ahora</small></div><div class="r"><span class="pfok">${IC.check||'✓'}</span></div></div>`:`<button type="button" class="li" data-act="accswitch" data-id="${esc(a.id)}"><span class="ic pfi o">${esc(a.ini)}</span><div><b>${esc(a.name)}</b><small>${a.pin?'Entrar · pide su código':'Entrar'}</small></div><div class="r"><b class="chev">›</b></div></button>`).join('')}${row('data-act="accadd"',IC.plus,'Añadir otra cuenta','Con sus datos aparte. Luego importas su archivo de Trade Republic')}</div>`:''}
+ ${sec('Secciones')}<div class="mgrid">${L.map(([h,t,d,ic])=>`<a href="#${h}" data-close-sheet><span class="ic">${ic}</span><b>${t}</b><small>${d}</small></a>`).join('')}</div>
+ ${sec('Tu fondo')}<div class="list"><a class="li" href="#mandato" data-close-sheet><span class="ic">${IC.sliders}</span><div><b>Mandato y reglas</b><small>Nombre, gestor, estrategia y límites</small></div><div class="r"><b class="chev">›</b></div></a>${row('data-act="inception"',IC.cal,'Inicio del fondo',inc?'Se mide desde el '+fdate(inc):'Se mide desde tu primera operación')}${row('data-act="bench"',IC.target,'Índice de comparación',esc(bInfo().n)+' · '+esc(bInfo().t))}${row('data-act="outsheet"',IC.outx,'Quitar del fondo','Operaciones que no siguieron el criterio del fondo')}</div>
+ ${sec('Datos')}<div class="list">${row('data-act="trimport"',IC.imp,'Importar de Trade Republic','Operaciones, aportaciones y dividendos')}${row('data-act="cash"',IC.scale,'Cuadrar el efectivo','Compáralo con tu saldo en Trade Republic')}${row('data-act="backup"',IC.dl,'Copia de seguridad','Descarga todos los datos de esta cuenta')}${row('data-act="import"',IC.up,'Restaurar copia','Añade lo que falte desde un archivo')}</div>
+ ${lock?sec('Seguridad')+`<div class="list">${hasPin?lockRows()+row('data-act="lock"',IC.lock,'Bloquear ahora','Pide el código para volver a entrar'):row('data-act="lock"',IC.lock,'Crear código de acceso','Protege esta cuenta con 4 dígitos')}</div>`:''}
+ ${sec('App')}<div class="list"><button type="button" class="li" data-act="livetoggle" role="switch" aria-checked="${LIVE_ON}"><span class="ic">${IC.trend}</span><div><b>Precios en vivo</b><small style="white-space:normal">Cada minuto desde LS Exchange, con los cierres reales que trae esa consulta para compararte con el índice. Solo se envía el ISIN, nunca cantidades</small></div><div class="r"><span class="swt ${LIVE_ON?'on':''}"><i></i></span></div></button><div class="li"><span class="ic">${IC.moon}</span><div><b>Apariencia</b></div><div class="seg3" role="group" aria-label="Apariencia">${[['auto','Auto'],['light','Claro'],['dark','Oscuro']].map(([k,t])=>`<button type="button" data-theme-set="${k}" class="${curTheme()===k?'on':''}" aria-pressed="${curTheme()===k}">${t}</button>`).join('')}</div></div>${row('data-act="repair"',IC.wrench,'Reparar la app','Si no carga bien. Tus datos no se tocan')}</div>
+ <div class="pfend">${A||window.AMS_CLOUD?`<button type="button" class="pfout" data-act="logout">Cerrar sesión</button><small>${A?'Para volver a entrar eliges la cuenta y pones su código.':'Tus datos siguen en la nube.'}</small>`:''}${A&&!A.main?`<button type="button" class="pfdel" data-act="accdel">Eliminar esta cuenta</button><small>Borra de este dispositivo los datos de «${esc(accNm())}». Haz antes una copia si los quieres guardar.</small>`:''}<small class="pfv">AMS Private Capital · versión 21</small></div>`;
  open('dMore')}
 
 Object.assign(TITLE,{plan:'Plan',actividad:'Actividad',propuestas:'Propuestas'});
@@ -1817,7 +1862,7 @@ function render(){const r=route();
  $('mTitle').textContent=r==='resumen'?(S.settings.name||'AMS Private Capital'):TITLE[r];$('mback').hidden=TABS.includes(r);$('mhead').classList.toggle('root',TABS.includes(r));
  $('crumb').innerHTML='AMS <span>/ '+TITLE[r]+'</span>';
  $('fundName').textContent=S.settings.name||'AMS Private Capital';
- const mg=(S.settings.manager||'').trim();$('avatar').textContent=mg?mg.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase():'AM';
+ const ai=accIni();$('avatar').textContent=ai;$('mav').textContent=ai;
  $('tickers').innerHTML=[...new Set([...S.trades.map(t=>t.ticker),...S.memos.map(m=>m.ticker)])].map(t=>`<option value="${esc(t)}">`).join('');
  const ae=document.activeElement;if(ae&&$('view').contains(ae)&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))return;
  for(const k in CH)delete CH[k];
@@ -2194,12 +2239,12 @@ function cashRes(){const e=engine(),it=cashItems(),raw=($('cashIn')?.value||'').
  const act=`<div class="cashact"><button type="button" class="btn" data-act="trimport">${IC.imp}Importar de nuevo</button>${dif!=null&&Math.abs(dif)>=0.01?`<button type="button" class="btn" id="cashAdj" data-v="${dif}">Ajustar ${sg(dif)}</button>`:''}</div>${dif!=null&&Math.abs(dif)>=0.01?`<p class="note">El ajuste se anota como aportación o retirada, así no cambia tu rentabilidad. Úsalo solo si no encuentras la causa.</p>`:''}`;
  return top+act+`<div class="imh">Cómo sale el efectivo de la app</div><div class="imk">${Object.keys(CK).filter(k=>Math.abs(sums[k]||0)>=0.005).map(k=>kv(CK[k],sg(sums[k]))).join('')||kv('Sin movimientos','—')}${kv('Efectivo',`<b>${EUR(e.cash)}</b>`)}</div>
  `}
-function cashHome(e){const st=jl('ams:brk',{}),bv=st.v?trN(st.v):null,has=bv!=null&&isFinite(bv),dif=has?r2(bv-e.cash):0,ok=has&&Math.abs(dif)<0.01;
+function cashHome(e){const st=jl(ACCK('ams:brk'),{}),bv=st.v?trN(st.v):null,has=bv!=null&&isFinite(bv),dif=has?r2(bv-e.cash):0,ok=has&&Math.abs(dif)<0.01;
  const sub=!has?'Compruébalo con Trade Republic':ok?'✓ Cuadra con Trade Republic':`No cuadra: ${dif<0?'−':'+'}${EUR(Math.abs(dif))} · ver por qué`;
  return `<div class="list cashrow"><button type="button" class="li" data-act="cash"><span class="ic">${IC.cash}</span><div><b>Efectivo</b><small class="${ok?'ok':has?'bad':''}">${sub}</small></div><div class="r"><b>${EUR(e.cash)}</b></div></button></div>`}
 function cashUpd(){const r=$('cashR');if(r)r.innerHTML=cashRes()}
-function cashOpen(){const st=jl('ams:brk',{});$('cashB').innerHTML=`<label class="cashin">Efectivo en Trade Republic<input id="cashIn" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" value="${esc(st.v||'')}"></label><p class="note" style="margin-top:8px">Es el saldo de tu cuenta de efectivo, en la pantalla principal de Trade Republic.</p><div id="cashR"></div>`;cashUpd();open('dCash')}
-$('dCash').addEventListener('input',ev=>{if(ev.target.id!=='cashIn')return;try{localStorage.setItem('ams:brk',JSON.stringify({v:ev.target.value.trim(),at:today()}))}catch{}clearTimeout(cashUpd.t);cashUpd.t=setTimeout(()=>{cashUpd();render()},250)});
+function cashOpen(){const st=jl(ACCK('ams:brk'),{});$('cashB').innerHTML=`<label class="cashin">Efectivo en Trade Republic<input id="cashIn" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" value="${esc(st.v||'')}"></label><p class="note" style="margin-top:8px">Es el saldo de tu cuenta de efectivo, en la pantalla principal de Trade Republic.</p><div id="cashR"></div>`;cashUpd();open('dCash')}
+$('dCash').addEventListener('input',ev=>{if(ev.target.id!=='cashIn')return;try{localStorage.setItem(ACCK('ams:brk'),JSON.stringify({v:ev.target.value.trim(),at:today()}))}catch{}clearTimeout(cashUpd.t);cashUpd.t=setTimeout(()=>{cashUpd();render()},250)});
 $('dCash').addEventListener('click',ev=>{const b=ev.target.closest('#cashAdj');if(!b)return;const v=num(b.dataset.v);
  confirmBtn(b,async()=>{b.disabled=true;try{await put('flows',uid(),{date:today(),type:v>0?'deposit':'withdrawal',amount:r2(Math.abs(v)),ticker:'',note:'Ajuste para cuadrar con Trade Republic',src:'adj',createdAt:new Date().toISOString()});toast('Ajuste anotado: el efectivo ya cuadra')}catch{b.disabled=false}})});
 async function save(name,data){if(!dl){toast('La descarga no está disponible en esta vista');return}
@@ -2223,7 +2268,7 @@ const ACT={
  repair:()=>{if(confirm('Se volverá a descargar la app. Tus operaciones y ajustes se quedan en este dispositivo. ¿Continuar?'))window.AMS_REPAIR?.()},
  csv:()=>{const h=['fecha','lado','ticker','nombre','titulos','precio','divisa','tipo_cambio','comisiones_eur','importe_eur','libro','clase','sector','region','broker','motivo','sellada','anulada','motivo_anulacion'];const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
   save('AMS_operaciones_'+today()+'.csv','\ufeff'+[h.join(';'),...S.trades.slice().sort((x,y)=>x.date.localeCompare(y.date)).map(x=>[x.date,x.side,x.ticker,x.name,x.qty,x.price,x.ccy,x.fx,x.fees,num(x.qty)*num(x.price)*(num(x.fx)||1),x.book,x.cls,x.sector,x.region,x.broker,x.reason,x.createdAt,x.void?'si':'no',x.voidReason].map(q).join(';'))].join('\n'))},
- backup:()=>save('AMS_copia_'+today()+'.json',JSON.stringify({exported:new Date().toISOString(),settings:S.settings,trades:[...S.trades,...S.outT],flows:[...S.flows,...S.outF],memos:S.memos,marks:S.marks,navs:S.navs,letters:S.letters,orders:S.orders},null,1)),
+ backup:()=>save('AMS_copia_'+(window.AMS_ACC&&!window.AMS_ACC.main?accNm().normalize('NFD').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'')+'_':'')+today()+'.json',JSON.stringify({exported:new Date().toISOString(),settings:S.settings,trades:[...S.trades,...S.outT],flows:[...S.flows,...S.outF],memos:S.memos,marks:S.marks,navs:S.navs,letters:S.letters,orders:S.orders},null,1)),
  dlrep:()=>{const css=document.querySelector('style').textContent.replace(/@font-face\{[^}]*\}/g,'');save('AMS_informe_'+today()+'.html',`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(S.settings.name||'AMS Private Capital')} · Informe ${today()}</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet"><style>${css}:root{color-scheme:light}body{background:#f4f5f7}main{max-width:1000px}@media print{body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}main{padding:0}}</style></head><body><main>${reportHTML(false).replace(/<span class="logo im" data-t="([^"]*)"><img[^>]*><\/span>/g,(x,t)=>ini(t))}</main></body></html>`)}
 };
 document.addEventListener('click',ev=>{
@@ -2238,6 +2283,7 @@ document.addEventListener('click',ev=>{
   if(a==='delflow'){confirmBtn(b,()=>{b.closest('dialog')?.close();del('flows',b.dataset.id)});return}
   if(a==='delnav'){confirmBtn(b,()=>del('navs',b.dataset.id));return}
   if(a==='delorder'){confirmBtn(b,()=>del('orders',b.dataset.id));return}
+  if(a==='accdel'){confirmBtn(b,()=>window.AMS_ACC?.remove());return}
   const dg=b.closest('dialog');if(dg&&['dView','dPos','dTx','dMore','dAct'].includes(dg.id))dg.close();if(dg&&dg.id==='dCash'&&a==='trimport')dg.close();
   if(ACT[a])ACT[a](b.dataset.t??b.dataset.id);return}
  if(v)viewMemo(v.dataset.view)});
@@ -2262,8 +2308,8 @@ function palOpen(){$('palIn').value='';palSel=0;palRender();$('dPal').showModal(
 /* ---------- propuestas privadas ----------
    Cada propuesta llega cifrada (AES-GCM) en p/<id>.bin. Solo se abre con su código, que no se guarda.
    Abierta, se guarda en este dispositivo (ams:props) y se cruza con tus operaciones para ver qué te falta. */
-const PRK='ams:props',PRC='ams:propck',B32='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
-let PRSEL=null,PLV=jl('ams:plv',{}),PLR=0,PLT=0;
+const PRK=ACCK('ams:props'),PRC=ACCK('ams:propck'),B32='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+let PRSEL=null,PLV=jl(ACCK('ams:plv'),{}),PLR=0,PLT=0;
 const prAll=()=>{const a=jl(PRK,[]);return Array.isArray(a)?a.filter(x=>x&&x.id&&x.p&&x.p.v===1&&Array.isArray(x.p.items)):[]};
 const prCur=()=>{const a=prAll().sort((x,y)=>String(y.p.date).localeCompare(String(x.p.date)));return a.find(x=>x.id===PRSEL)||a[0]||null};
 function prNorm(s){let c=String(s||'').toUpperCase().replace(/[^0-9A-Z]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1');
@@ -2323,7 +2369,7 @@ async function prLive(force){const c=prCur();if(!c||!LIVE_ON||PLR||(typeof LB!==
     if(q&&q.px>0&&(!ref||(q.px>ref*.5&&q.px<ref*2))){PLV[x.t]={px:q.px,prev:q.prev,at:q.at,src:q.src,f:new Date().toISOString()};got++}}
    catch(err){if(err&&err.status===429){try{LB=Date.now()+12e4}catch{}break}}
    await new Promise(r=>setTimeout(r,180))}
-  try{localStorage.setItem('ams:plv',JSON.stringify(PLV))}catch{}}
+  try{localStorage.setItem(ACCK('ams:plv'),JSON.stringify(PLV))}catch{}}
  finally{PLR=0;if(got&&route()==='propuestas')safeRender()}}
 setInterval(()=>{if(route()==='propuestas')prLive()},2e4);
 
@@ -2614,12 +2660,12 @@ function contribCard(e,mob){const inc=INC();const L=e.pos.map(p=>{const r=inc?si
 function benchBtn(){return `<button type="button" class="vzbb" data-act="bench">${esc(bName())}<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>`}
 function bQuote(){const B=bInfo(),l=LIVE_ON&&LV[B.t];if(l&&l.px>0)return {px:l.px,pct:l.prev>0?l.px/l.prev-1:null,src:l.src,at:l.at,live:Date.now()-new Date(l.f)<6*36e5};
  const m=S.marks[B.t];if(m&&num(m.price)>0)return {px:num(m.price)*(num(m.fx)||1),src:'Último precio guardado',d:m.date};const a=EOD[B.k]&&EOD[B.k].a,k=a&&Object.keys(a).sort().pop();return k?{px:a[k],src:'Cierre',d:k}:null}
-function bQuoteRow(){const B=bInfo(),q=bQuote();if(!q)return `<div class="vzbq">${logo(B.t)}<div><b>${esc(B.n)}</b><small>${LIVE_ON?(LR?'Trayendo el precio…':'Sin precio todavía: toca «En vivo» arriba para traerlo'):'Activa los precios en vivo en Más para ver su precio'}</small></div></div>`;
+function bQuoteRow(){const B=bInfo(),q=bQuote();if(!q)return `<div class="vzbq">${logo(B.t)}<div><b>${esc(B.n)}</b><small>${LIVE_ON?(LR?'Trayendo el precio…':'Sin precio todavía: toca «En vivo» arriba para traerlo'):'Activa los precios en vivo en Perfil para ver su precio'}</small></div></div>`;
  return `<div class="vzbq">${logo(B.t)}<div><b>${esc(B.n)}</b><small>${esc(B.t)} · ${q.live?'<i class="on"></i>':''}${esc(q.src||'')}${q.at?' · '+(q.live?hm(q.at):fdate(String(q.at).slice(0,10))):q.d?' · '+fdate(q.d):''}</small></div><div class="vzbqn"><b class="num">${EUR(q.px)}</b>${q.pct!=null?`<small class="num ${C(q.pct)}">${P(q.pct,2)} hoy</small>`:''}</div></div>`}
 function vsCard(e,mob){const B=bInfo(),A=perf(e.nav),I=perf(e.mv,'inv'),ca=cmpRange(A.rows),ci=cmpRange(I.rows),sh=shadow('all'),si=shadow('inv'),ok=eodHas(B.k),nA=ancN(B.k);
  const row=(t,s,c)=>c?`<div class="vzvr"><div><b>${t}</b><small>${s}</small></div><div class="vzvn"><span class="num ${C(c.p)}">${P(c.p)}</span><span class="mu num">${P(c.b)}</span><b class="num ${C(c.d)}">${c.d>=0?'+':'−'}${E(Math.abs(c.d*100),2)} pts</b></div></div>`:'';
  const body=ci||ca?`<div class="vzvh"><span></span><div class="vzvn"><span>Tú</span><span>${esc(B.n)}</span><span>Diferencia</span></div></div>${row('Lo invertido','Tus compras, sin contar el efectivo',ci)}${row('Toda la cartera','Con el efectivo que aún no has invertido',ca)}`
-  :`<p class="mu" style="margin:6px 0 0">${!LIVE_ON?'Activa los precios en vivo en Más para comparar con cierres reales.':EODR?'Trayendo los cierres del índice…':'En cuanto llegue el precio del índice aparecerá aquí la comparación. Se trae solo cuando la app está abierta con conexión.'}</p>`;
+  :`<p class="mu" style="margin:6px 0 0">${!LIVE_ON?'Activa los precios en vivo en Perfil para comparar con cierres reales.':EODR?'Trayendo los cierres del índice…':'En cuanto llegue el precio del índice aparecerá aquí la comparación. Se trae solo cuando la app está abierta con conexión.'}</p>`;
  const sv=si&&e.mv>0?`<div class="vzsh"><span>Si ${INC()?`lo que tenías invertido el ${fdate(incD0())} y cada compra posterior`:'cada compra'} la hubieras hecho en el ${esc(B.n)}, hoy valdría <b class="num">${EUR(si.val)}</b> en vez de <b class="num">${EUR(e.mv)}</b></span><b class="num ${C(e.mv-si.val)}">${sgn(e.mv-si.val)} ${e.mv-si.val>=0?'a tu favor':'en contra'}</b></div>`:'';
  const sub=ca||ci?(ok?`${RL[S.range]||''} · cierres diarios reales de ${esc(EOD[B.k].src||'LS Exchange')}`:nA?`${RL[S.range]||''} · ${nA} cierres reales del índice; entre ellos, estimado`:`${RL[S.range]||''} · estimado con los precios de tus operaciones`):'Con los cierres reales del índice';
  return box(mob,'Frente al índice',sub,benchBtn(),bQuoteRow()+body+sv,'s12','vzv')}
@@ -2658,7 +2704,7 @@ function monthsGrid(pf){const M={};pf.table.forEach(r=>{if(r.r==null||r.origin)r
  const cell=(y,i)=>{const k=y+'-'+String(i+1).padStart(2,'0'),m=M[k];if(!m)return `<i class="e"></i>`;const s=Math.min(1,Math.abs(m.r)/mx),lv=s>.66?3:s>.33?2:1;
   return `<i class="${m.r>=0?'u':'d'}${lv}" data-vt="${pd(k+'-01').toLocaleDateString('es-ES',{month:'long',year:'numeric'})}|Tú ${P(m.r,1)}|${m.b!=null?esc(bName())+' '+P(m.b,1):''}"><span>${E(m.r*100,1)}</span></i>`};
  return `<div class="vzm vz"><div class="vzmh"><span></span>${mn.map(m=>`<span>${m}</span>`).join('')}</div>${ys.map(y=>`<div class="vzmr"><span>${y}</span>${mn.map((_,i)=>cell(y,i)).join('')}</div>`).join('')}</div>`}
-function tearCard(pf,mode){const o=tear(pf);if(!o.n)return `<p class="mu" style="margin:0">Salen de los cierres diarios reales de tus inversiones y del índice, días seguidos. ${!LIVE_ON?'Activa los precios en vivo en Más para calcularlas.':Date.now()<EODB?'La fuente del historial diario no responde ahora. La app guarda el cierre de cada día que la abres, así que se irán completando solas; lo vuelve a intentar cada 12 horas.':'Aparecerán en cuanto se descarguen.'}</p>`;const need=(m,v)=>v==null?`<small>Con ${m} días de cotización (llevas ${o.n})</small>`:'';
+function tearCard(pf,mode){const o=tear(pf);if(!o.n)return `<p class="mu" style="margin:0">Salen de los cierres diarios reales de tus inversiones y del índice, días seguidos. ${!LIVE_ON?'Activa los precios en vivo en Perfil para calcularlas.':Date.now()<EODB?'La fuente del historial diario no responde ahora. La app guarda el cierre de cada día que la abres, así que se irán completando solas; lo vuelve a intentar cada 12 horas.':'Aparecerán en cuanto se descarguen.'}</p>`;const need=(m,v)=>v==null?`<small>Con ${m} días de cotización (llevas ${o.n})</small>`:'';
  const K=[['Volatilidad anual',o.vol!=null?E(o.vol*100,1)+' %':'—','Cuánto se mueve al año',need(20,o.vol)],['Beta',o.beta!=null?E(o.beta,2):'—','1 = se mueve como el índice',need(20,o.beta)],['Correlación',o.corr!=null?E(o.corr,2):'—','1 = van siempre juntos',need(20,o.corr)],['Tracking error',o.te!=null?E(o.te*100,1)+' %':'—','Cuánto te separas del índice',need(20,o.te)],
   ['Sharpe',o.sharpe!=null?E(o.sharpe,2):'—','Rentabilidad por unidad de riesgo',need(60,o.sharpe)],['Sortino',o.sortino!=null?E(o.sortino,2):'—','Igual, contando solo las caídas',need(60,o.sortino)],['Ratio de información',o.ir!=null?E(o.ir,2):'—','Lo que ganas al índice por riesgo',need(60,o.ir)],
   ['Mejor día',o.best!=null?P(o.best):'—','',''],['Peor día',o.worst!=null?P(o.worst):'—','',''],['Días en positivo',o.pos!=null?E(o.pos*100,0)+' %':'—','',''],['Máxima caída',P(pf.mdd),'Desde el máximo','']];
@@ -2720,7 +2766,7 @@ function riskModel(e){const L=e.open.filter(p=>p.mv>0),B=bInfo();if(!L.length)re
  const sorted=rp.slice().sort((a,b)=>a-b),h95=sorted[Math.floor(.05*n)];
  return {L,w,rc,vol,mdd,beta,corr,n,from:dates[0],to:dates[dates.length-1],volP:sp*Math.sqrt(252),inv,var1m:1.645*sp*Math.sqrt(21)*inv,h95:-h95*inv,names:bIn?L.map(p=>p.ticker):[...L.map(p=>p.ticker),B.t]}}
 function riskCards(e){const m=riskModel(e),B=bInfo();
- if(!m)return '';if(m.miss||m.few!=null)return `<div class="card s12 vz"><div class="hd"><div><h2>Riesgo de tu cartera hoy</h2><p>Con un año de cierres diarios reales de cada inversión</p></div></div><p class="mu" style="margin:0">${!LIVE_ON?'Activa los precios en vivo en Más para calcularlo.':m.miss?`Falta el historial diario de ${esc(m.miss.join(', '))}. ${EODR?'Trayéndolo…':Date.now()<EODB?'La fuente del historial no responde ahora; la app guarda el cierre de cada día que la abres y lo vuelve a intentar cada 12 horas.':'Se trae solo cuando la app está abierta con conexión.'}`:'Hacen falta al menos 60 días con cierre de todas tus inversiones.'}</p></div>`;
+ if(!m)return '';if(m.miss||m.few!=null)return `<div class="card s12 vz"><div class="hd"><div><h2>Riesgo de tu cartera hoy</h2><p>Con un año de cierres diarios reales de cada inversión</p></div></div><p class="mu" style="margin:0">${!LIVE_ON?'Activa los precios en vivo en Perfil para calcularlo.':m.miss?`Falta el historial diario de ${esc(m.miss.join(', '))}. ${EODR?'Trayéndolo…':Date.now()<EODB?'La fuente del historial no responde ahora; la app guarda el cierre de cada día que la abres y lo vuelve a intentar cada 12 horas.':'Se trae solo cuando la app está abierta con conexión.'}`:'Hacen falta al menos 60 días con cierre de todas tus inversiones.'}</p></div>`;
  const st=[.1,.2,.3].map(f=>({f,l:(m.beta||1)*f*m.inv}));const mx=Math.max(...st.map(s=>s.l))||1;
  const cl=v=>{const a=Math.abs(v),k=a>.75?3:a>.45?2:a>.15?1:0;return v>=0?'cp'+k:'cn'+k};
  return `<div class="card s12 vz"><div class="hd"><div><h2>Riesgo de tu cartera hoy</h2><p>Con tus pesos de hoy y ${m.n} días de cierres reales (${fdate(m.from)} – ${fdate(m.to)})</p></div></div>
@@ -2775,7 +2821,7 @@ function incList(q){const Q=incNorm(q).trim(),T=today(),seen=new Set();
  L=L.sort((a,b)=>(b.d+b.at).localeCompare(a.d+a.at)).filter(x=>{const k=x.k+'|'+(x.side||'')+'|'+x.tk+'|'+x.nm+'|'+x.d;if(seen.has(k))return false;seen.add(k);return true}).slice(0,40);
  const row=x=>{const d=incNext(x.d),t=x.k==='t'?(x.side==='SELL'?'Venta de ':'Compra de ')+x.nm:x.nm;return `<button type="button" class="li" data-incd="${d}">${x.tk?logo(x.tk):`<span class="ic">${IC.doc}</span>`}<div><b>${esc(t)}</b><small>${fdate(x.d)} · ${EUR(Math.abs(x.v))} · se mide desde el ${fdate(d)}</small></div><div class="r">${INC()===d?`<span class="pill g">${IC.check}</span>`:''}</div></button>`};
  if(L.length)return `<h3 class="k" style="margin:12px 0 6px">${Q?'Operaciones que coinciden':'Tus ventas'} · toca una y se mide desde el día siguiente</h3><div class="list">${L.map(row).join('')}</div>`;
- return `<p class="mu" style="margin:12px 0 0">${Q?`No encuentro «${esc(q)}» en tus operaciones ni en tus movimientos de efectivo.`:'No hay ninguna venta guardada en AMS.'} Si esa venta la hiciste en Trade Republic, impórtala con su archivo de movimientos (Más → Importar de Trade Republic) y aparecerá aquí. Si esa empresa sigue saliendo en Cartera, es que la venta no está guardada. También puedes escribir la fecha abajo.</p>`}
+ return `<p class="mu" style="margin:12px 0 0">${Q?`No encuentro «${esc(q)}» en tus operaciones ni en tus movimientos de efectivo.`:'No hay ninguna venta guardada en AMS.'} Si esa venta la hiciste en Trade Republic, impórtala con su archivo de movimientos (Perfil → Importar de Trade Republic) y aparecerá aquí. Si esa empresa sigue saliendo en Cartera, es que la venta no está guardada. También puedes escribir la fecha abajo.</p>`}
 function incSheet(){const i=S.settings.inception||'';$('incI').value=i;$('incI').max=today();const f=firstAct();if(f)$('incI').min=f;$('incN').textContent=f?'Tu primera operación es del '+fdate(f)+'.':'';
  $('incQ').value='';$('incS').innerHTML=incList('');open('dInc')}
 async function incSet(v){const st={...S.settings};delete st.id;st.inception=v||'';try{await put('settings','main',st);S.settings={...S.settings,inception:v||''};HC=null;$('dInc').close();toast(v?'Rentabilidad medida desde el '+fdate(v):'Rentabilidad medida con todo el historial');render()}catch{toast('No se pudo guardar')}}
@@ -2839,7 +2885,7 @@ function outConfirm(k){const g=outGroups().find(x=>x.key===k);if(!g){toast('No e
  <h3 class="k" style="margin:16px 0 6px">Lo que se quita</h3><div class="list">${it.map(a=>`<div class="li"><span class="ic" style="color:${a.k==='buy'?'var(--up)':a.k==='sell'?'var(--dn)':'var(--ac)'}">${IC[a.k]}</span><div><b>${esc(a.t)}</b><small>${fdate(a.d)}</small></div><div class="r"><b>${outSg(a.v)}</b></div></div>`).join('')}</div>
  <label class="outw">Motivo<input id="outWhy" maxlength="140" autocomplete="off" value="Operación de riesgo anterior al fondo, fuera de su criterio"></label>
  <div class="btns sticky"><button type="button" class="btn gh" id="outBack">Atrás</button><button type="button" class="btn p" id="outGo" data-k="${esc(g.key)}">Quitar del registro</button></div>
- <p class="mu" style="margin:6px 0 0;font-size:13px">No se borra nada: puedes devolverlas desde Más → Quitar del fondo.</p>`;
+ <p class="mu" style="margin:6px 0 0;font-size:13px">No se borra nada: puedes devolverlas desde Perfil → Quitar del fondo.</p>`;
  $('outA').hidden=true;$('outB').hidden=false;$('outB').closest('dialog').scrollTop=0}
 async function outCommit(btn){const g=outGroups().find(x=>x.key===btn.dataset.k);if(!g)return;const why=($('outWhy').value||'').trim()||'No sigue el criterio del fondo',stamp=new Date().toISOString(),all=g.t.length+g.f.length;
  btn.disabled=true;BULK=true;let n=0;
@@ -2871,6 +2917,14 @@ $('dOut').addEventListener('click',ev=>{const k=ev.target.closest('[data-outk]')
 function lockRows(){const L=window.AMS_LOCK;if(!L)return '';const on=L.bio(),w=L.wait();
  return (on||L.availNow()?`<button type="button" class="li" data-act="biotoggle" role="switch" aria-checked="${on}"><span class="ic">${IC.finger}</span><div><b>Entrar con ${esc(L.label)}</b><small style="white-space:normal">${on?'Activado en este dispositivo. Tu código sigue valiendo':'Para no tener que teclear el código'}</small></div><div class="r"><span class="swt ${on?'on':''}"><i></i></span></div></button>`:'')+
  `<div class="li lw"><span class="ic">${IC.clock}</span><div><b>Volver a pedir el código</b><small style="white-space:normal">Si vuelves a la app antes, entras sin código</small><div class="seg3" role="group" aria-label="Volver a pedir el código">${[[0,'Al salir'],[300000,'5 min'],[3600000,'1 hora'],[86400000,'1 día']].map(([v,t])=>`<button type="button" data-lockwait="${v}" class="${w===v?'on':''}" aria-pressed="${w===v}">${t}</button>`).join('')}</div></div></div>`}
+Object.assign(ACT,{
+ accedit:()=>{const A=window.AMS_ACC;if(!A)return;$('accT').textContent='Tu perfil';$('accP').textContent='El nombre con el que ves esta cuenta en tu perfil y al entrar.';$('accIn').value=A.name();$('accGo').textContent='Guardar';$('fAcc').dataset.m='edit';open('dAcc')},
+ accadd:()=>{const A=window.AMS_ACC;if(!A)return;$('accT').textContent='Añadir otra cuenta';$('accP').textContent='Tendrá sus propios datos, su código y su huella. Lo de esta cuenta se queda como está. Al crearla, importas su archivo de Trade Republic.';$('accIn').value='';$('accGo').textContent='Crear e importar';$('fAcc').dataset.m='add';open('dAcc');setTimeout(()=>$('accIn').focus(),80)},
+ accswitch:id=>window.AMS_ACC?.open(id),
+ logout:()=>{if(window.AMS_ACC)window.AMS_ACC.logout();else $('logout').click()}});
+$('fAcc').addEventListener('submit',ev=>{ev.preventDefault();const A=window.AMS_ACC,v=$('accIn').value.trim();if(!A)return;
+ if($('fAcc').dataset.m==='add'){A.add(v);return}
+ if(!v){toast('Escribe un nombre');return}A.rename(v);$('dAcc').close();render();if($('dMore').open)moreSheet();toast('Nombre guardado')});
 Object.assign(ACT,{outsheet:k=>outSheet(k),
  biotoggle:()=>{const L=window.AMS_LOCK;if(!L)return;if(L.bio()){L.off();toast('Ya no se usa '+L.labelT+' para entrar');moreSheet();return}
   L.setup().then(()=>{toast('Listo: la próxima vez entras con '+L.labelT);moreSheet()}).catch(e=>toast(e&&e.name==='NotAllowedError'?'No se activó. Puedes probar otra vez':'Este navegador no deja usar '+L.labelT+' aquí'))}});
@@ -2892,7 +2946,7 @@ window.AMS_ONERR=m=>toast('Algo ha fallado: '+String(m).slice(0,90),'Reparar',()
    else if(c==='trades'){const o=r=>r.void&&/^Fuera del fondo/.test(r.voidReason||'');S.outT=rows.filter(o);S.trades=rows.filter(r=>!o(r))}
    else if(c==='flows'){S.outF=rows.filter(r=>r.out);S.flows=rows.filter(r=>!r.out)}
    else S[c]=rows;
-   if(!snap.metadata.fromCache){S.loaded.add(c);if(S.loaded.size===COLS.length){clearTimeout(timer);$('sync').textContent=window.AMS_MODE_LABEL||'Sincronizado';if(!liveRefresh.started){liveRefresh.started=1;setTimeout(()=>liveRefresh(true),300)}}}
+   if(!snap.metadata.fromCache){S.loaded.add(c);if(S.loaded.size===COLS.length){clearTimeout(timer);if(window.AMS_ACC&&window.AMS_ACC.fresh()){window.AMS_ACC.clearFresh();setTimeout(()=>{toast('Cuenta «'+accNm()+'» creada. Importa su archivo de Trade Republic');ACT.trimport()},600)}$('sync').textContent=window.AMS_MODE_LABEL||'Sincronizado';if(!liveRefresh.started){liveRefresh.started=1;setTimeout(()=>liveRefresh(true),300)}}}
    if(!rq)rq=requestAnimationFrame(()=>{rq=0;render()});
   },err=>{clearTimeout(timer);$('sync').textContent='Error de conexión ('+(err?.code||'?')+')'})}
 })();
