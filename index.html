@@ -465,6 +465,29 @@ label .chips{margin-top:2px}
  .btn,.li,.passet,.trr button{transition:opacity .12s}
 }
 
+/* comisiones e intereses */
+.fes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:4px 0 14px}
+.fes>div{background:var(--sf2);border-radius:16px;padding:12px 14px}
+.fes span{display:block;color:var(--mu);font:500 13px Inter}
+.fes b{display:block;font:700 22px/1.2 'Inter Tight',Inter,sans-serif;margin:3px 0 1px;font-variant-numeric:tabular-nums}
+.fes small{display:block;color:var(--mu);font-size:12.5px}
+.fefx{border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.fefx>.k{font:600 13px Inter;color:var(--mu);margin-bottom:6px}
+.fer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--ln)}
+.fer>span{font:600 15px Inter}.fer>b{font:700 20px 'Inter Tight',Inter,sans-serif;font-variant-numeric:tabular-nums}
+.fer small{grid-column:1/-1;color:var(--mu);font-size:13px}.fer small b{font-weight:650}
+.fefx p{margin:10px 0 0;color:var(--mu);font-size:13.5px;line-height:1.45}
+.fetip{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;background:var(--sf2);border-radius:16px;padding:12px 14px;margin-bottom:6px;font-size:13.5px;line-height:1.45;color:var(--mu)}
+.fetip b{display:block;color:var(--ink);font-weight:650;margin-bottom:2px}
+.fetip svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;color:var(--ink)}
+.feg{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.feg span:last-child{font-weight:600}
+#feeB .li small{white-space:normal}
+.fel{margin-top:10px}
+@media(min-width:821px){#feeB .list{background:var(--sf);border:1px solid var(--ln);border-radius:14px;overflow:hidden}
+ #feeB .li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--ln)}
+ #feeB .li:last-child{border-bottom:0}#feeB .li .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--sf2)}
+ #feeB .li .ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}#feeB .li b{display:block;font-weight:600}#feeB .li small{display:block;color:var(--mu);font-size:12.5px}}
+
 /* balance y efectivo por invertir */
 .cashc{background:var(--sf2);border-radius:20px;padding:16px 16px 6px;margin:22px 0 4px}
 .cashc .k{font:500 14px Inter;color:var(--mu)}
@@ -1202,6 +1225,7 @@ dialog.pad{display:none}
 
 <dialog class="dr" id="dView"><div class="drh"><div><h2 id="vTitle"></h2><p id="vSub"></p></div><div class="btns"><button class="btn sm" id="vEdit" type="button">Editar</button><button class="btn gh sm" data-close type="button">Cerrar</button></div></div><div class="memo" id="vBody"></div></dialog>
 
+<dialog class="dr sheet" id="dFee"><div class="drh"><div><h2>Comisiones e intereses</h2><p>Cuánto, cuándo y en qué operación. No cuentan en tu rentabilidad.</p></div><button class="btn gh sm" data-close type="button">Cerrar</button></div><div class="memo" id="feeB"></div></dialog>
 <dialog class="dr" id="dCm"><div class="drh"><div><h2 id="cmT">Añadir efectivo</h2><p id="cmP"></p></div><button class="btn gh sm" data-close type="button">Cerrar</button></div><form id="fCm" class="memo" novalidate><div class="cmnow">Por invertir ahora<b id="cmNow"></b></div><label>Importe (€)<input id="cmAmt" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="0,00"></label><label>Fecha<input id="cmDate" type="date"></label><label>Nota (opcional)<input id="cmNote" maxlength="80" placeholder="Por ejemplo: transferencia de la nómina"></label><p class="cmafter" id="cmAfter" aria-live="polite"></p><div class="btns"><button class="btn p" type="submit" id="cmGo">Añadir</button></div></form></dialog>
 <dialog class="dr" id="dFlow"><div class="drh"><div><h2>Movimiento de capital</h2><p>Aportaciones y retiradas no cuentan como rentabilidad.</p></div><button class="btn gh sm" data-close type="button">Cerrar</button></div>
 <form id="fFlow" method="dialog">
@@ -1344,11 +1368,13 @@ function engine(){
   const pos={},closed=[];let cash=0,contrib=0,income=0,costs=0;
   for(const t of tr){
     const k=t.ticker,q=num(t.qty),px=num(t.price),fx=num(t.fx)||1,fee=num(t.fees);
-    const p=pos[k]||(pos[k]={ticker:k,name:t.name||k,ccy:t.ccy,cls:t.cls,sector:t.sector,region:t.region,book:t.book,qty:0,cost:0,realized:0,lastPx:px,lastFx:fx,first:t.date,divs:0});
+    const p=pos[k]||(pos[k]={ticker:k,name:t.name||k,ccy:t.ccy,cls:t.cls,sector:t.sector,region:t.region,book:t.book,qty:0,cost:0,realized:0,lastPx:px,lastFx:fx,first:t.date,divs:0,fees:0});
     p.name=t.name||p.name;p.lastPx=px;p.lastFx=fx;p.ccy=t.ccy;
-    if(t.side==='BUY'){p.qty+=q;p.cost+=q*px*fx+fee;cash-=q*px*fx+fee;if(p.qty===q)p.first=t.date}
-    else{const avg=p.qty>0?p.cost/p.qty:0,qq=Math.min(q,p.qty),proc=q*px*fx-fee,pnl=proc-avg*qq;
-      p.realized+=pnl;p.cost-=avg*qq;p.qty-=qq;cash+=proc;
+    p.fees+=fee;
+    // el resultado de cada posición va a precio de mercado, como en Trade Republic: la comisión no cuenta en él (sí sale del efectivo)
+    if(t.side==='BUY'){p.qty+=q;p.cost+=q*px*fx;cash-=q*px*fx+fee;if(p.qty===q)p.first=t.date}
+    else{const avg=p.qty>0?p.cost/p.qty:0,qq=Math.min(q,p.qty),proc=q*px*fx,pnl=proc-avg*qq;
+      p.realized+=pnl;p.cost-=avg*qq;p.qty-=qq;cash+=proc-fee;
       closed.push({date:t.date,ticker:k,qty:qq,pnl,ret:avg>0?pnl/(avg*qq):0,hold:days(p.first,t.date)});
       if(p.qty<1e-9){p.qty=0;p.cost=0}}
     costs+=fee;
@@ -1481,20 +1507,22 @@ function hist(){const BK=bInfo().k,k=[S.trades,S.flows,S.navs,S.marks,today(),EO
   const lvp=t=>{const l=LIVE_ON&&LV[t],m=S.marks[t];if(l&&l.px>0&&(!m||!m.updatedAt||l.f>=m.updatedAt))return l.px;return m&&m.date===T?num(m.price)*(num(m.fx)||1):null};
   const price=(t,ds,x)=>{if(ds===T){const l=lvp(t);if(l)return [l,1]}const i=iso(t);if(i){const v=eodAt(i,ds);if(v!=null&&pxFit(t,v,x))return [v,1];const a=ancAt(i,ds);if(a&&pxFit(t,a,x))return [a,1]}return [pxo(t,x),0]};
   const bOK=eodHas(BK),bT=bInfo().t,e0=OB[bT]?OB[bT][0][0]:null;
-  const d=pd(first);d.setDate(d.getDate()-1);out.push({date:ymd(d),nav:0,mv:0,cash:0,iflow:0,origin:true,x:1,b:bOK?eodAt(BK,ymd(d)):null});d.setDate(d.getDate()+1);
+  const d=pd(first);d.setDate(d.getDate()-1);out.push({date:ymd(d),nav:0,mv:0,cash:0,iflow:0,ifee:0,idiv:0,origin:true,x:1,b:bOK?eodAt(BK,ymd(d)):null});d.setDate(d.getDate()+1);
   const q={},end=pd(T);let cash=0,ti=0,fi=0;
-  for(;d<=end;d.setDate(d.getDate()+1)){const ds=ymd(d),x=d.getTime();let iflow=0;
-   while(ti<tr.length&&tr[ti].date<=ds){const t=tr[ti++],n=num(t.qty),v=n*num(t.price)*(num(t.fx)||1),fee=num(t.fees);
-    if(t.side==='BUY'){q[t.ticker]=(q[t.ticker]||0)+n;cash-=v+fee;iflow+=v+fee}else{q[t.ticker]=Math.max(0,(q[t.ticker]||0)-n);cash+=v-fee;iflow-=v-fee}}
-   while(fi<fl.length&&fl[fi].date<=ds){const f=fl[fi++],a=num(f.amount);cash+=['deposit','dividend','interest'].includes(f.type)?a:-a}
+  for(;d<=end;d.setDate(d.getDate()+1)){const ds=ymd(d),x=d.getTime();let iflow=0,ifee=0,idiv=0;
+   // iflow: lo que entra o sale de las inversiones a precio de mercado; la comisión va aparte (ifee) para que no cuente como pérdida
+   while(ti<tr.length&&tr[ti].date<=ds){const t=tr[ti++],n=num(t.qty),v=n*num(t.price)*(num(t.fx)||1),fee=num(t.fees);ifee+=fee;
+    if(t.side==='BUY'){q[t.ticker]=(q[t.ticker]||0)+n;cash-=v+fee;iflow+=v}else{q[t.ticker]=Math.max(0,(q[t.ticker]||0)-n);cash+=v-fee;iflow-=v}}
+   // los dividendos (y su retención) son rentabilidad de las inversiones aunque el dinero vaya al efectivo
+   while(fi<fl.length&&fl[fi].date<=ds){const f=fl[fi++],a=num(f.amount);cash+=['deposit','dividend','interest'].includes(f.type)?a:-a;if(f.type==='dividend')idiv+=a;else if(f.type==='tax'&&f.ticker)idiv-=a}
    let mv=0,ex=1;for(const t in q)if(q[t]>1e-12){const [p,o]=price(t,ds,x);mv+=q[t]*p;if(!o)ex=0}
    let b=null,bx=0;if(bOK){b=ds===T?(benchNow()??eodAt(BK,ds)):eodAt(BK,ds);bx=b!=null?1:0}if(b==null){const a=ds===T?benchNow():ancAt(BK,ds);if(a){b=a;bx=1}else if(e0!=null&&x>=e0)b=pxo(bT,x)}
-   out.push({date:ds,nav:cash+mv,mv,cash,iflow,b,x:ex,bx})}}
+   out.push({date:ds,nav:cash+mv,mv,cash,iflow,ifee,idiv,b,x:ex,bx})}}
  HC={k,v:out};return out}
-function perf(nowNav,mode){
+function perf(nowNav,mode,keep){
   const inv=mode==='inv',H=hist(),off=new Map(inv?[]:S.navs.map(n=>[n.date,n])),seen=new Set(),daily=H.length>1;let pts,cut=false;
   if(daily){
-   pts=H.map(h=>{seen.add(h.date);const o=off.get(h.date);if(inv)return {date:h.date,F:h.iflow||0,nav:h.origin?0:h.mv||0,bench:h.b||null,est:!h.origin&&!h.x,origin:!!h.origin,x:h.x};return o?{date:h.date,nav:num(o.nav),bench:num(o.bench)||h.b||null,official:true,e:h.nav,x:h.x}:{date:h.date,nav:h.nav,bench:h.b||null,est:!h.origin&&!h.x,origin:!!h.origin,x:h.x}});
+   pts=H.map(h=>{seen.add(h.date);const o=off.get(h.date);if(inv)return {date:h.date,F:(h.iflow||0)+(keep?h.ifee||0:0)-(h.idiv||0),nav:h.origin?0:h.mv||0,bench:h.b||null,est:!h.origin&&!h.x,origin:!!h.origin,x:h.x};return o?{date:h.date,nav:num(o.nav),bench:num(o.bench)||h.b||null,official:true,e:h.nav,x:h.x}:{date:h.date,nav:h.nav,bench:h.b||null,est:!h.origin&&!h.x,origin:!!h.origin,x:h.x}});
    if(!inv)S.navs.forEach(n=>{if(!seen.has(n.date))pts.push({date:n.date,nav:num(n.nav),bench:num(n.bench)||null,official:true})});
    pts.sort((a,b)=>a.date.localeCompare(b.date));
    const z=pts[pts.length-1];if(z.date===today()&&!z.official)Object.assign(z,{nav:z.nav,e:z.nav,live:true,est:false,bench:benchNow()??z.bench});
@@ -1512,9 +1540,11 @@ function perf(nowNav,mode){
    if(!inv&&fd&&(!pts.length||fd<=pts[0].date)){const d=pd(fd);d.setDate(d.getDate()-1);pts.unshift({date:ymd(d),nav:0,bench:null,origin:true})}
    if(!pts.length||pts[pts.length-1].date<today())pts.push({date:today(),nav:nowNav,bench:benchNow(),live:true});
   }
-  const fl=S.flows.filter(f=>f.date).slice().sort((a,b)=>a.date.localeCompare(b.date)),ext=f=>f.type==='deposit'?num(f.amount):f.type==='withdrawal'?-num(f.amount):0;
+  // como en un fondo: aportaciones y retiradas no son rentabilidad. Las comisiones y los intereses tampoco: se apartan como si salieran o entraran
+  const ext=f=>f.type==='deposit'?num(f.amount):f.type==='withdrawal'?-num(f.amount):keep?0:f.type==='fee'?-num(f.amount):f.type==='interest'?num(f.amount):0;
+  const fl=[...S.flows.filter(f=>f.date).map(f=>({date:f.date,v:ext(f)})),...(keep?[]:S.trades.filter(t=>!t.void&&t.date&&num(t.fees)).map(t=>({date:t.date,v:-num(t.fees)})))].filter(x=>x.v).sort((a,b)=>a.date.localeCompare(b.date));
   let idx=100,peak=100,mdd=0,b0=null,bi=null,fi=0,cf=0;const rows=[];
-  pts.forEach((p,i)=>{let F=0;if(inv)F=i?p.F||0:0;else while(fi<fl.length&&fl[fi].date<=p.date)F+=ext(fl[fi++]);if(cut&&!i)F=0;cf+=F;
+  pts.forEach((p,i)=>{let F=0;if(inv)F=i?p.F||0:0;else while(fi<fl.length&&fl[fi].date<=p.date)F+=fl[fi++].v;if(cut&&!i)F=0;cf+=F;
     const prev=i?pts[i-1]:null;let r=null,br=null;
     if(prev){const base=prev.nav+(inv?Math.max(F,0):F);r=base>=1?Math.max(-.95,(p.nav-prev.nav-F)/base):0;idx*=1+r;if(p.bench&&prev.bench)br=p.bench/prev.bench-1}
     if(p.bench&&b0===null){b0=p.bench;bi=idx}
@@ -1634,7 +1664,7 @@ V.resumen=()=>{const e=engine(),pf=perf(e.mv,'inv'),s=S.settings;
  ${(h=>h?`<div class="s12 hlow">${h}</div>`:'')(prTeaser(e).replace('class="prtz"','class="prtz dk"'))}${(h=>h?`<div class="s12 hlow">${h}</div>`:'')(setupCard())}
  ${S.trades.length?vsCard(e,false):''}
  ${e.open.length?`<div class="card s12"><div class="hd"><div><h2>Mapa de calor</h2><p>Cada posición ocupa su peso en la cartera</p></div>${hmSeg(e)}</div>${heatmap(e,false)}</div>`:''}
- ${kpi('Rentabilidad TWR',P(pf.tot),C(pf.tot),(pf.ann==null?'De lo invertido · anualizada a partir de 1 año':'De lo invertido · anualizada '+P(pf.ann)))}
+ ${kpi('Rentabilidad TWR',P(pf.tot),C(pf.tot),(pf.ann==null?'De lo invertido, sin comisiones':'De lo invertido, sin comisiones · anualizada '+P(pf.ann)))}
  ${kpi('Máxima caída',P(pf.mdd),pf.mdd<0?'dn':'','Desde el máximo del historial')}
  ${kpi('Patrimonio total',EUR(e.nav,0),'',`Balance ${EUR(e.mv,0)} + por invertir ${EUR(e.cash,0)}`)}
  ${kpi('Capital aportado',EUR(e.contrib,0),'',`${e.open.length} posiciones abiertas`)}
@@ -1705,9 +1735,9 @@ V.capital=()=>{const e=engine();const f=S.flows.slice().sort((a,b)=>b.date.local
 
 V.rendimiento=()=>{const e=engine(),pf=perf(e.nav),pm=VZ.pm==='all'?'all':'inv',pc=pm==='inv'?perf(e.mv,'inv'):pf;VZD.dd=pc.rows.filter(r=>r.idx!=null).reduce((a,r)=>{const pk=Math.max(a.pk,r.idx);a.pk=pk;if(!r.origin)a.l.push({d:r.date,v:r.idx/pk-1});return a},{pk:0,l:[]}).l;
  return `<div class="ph"><div><h1>Rendimiento</h1><p>${pf.est?'Historial estimado día a día entre los precios conocidos: cierres reales de referencia, tus operaciones y los precios guardados. Cada cierre de periodo lo fija como oficial.':'Rentabilidad ponderada en el tiempo, encadenando tus cierres de periodo, frente al índice de referencia.'}</p></div><div class="btns">${incBtn()}${benchBtn()}<button class="btn p" data-act="nav">${IC.flag}Cerrar periodo</button></div></div>
- <div class="grid">${kpi(pm==='inv'?'Rentabilidad de lo invertido':'Rentabilidad acumulada',P(pc.tot),C(pc.tot),pm==='inv'?'Sin contar el efectivo':'Con el efectivo')}${kpi('Anualizada',pc.ann==null?'—':P(pc.ann),C(pc.ann),pc.ann==null?'Disponible a partir de 1 año':'')}${kpi('Frente al '+esc(bName()),pc.alpha==null?'—':(pc.alpha<0?'−':'+')+E(Math.abs(pc.alpha*100),2)+' pts',C(pc.alpha),pc.btot==null?'Sin historial del índice todavía':'Índice '+P(pc.btot))}${kpi('Máxima caída',P(pc.mdd),pc.mdd<0?'dn':'',pc.est?'Estimada entre precios conocidos':'Con cierres diarios')}
+ <div class="grid">${kpi(pm==='inv'?'Rentabilidad de lo invertido':'Rentabilidad acumulada',P(pc.tot),C(pc.tot),pm==='inv'?'Sin efectivo ni comisiones':'Con el efectivo, sin comisiones ni intereses')}${kpi('Anualizada',pc.ann==null?'—':P(pc.ann),C(pc.ann),pc.ann==null?'Disponible a partir de 1 año':'')}${kpi('Frente al '+esc(bName()),pc.alpha==null?'—':(pc.alpha<0?'−':'+')+E(Math.abs(pc.alpha*100),2)+' pts',C(pc.alpha),pc.btot==null?'Sin historial del índice todavía':'Índice '+P(pc.btot))}${kpi('Máxima caída',P(pc.mdd),pc.mdd<0?'dn':'',pc.est?'Estimada entre precios conocidos':'Con cierres diarios')}
  <div class="card s12 vz"><div class="hd vzh"><div><h2>Evolución frente al ${esc(bName())}</h2><p>${pm==='inv'?'Lo invertido: tus compras, sin el efectivo':'Toda la cartera, con el efectivo que aún no has invertido'} · ${INC()?'desde el '+fdate(INC())+', inicio del fondo':eodHas(bInfo().k)?'cierres diarios reales':'cierres reales y, entre ellos, estimado'}</p></div><div class="btns">${vzSeg('pm',pm,[['inv','Lo invertido'],['all','Con efectivo']])}${rangeSeg()}</div></div>${area('chPerf',pc.rows,false)}${benchLegend(false)}</div>
- ${vsCard(e,false)}${posVsCard(e)}
+ ${vsCard(e,false)}${posVsCard(e)}${feeCard(e)}
  <div class="card s12 vz"><div class="hd"><div><h2>Estadísticas</h2><p>${pm==='inv'?'Lo invertido':'Toda la cartera'} con rentabilidades diarias reales frente al ${esc(bName())} · tipo sin riesgo ${E(num(S.settings.rf??2),1)} %</p></div></div>${tearCard(pc,pm)}</div>
  <div class="card s7 vz"><div class="hd"><div><h2>Caídas desde el máximo</h2><p>Cuánto llegaste a estar por debajo de tu mejor momento</p></div></div><svg class="vzdd" id="vzDD" data-k="dd" width="100%" height="120" role="img" aria-label="Caída desde el máximo"></svg></div>
  <div class="card s5 vz"><div class="hd"><div><h2>Mes a mes</h2><p>Rentabilidad de cada mes · pasa por encima para compararla con el índice</p></div></div>${monthsGrid(pc)||'<p class="mu">Aparecerá al cerrar el primer mes.</p>'}</div>
@@ -1796,7 +1826,8 @@ MV.resumen=()=>{const e=engine(),pf=perf(e.mv,'inv'),pts=inRange(pf.rows),ch=chg
  ${nx?`<div class="msec"><h2>Siguiente orden</h2><a href="#plan">Plan</a></div>${nextCard(nx)}`:''}
  <div class="msec"><h2>Inversiones</h2><a href="#cartera">Ver todo</a></div>${posList(e.open.slice(0,6),e)}
  <div class="msec"><h2>Rendimiento</h2><a href="#rendimiento">Detalle</a></div>
- <div class="tiles">${tile(IC.trend,'Rentabilidad',P(pf.tot),C(pf.tot),'De lo invertido')}${tile(IC.target,'Frente al '+esc(bName()),pf.alpha==null?'—':(pf.alpha<0?'−':'+')+E(Math.abs(pf.alpha*100),2)+' pts',C(pf.alpha),'Lo invertido, sin el efectivo')}${tile(IC.down,'Máxima caída',P(pf.mdd),pf.mdd<0?'dn':'')}${tile(IC.pct,'Latente',(un<0?'−':'+')+EUR(Math.abs(un)),C(un),(e.nav?E(e.mv/e.nav*100,0):0)+' % invertido')}</div>
+ <div class="tiles">${tile(IC.trend,'Rentabilidad',P(pf.tot),C(pf.tot),'De lo invertido, sin comisiones')}${tile(IC.target,'Frente al '+esc(bName()),pf.alpha==null?'—':(pf.alpha<0?'−':'+')+E(Math.abs(pf.alpha*100),2)+' pts',C(pf.alpha),'Lo invertido, sin el efectivo')}${tile(IC.down,'Máxima caída',P(pf.mdd),pf.mdd<0?'dn':'')}${tile(IC.pct,'Latente',(un<0?'−':'+')+EUR(Math.abs(un)),C(un),(e.nav?E(e.mv/e.nav*100,0):0)+' % invertido')}</div>
+ ${(d=>d.fee||d.int?`<div class="list fel"><button type="button" class="li" data-act="fees"><span class="ic">${IC.pct}</span><div><b>Comisiones e intereses</b><small>−${EUR(d.fee)} en comisiones${d.int?' · +'+EUR(d.int)+' de intereses':''} · no cuentan</small></div><div class="r"><b class="chev">›</b></div></button></div>`:'')(feeData())}
  ${S.trades.length?vsCard(e,true):''}
  <div class="msec"><h2>Actividad</h2><a href="#actividad">Ver todo</a></div>${actList(acts().slice(0,4))}
  <div class="msec"><h2>Control del proceso</h2><span class="pill ${ok===ck.length?'g':'w'}">${ok} de ${ck.length}</span></div>
@@ -1870,10 +1901,10 @@ function moreSheet(){const A=window.AMS_ACC,L=[['propuestas','Propuestas',prAll(
  ${A?sec('Cuentas')+`<div class="list">${acc.map(a=>a.cur?`<div class="li pfc"><span class="ic pfi">${esc(a.ini)}</span><div><b>${esc(a.name)}</b><small>Abierta ahora</small></div><div class="r"><span class="pfok">${IC.check||'✓'}</span></div></div>`:`<button type="button" class="li" data-act="accswitch" data-id="${esc(a.id)}"><span class="ic pfi o">${esc(a.ini)}</span><div><b>${esc(a.name)}</b><small>${a.pin?'Entrar · pide su código':'Entrar'}</small></div><div class="r"><b class="chev">›</b></div></button>`).join('')}${row('data-act="accadd"',IC.plus,'Añadir otra cuenta','Con sus datos aparte. Luego importas su archivo de Trade Republic')}</div>`:''}
  ${sec('Secciones')}<div class="mgrid">${L.map(([h,t,d,ic])=>`<a href="#${h}" data-close-sheet><span class="ic">${ic}</span><b>${t}</b><small>${d}</small></a>`).join('')}</div>
  ${sec('Tu fondo')}<div class="list"><a class="li" href="#mandato" data-close-sheet><span class="ic">${IC.sliders}</span><div><b>Mandato y reglas</b><small>Nombre, gestor, estrategia y límites</small></div><div class="r"><b class="chev">›</b></div></a>${row('data-act="inception"',IC.cal,'Inicio del fondo',inc?'Se mide desde el '+fdate(inc):'Se mide desde tu primera operación')}${row('data-act="bench"',IC.target,'Índice de comparación',esc(bInfo().n)+' · '+esc(bInfo().t))}${row('data-act="outsheet"',IC.outx,'Quitar del fondo','Operaciones que no siguieron el criterio del fondo')}</div>
- ${sec('Datos')}<div class="list">${row('data-act="trimport"',IC.imp,'Importar de Trade Republic','Operaciones, aportaciones y dividendos')}${row('data-act="cash"',IC.scale,'Cuadrar el efectivo','Compáralo con tu saldo en Trade Republic')}${row('data-act="backup"',IC.dl,'Copia de seguridad','Descarga todos los datos de esta cuenta')}${row('data-act="import"',IC.up,'Restaurar copia','Añade lo que falte desde un archivo')}</div>
+ ${sec('Datos')}<div class="list">${row('data-act="trimport"',IC.imp,'Importar de Trade Republic','Operaciones, aportaciones y dividendos')}${row('data-act="cash"',IC.scale,'Cuadrar el efectivo','Compáralo con tu saldo en Trade Republic')}${row('data-act="fees"',IC.pct,'Comisiones e intereses','Cada cobro, cuándo y cuánto pesó')}${row('data-act="backup"',IC.dl,'Copia de seguridad','Descarga todos los datos de esta cuenta')}${row('data-act="import"',IC.up,'Restaurar copia','Añade lo que falte desde un archivo')}</div>
  ${lock?sec('Seguridad')+`<div class="list">${hasPin?lockRows()+row('data-act="lock"',IC.lock,'Bloquear ahora','Pide el código para volver a entrar'):row('data-act="lock"',IC.lock,'Crear código de acceso','Protege esta cuenta con 4 dígitos')}</div>`:''}
  ${sec('App')}<div class="list"><button type="button" class="li" data-act="livetoggle" role="switch" aria-checked="${LIVE_ON}"><span class="ic">${IC.trend}</span><div><b>Precios en vivo</b><small style="white-space:normal">Cada minuto desde LS Exchange, con los cierres reales que trae esa consulta para compararte con el índice. Solo se envía el ISIN, nunca cantidades</small></div><div class="r"><span class="swt ${LIVE_ON?'on':''}"><i></i></span></div></button><div class="li"><span class="ic">${IC.moon}</span><div><b>Apariencia</b></div><div class="seg3" role="group" aria-label="Apariencia">${[['auto','Auto'],['light','Claro'],['dark','Oscuro']].map(([k,t])=>`<button type="button" data-theme-set="${k}" class="${curTheme()===k?'on':''}" aria-pressed="${curTheme()===k}">${t}</button>`).join('')}</div></div>${row('data-act="repair"',IC.wrench,'Reparar la app','Si no carga bien. Tus datos no se tocan')}</div>
- <div class="pfend">${A||window.AMS_CLOUD?`<button type="button" class="pfout" data-act="logout">Cerrar sesión</button><small>${A?'Para volver a entrar eliges la cuenta y pones su código.':'Tus datos siguen en la nube.'}</small>`:''}${A&&!A.main?`<button type="button" class="pfdel" data-act="accdel">Eliminar esta cuenta</button><small>Borra de este dispositivo los datos de «${esc(accNm())}». Haz antes una copia si los quieres guardar.</small>`:''}<small class="pfv">AMS Private Capital · versión 22</small></div>`;
+ <div class="pfend">${A||window.AMS_CLOUD?`<button type="button" class="pfout" data-act="logout">Cerrar sesión</button><small>${A?'Para volver a entrar eliges la cuenta y pones su código.':'Tus datos siguen en la nube.'}</small>`:''}${A&&!A.main?`<button type="button" class="pfdel" data-act="accdel">Eliminar esta cuenta</button><small>Borra de este dispositivo los datos de «${esc(accNm())}». Haz antes una copia si los quieres guardar.</small>`:''}<small class="pfv">AMS Private Capital · versión 23</small></div>`;
  open('dMore')}
 
 Object.assign(TITLE,{plan:'Plan',actividad:'Actividad',propuestas:'Propuestas'});
@@ -1919,7 +1950,7 @@ function tPrev(){const v=tVals(),buy=v.side==='BUY',e=engine(),p=e.pos.find(x=>x
  const newMv=(p?p.mv:0)+(buy?v.gross:-v.gross),navAfter=e.nav+(buy&&e.cash<need&&$('tCover').checked?need-Math.max(0,e.cash):0)-v.fee,w=navAfter>0?newMv/navAfter:0;
  $('tPrev').innerHTML=`<div>${v.amtMode?'Títulos resultantes':'Importe'}<b>${v.amtMode?E(v.qty,6):EUR(v.gross)}</b></div><div>${buy?'Total cargado':'Neto recibido'}<b>${EUR(buy?v.gross+v.fee:v.gross-v.fee)}</b></div><div>Peso tras la orden<b>${v.gross?E(w*100,1)+' %':'—'}</b></div><div>Liquidez después<b class="${after<0?'dn':''}">${EUR(after)}</b></div>`;
  const W=[],book=$('tBook').value,lim=num(S.settings.maxPos||15)/100,m=S.memos.find(x=>x.ticker===v.tk);
- if(!buy&&v.tk){if(!p||p.qty<=0)W.push(['bad','No tienes posición abierta en '+v.tk]);else if(v.qty>p.qty+1e-9)W.push(['bad',`Solo tienes ${E(p.qty,6)} títulos de ${v.tk}`]);else W.push(['ok',`Tienes ${E(p.qty,6)} títulos · coste medio ${EUR(p.cost/p.qty)} · resultado de esta venta ${EUR(v.gross-v.fee-p.cost/p.qty*v.qty)}`])}
+ if(!buy&&v.tk){if(!p||p.qty<=0)W.push(['bad','No tienes posición abierta en '+v.tk]);else if(v.qty>p.qty+1e-9)W.push(['bad',`Solo tienes ${E(p.qty,6)} títulos de ${v.tk}`]);else W.push(['ok',`Tienes ${E(p.qty,6)} títulos · coste medio ${EUR(p.cost/p.qty)} · resultado de esta venta ${EUR(v.gross-p.cost/p.qty*v.qty)} sin la comisión`])}
  if(buy&&book!=='Core'&&v.gross&&w>lim)W.push(['','Superas el límite por posición del mandato ('+E(lim*100,0)+' %)']);
  if(v.tk&&(!m||!m.thesis))W.push(['','Sin tesis escrita para '+v.tk+': te la pediré al registrar']);
  else if(m&&buy&&m.entry)W.push(['ok','Condición de entrada: '+m.entry]);
@@ -2268,6 +2299,28 @@ function cashRes(){const e=engine(),it=cashItems(),raw=($('cashIn')?.value||'').
  const act=`<div class="cashact"><button type="button" class="btn" data-act="trimport">${IC.imp}Importar de nuevo</button>${dif!=null&&Math.abs(dif)>=0.01?`<button type="button" class="btn" id="cashAdj" data-v="${dif}">Ajustar ${sg(dif)}</button>`:''}</div>${dif!=null&&Math.abs(dif)>=0.01?`<p class="note">El ajuste se anota como aportación o retirada, así no cambia tu rentabilidad. Úsalo solo si no encuentras la causa.</p>`:''}`;
  return top+act+`<div class="imh">Cómo sale el efectivo de la app</div><div class="imk">${Object.keys(CK).filter(k=>Math.abs(sums[k]||0)>=0.005).map(k=>kv(CK[k],sg(sums[k]))).join('')||kv('Sin movimientos','—')}${kv('Efectivo',`<b>${EUR(e.cash)}</b>`)}</div>
  `}
+/* comisiones e intereses: cuánto, cuándo y en qué operación. No cuentan en la rentabilidad */
+function feeData(){const L=[];
+ S.trades.filter(t=>!t.void&&t.date).forEach(t=>{const f=num(t.fees),v=num(t.qty)*num(t.price)*(num(t.fx)||1);if(f>0)L.push({date:t.date,k:'fee',t:(t.side==='BUY'?'Compra ':'Venta ')+t.ticker,tk:t.ticker,a:f,base:v})});
+ S.flows.filter(f=>f.date&&num(f.amount)>0).forEach(f=>{const a=num(f.amount);if(f.type==='fee')L.push({date:f.date,k:'fee',t:f.note||'Comisión',a});else if(f.type==='interest')L.push({date:f.date,k:'int',t:'Intereses del efectivo',a});else if(f.type==='tax')L.push({date:f.date,k:'tax',t:'Impuesto'+(f.ticker?' · '+f.ticker:''),a})});
+ L.sort((a,b)=>b.date.localeCompare(a.date));
+ const sum=k=>r2(L.filter(x=>x.k===k).reduce((s,x)=>s+x.a,0)),tf=L.filter(x=>x.k==='fee'&&x.base>0);
+ return {L,fee:sum('fee'),int:sum('int'),tax:sum('tax'),nFee:L.filter(x=>x.k==='fee').length,avg:tf.length?tf.reduce((s,x)=>s+x.a/x.base,0)/tf.length:0,
+  worst:tf.slice().sort((a,b)=>b.a/b.base-a.a/a.base)[0],free:S.trades.filter(t=>!t.void&&t.side==='BUY'&&!num(t.fees)).length}}
+function feeCard(e,mob){const d=feeData();if(!d.fee&&!d.int)return '';const a=perf(e.mv,'inv'),b=perf(e.mv,'inv',true);
+ return `<div class="card s12 vz fec"><div class="hd"><div><h2>Comisiones e intereses</h2><p>No cuentan en tu rentabilidad: miden solo cómo lo hacen tus inversiones</p></div><button type="button" class="btn sm" data-act="fees">Ver cada una</button></div>
+ <div class="fes"><div><span>Comisiones pagadas</span><b class="dn">−${EUR(d.fee)}</b><small>${d.nFee} cobro${d.nFee===1?'':'s'}</small></div><div><span>Intereses cobrados</span><b class="${d.int?'up':''}">+${EUR(d.int)}</b><small>Del efectivo</small></div><div><span>Lo invertido, sin comisiones</span><b class="${C(a.tot)}">${P(a.tot)}</b><small>Si contaran: ${P(b.tot)}</small></div></div></div>`}
+function feeSheet(){const d=feeData(),e=engine(),a=perf(e.mv,'inv'),b=perf(e.mv,'inv',true),fa=perf(e.nav),fb=perf(e.nav,'',true),w=d.worst;
+ const g={};d.L.forEach(x=>{(g[x.date.slice(0,7)]=g[x.date.slice(0,7)]||[]).push(x)});
+ const sg=x=>x.k==='int'?'+':'−';
+ $('feeB').innerHTML=`<div class="fes"><div><span>Comisiones pagadas</span><b class="dn">−${EUR(d.fee)}</b><small>${d.nFee} cobro${d.nFee===1?'':'s'}</small></div><div><span>Intereses cobrados</span><b class="${d.int?'up':''}">+${EUR(d.int)}</b><small>Del efectivo</small></div>${d.tax?`<div><span>Impuestos</span><b class="dn">−${EUR(d.tax)}</b><small>Sí cuentan en el resultado</small></div>`:''}</div>
+ <div class="fefx"><div class="k">Tu rentabilidad${INC()?' desde el '+fdate(INC()):' desde el inicio'}</div>
+  <div class="fer"><span>Lo invertido</span><b class="${C(a.tot)}">${P(a.tot)}</b><small>Si contaran las comisiones: <b class="${C(b.tot)}">${P(b.tot)}</b></small></div>
+  <div class="fer"><span>Toda la cartera, con el efectivo</span><b class="${C(fa.tot)}">${P(fa.tot)}</b><small>Si contaran comisiones e intereses: <b class="${C(fb.tot)}">${P(fb.tot)}</b></small></div>
+  <p>Una comisión no es una pérdida de tu inversión: es dinero que pagas a Trade Republic. Por eso se aparta, como una retirada, y los intereses como una aportación. Tu balance y tu efectivo no cambian: el dinero sigue descontado.</p></div>
+ ${w?`<div class="fetip">${IC.bulb}<div><b>De media, la comisión fue el ${E(d.avg*100,1)} % de cada orden.</b>La que más pesó: ${esc(w.t)} de ${EUR(w.base)} el ${fdate(w.date)}, ${EUR(w.a)} (el ${E(w.a/w.base*100,1)} %).${d.free?` ${d.free} compra${d.free===1?'':'s'} sin comisión.`:''} En órdenes pequeñas, 1 € pesa mucho. Los planes de inversión de Trade Republic no cobran comisión por cada compra.</div></div>`:''}
+ ${d.L.length?Object.entries(g).map(([k,l])=>{const tf=r2(l.filter(x=>x.k==='fee').reduce((s,x)=>s+x.a,0)),ti=r2(l.filter(x=>x.k==='int').reduce((s,x)=>s+x.a,0));return `<div class="mgroup feg"><span>${monthName(k)}</span><span>${tf?'−'+EUR(tf)+' comisiones':''}${tf&&ti?' · ':''}${ti?'+'+EUR(ti)+' intereses':''}</span></div><div class="list">${l.map(x=>`<div class="li">${x.tk&&LOGO[x.tk]?logo(x.tk):`<span class="ic">${x.k==='int'?IC.cash:x.k==='tax'?IC.pct:IC.receipt||IC.doc}</span>`}<div><b>${esc(x.t)}</b><small>${fdate(x.date)}${x.base?' · '+E(x.a/x.base*100,1)+' % de '+EUR(x.base):x.k==='int'?' · no cuentan como rentabilidad':x.k==='tax'?' · cuenta en el resultado':' · no cuenta en la rentabilidad'}</small></div><div class="r"><b class="${x.k==='int'?'up':'dn'}">${sg(x)}${EUR(x.a)}</b></div></div>`).join('')}</div>`}).join(''):'<div class="card empty">No hay comisiones ni intereses anotados.</div>'}`;
+ open('dFee')}
 /* efectivo por invertir: va aparte del balance, como en Trade Republic */
 function cashCard(e,desk){const st=jl(ACCK('ams:brk'),{}),bv=st.v?trN(st.v):null,has=bv!=null&&isFinite(bv),dif=has?r2(bv-e.cash):0,ok=has&&Math.abs(dif)<0.01,neg=e.cash<-0.005;
  const sub=neg?'Sale negativo: falta alguna aportación':!has?'Compruébalo con Trade Republic':ok?'✓ Cuadra con Trade Republic':`No cuadra: ${dif<0?'−':'+'}${EUR(Math.abs(dif))}`;
@@ -2292,6 +2345,7 @@ document.addEventListener('submit',async ev=>{if(ev.target.id!=='fSet')return;ev
 
 function confirmBtn(b,fn){if(b.dataset.sure){fn()}else{b.dataset.sure=1;const t=b.textContent;b.textContent='¿Seguro?';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent=t}},3000)}}
 const ACT={
+ fees:()=>feeSheet(),
  cashin:()=>cmOpen('deposit'),cashout:()=>cmOpen('withdrawal'),
  trade:t=>MOB.matches?openPad(t,'BUY'):openTrade(t),sell:t=>MOB.matches?openPad(t,'SELL'):openTrade(t,'SELL'),sellpick:()=>MOB.matches?openPad('','SELL'):openTrade('','SELL'),sheet:()=>open('dAct'),more:()=>moreSheet(),pal:()=>palOpen(),pos:t=>posSheet(t),tx:k=>txSheet(k),viewmemo:t=>viewMemo(t),memo:t=>openMemo(t),order:t=>openOrder(t),prices:()=>livePrices(),cash:()=>cashOpen(),live:()=>{if(!LR)liveRefresh(true)},
  livetoggle:()=>{LIVE_ON=!LIVE_ON;try{LIVE_ON?localStorage.removeItem('ams:liveoff'):localStorage.setItem('ams:liveoff','1')}catch{}render();moreSheet();if(LIVE_ON)liveRefresh(true)},
@@ -2847,7 +2901,7 @@ function pxOn(t,ds){const i=isinOf(t),x0=pd(ds).getTime(),v=i?[eodAt(i,ds),ancAt
 function sinceInc(p){const inc=INC(),d0=incD0();if(!inc)return {total:p.total,base:p.cost||0};const tr=S.trades.filter(t=>!t.void&&t.ticker===p.ticker);
  let q=0;tr.filter(t=>t.date<inc).forEach(t=>{q+=t.side==='BUY'?num(t.qty):-num(t.qty)});q=Math.max(0,q);
  let v0=0;if(q>1e-9){const px=pxOn(p.ticker,d0);if(!px)return null;v0=q*px}
- let buys=0,sells=0;tr.filter(t=>t.date>=inc).forEach(t=>{const k=num(t.qty)*num(t.price)*(num(t.fx)||1),fee=num(t.fees);if(t.side==='BUY')buys+=k+fee;else sells+=k-fee});
+ let buys=0,sells=0;tr.filter(t=>t.date>=inc).forEach(t=>{const k=num(t.qty)*num(t.price)*(num(t.fx)||1);if(t.side==='BUY')buys+=k;else sells+=k});
  const dv=S.flows.filter(f=>f.ticker===p.ticker&&f.date>=inc&&(f.type==='dividend'||f.type==='interest')).reduce((s,f)=>s+num(f.amount),0);
  return {total:(p.mv||0)+sells+dv-v0-buys,base:v0+buys}}
 function incNext(d){const x=pd(d);x.setDate(x.getDate()+1);const n=ymd(x);return n>today()?today():n}
