@@ -146,8 +146,25 @@
   }
 
 
-  /* ===== Modo dispositivo: sin cuentas, los datos viven en este navegador ===== */
-  const LK = 'ams:v1:';
+  /* ===== Modo dispositivo: los datos viven en este navegador ===== */
+  /* Cuentas en este dispositivo: cada una con sus propios datos, su código y su huella.
+     La primera cuenta usa las mismas claves de siempre (ams:v1:…), así que los datos que ya tenías no se mueven.
+     Las demás guardan todo bajo ams:acc:<id>:… Cambiar de cuenta recarga la app con la otra cuenta. */
+  const RG = 'ams:accounts', NEWK = 'ams:accnew';
+  const reg = () => { try { const r = JSON.parse(localStorage.getItem(RG) || 'null'); if (r && Array.isArray(r.list) && r.list.some(a => a.id === 'main')) return r; } catch {} return { cur: 'main', list: [{ id: 'main', name: '', at: '' }] }; };
+  const regSave = r => { try { localStorage.setItem(RG, JSON.stringify(r)); } catch {} };
+  const AP = id => id === 'main' ? '' : 'ams:acc:' + id + ':';
+  const lkOf = id => id === 'main' ? 'ams:v1:' : AP(id) + 'v1:';
+  const ACC = (r => r.cur && r.list.some(a => a.id === r.cur) ? r.cur : null)(reg());
+  const accName = a => { if (a && a.name) return a.name; if (a && a.id === 'main') { try { const m = ((JSON.parse(localStorage.getItem('ams:v1:settings') || '{}').main || {}).d || {}).manager; if (m && m.trim()) return m.trim(); } catch {} return 'Mi cuenta'; } return 'Cuenta'; };
+  const accIni = n => (String(n || '').trim().split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join('') || 'A').toUpperCase();
+  const accHasPin = id => { const x = localStorage.getItem(lkOf(id) + '_pin'); return !!x && x !== 'none'; };
+  const escH = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  /* al salir de una cuenta, la próxima vez se pide su código aunque no haya pasado el tiempo */
+  const accLock = id => { try { localStorage.setItem(lkOf(id) + '_pinseen', '0'); } catch {} };
+  const accOpen = id => { const r = reg(); if (ACC) accLock(ACC); accLock(id); r.cur = id; regSave(r); location.reload(); };
+  const accAdd = name => { const r = reg(), id = Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4); r.list.push({ id, name: String(name || '').trim().slice(0, 40) || 'Cuenta ' + (r.list.length + 1), at: new Date().toISOString() }); regSave(r); try { localStorage.setItem(NEWK, id); } catch {} accOpen(id); };
+  const LK = lkOf(ACC || 'main');
   const lget = c => { try { return JSON.parse(localStorage.getItem(LK + c) || '{}'); } catch { return {}; } };
   const lput = (c, o) => { try { localStorage.setItem(LK + c, JSON.stringify(o)); } catch (e) { throw err('quota_exceeded', 'Almacenamiento del navegador lleno'); } };
   function audit(action, col, id, before, after) {
@@ -223,6 +240,19 @@
   #amsPin .pbtn{display:grid;gap:4px;width:100%;max-width:340px;margin-bottom:auto}
   #amsPin .pri{min-height:52px;border-radius:99px;border:0;background:#fff;color:#000;font:600 16px Inter,system-ui,sans-serif;cursor:pointer}
   #amsPin .pri:disabled{opacity:.55}
+  #amsPin .pacc{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:5px 14px 5px 5px;border-radius:99px;border:0;background:#161617;color:#fff;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;min-height:40px}
+  #amsPin .pacc span{color:#8e8e93;font-weight:500;margin-left:2px}
+  #amsPin .pacc i,#amsPin .acc i{display:grid;place-items:center;border-radius:50%;background:#fff;color:#000;font:700 12px 'Inter Tight',Inter,sans-serif;font-style:normal;flex:none;width:30px;height:30px}
+  #amsPin .accl{display:grid;gap:10px;width:100%;max-width:360px;margin-bottom:auto}
+  #amsPin .acc{display:flex;align-items:center;gap:14px;min-height:68px;padding:10px 16px;border-radius:18px;border:0;background:#161617;color:#fff;font:600 16px Inter,system-ui,sans-serif;text-align:left;cursor:pointer;width:100%}
+  #amsPin .acc:active{background:#2a2a2c}
+  #amsPin .acc i{width:44px;height:44px;font-size:15px}
+  #amsPin .acc small{display:block;color:#8e8e93;font:500 13px Inter,system-ui,sans-serif;margin-top:2px}
+  #amsPin .acc.add i{background:#2a2a2c;color:#fff;font:400 24px Inter,system-ui,sans-serif}
+  #amsPin .accn{display:grid;gap:8px;color:#8e8e93;font:600 13px Inter,system-ui,sans-serif}
+  #amsPin .accn input{font:16px Inter,system-ui,sans-serif;background:#161617;color:#fff;border:1px solid #2a2a2c;border-radius:14px;padding:12px 14px;min-height:52px}
+  #amsPin .accn input:focus{outline:0;border-color:#fff}
+  #amsPin.accs .ptop{margin-top:auto}
   @media (prefers-reduced-motion:reduce){#amsPin .dots.bad{animation:none}}`;
   /* Huella o cara: una llave de acceso (WebAuthn) guardada en el propio dispositivo.
      El sistema comprueba la huella o la cara y firma un reto aleatorio; aquí solo se verifica esa firma con la clave pública.
@@ -243,7 +273,7 @@
   function bioSetup() {
     return authed(navigator.credentials.create({ publicKey: {
       rp: { name: 'AMS Private Capital' },
-      user: { id: crypto.getRandomValues(new Uint8Array(16)), name: 'AMS Private Capital', displayName: 'AMS Private Capital' },
+      user: { id: crypto.getRandomValues(new Uint8Array(16)), name: 'AMS · ' + accName(reg().list.find(a => a.id === ACC)), displayName: 'AMS · ' + accName(reg().list.find(a => a.id === ACC)) },
       challenge: crypto.getRandomValues(new Uint8Array(32)),
       pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
       authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged', requireResidentKey: false },
@@ -284,6 +314,7 @@
   }
   const FP = s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${s > 30 ? 1.1 : 1.7}" stroke-linecap="round" aria-hidden="true"><path d="M6.2 4.9A9 9 0 0 1 18.4 5.6"/><path d="M3.6 9.6a9 9 0 0 1 1.3-2.9"/><path d="M20.1 8.2a9 9 0 0 1 .9 4"/><path d="M5.4 18.6A12 12 0 0 0 6.6 13.2V12a5.4 5.4 0 0 1 9.7-3.3"/><path d="M17.3 11.1a5 5 0 0 1 .1 1v1.3a15 15 0 0 1-.7 4.5"/><path d="M9.4 20.6A14 14 0 0 0 10.2 13.2V12a1.8 1.8 0 0 1 3.6 0v1.2a17 17 0 0 1-1.7 7.6"/><path d="M14.6 21a19 19 0 0 0 .9-3.1"/></svg>`;
   bioAvail();
+  const MARK = `<svg width="72" height="72" style="color:#fff" viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="32" cy="32" r="30.2" stroke-width="1.5"/><circle cx="32" cy="32" r="27" stroke-width=".7"/><circle cx="32" cy="32" r="23.6" stroke-width=".9" stroke-dasharray=".9 2.05"/><path d="M32 5.2v7.4M32 51.4v7.4" stroke-width="1"/><path d="M20.4 43.6V24.4M43.6 43.6V24.4" stroke-width="3.1"/><path d="M20.4 24.4L32 40.2l11.6-15.8" stroke-width="1.6" stroke-linejoin="miter"/><path d="M17.2 43.6h6.4M40.4 43.6h6.4M17.6 24.4h4.4M42 24.4h4.4" stroke-width="1.3"/><path d="M32 22.2v25.6" stroke-width=".9"/><g fill="currentColor" stroke="none"><path d="M32 13.6l1.15 2.6 2.8.25-2.12 1.85.64 2.75L32 19.6l-2.47 1.45.64-2.75-2.12-1.85 2.8-.25z"/><circle cx="32" cy="47.2" r="1"/></g></svg>`;
   function pinScreen(mode) {
     return new Promise(resolve => {
       if (!document.getElementById('amsPinCss')) { const st = document.createElement('style'); st.id = 'amsPinCss'; st.textContent = pinCss; document.head.appendChild(st); }
@@ -291,9 +322,8 @@
       let code = '', first = null, step = mode, busy = false;
       const bio = mode === 'unlock' && !!bioGet();
       const T = { unlock: ['Introduce tu código', bio ? `Entra con ${BIOT}${BIOT.includes(' o ') ? ',' : ''} o con tu código.` : 'Tus datos están guardados en este dispositivo.'], create: ['Crea tu código de acceso', '4 dígitos para abrir la app. Tus datos se guardan solo en este dispositivo.'], confirm: ['Repite el código', 'Para confirmar.'] };
-      const MARK = `<svg width="72" height="72" style="color:#fff" viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="32" cy="32" r="30.2" stroke-width="1.5"/><circle cx="32" cy="32" r="27" stroke-width=".7"/><circle cx="32" cy="32" r="23.6" stroke-width=".9" stroke-dasharray=".9 2.05"/><path d="M32 5.2v7.4M32 51.4v7.4" stroke-width="1"/><path d="M20.4 43.6V24.4M43.6 43.6V24.4" stroke-width="3.1"/><path d="M20.4 24.4L32 40.2l11.6-15.8" stroke-width="1.6" stroke-linejoin="miter"/><path d="M17.2 43.6h6.4M40.4 43.6h6.4M17.6 24.4h4.4M42 24.4h4.4" stroke-width="1.3"/><path d="M32 22.2v25.6" stroke-width=".9"/><g fill="currentColor" stroke="none"><path d="M32 13.6l1.15 2.6 2.8.25-2.12 1.85.64 2.75L32 19.6l-2.47 1.45.64-2.75-2.12-1.85 2.8-.25z"/><circle cx="32" cy="47.2" r="1"/></g></svg>`;
       d.innerHTML = `<div class="ptop">${MARK}
-        <h1 id="pinT"></h1><p id="pinS" aria-live="polite"></p><div class="dots" id="pinD">${'<i></i>'.repeat(4)}</div></div>
+        <h1 id="pinT"></h1><p id="pinS" aria-live="polite"></p>${accLine()}<div class="dots" id="pinD">${'<i></i>'.repeat(4)}</div></div>
         <div><div class="pad">${[1,2,3,4,5,6,7,8,9].map(n => `<button type="button" data-n="${n}">${n}</button>`).join('')}<span></span><button type="button" data-n="0">0</button><button type="button" class="x" data-n="del" aria-label="Borrar">Borrar</button></div>
         ${mode === 'create' ? '<div style="text-align:center"><button type="button" class="skip" id="pinSkip">Ahora no</button></div>' : bio ? `<div style="text-align:center"><button type="button" class="skip bio" id="pinBio">${FP(18)}Usar ${BIO}</button></div>` : ''}</div>`;
       document.body.appendChild(d);
@@ -311,7 +341,7 @@
         d.innerHTML = `<div class="ptop"><span class="fpb">${FP(54)}</span><h1>¿Entrar con ${BIOT}?</h1><p id="pinS" aria-live="polite">Así no tendrás que teclear el código. El ${IOS || /Android/.test(ua) ? 'móvil' : 'dispositivo'} te pedirá guardar una llave de acceso para esta app: acéptala. La app nunca ve tu huella ni tu cara, lo comprueba el propio ${IOS || /Android/.test(ua) ? 'móvil' : 'dispositivo'}. Tu código sigue valiendo.</p></div>
           <div class="pbtn"><button type="button" class="pri" id="bioYes">Activar ${BIO}</button><button type="button" class="skip" id="bioNo">Ahora no</button></div>`;
         d.querySelector('#bioYes').onclick = ev => { const b = ev.currentTarget; b.disabled = true;
-          bioSetup().then(() => done()).catch(() => { b.disabled = false; b.textContent = 'Probar otra vez'; say('No se activó. Puedes probar otra vez, o hacerlo más tarde en Más → Entrar con ' + BIO + '.'); }); };
+          bioSetup().then(() => done()).catch(() => { b.disabled = false; b.textContent = 'Probar otra vez'; say('No se activó. Puedes probar otra vez, o hacerlo más tarde en Perfil → Entrar con ' + BIO + '.'); }); };
         d.querySelector('#bioNo').onclick = () => { try { localStorage.setItem(NK, '1'); } catch {} done(); };
       }
       async function tryBio(manual) {
@@ -330,11 +360,37 @@
       const press = n => { if (n === 'del') code = code.slice(0, -1); else if (code.length < 4) code += n; paint(); if (code.length === 4) setTimeout(full, 120); };
       const kb = e => { if (/^[0-9]$/.test(e.key)) press(e.key); else if (e.key === 'Backspace') press('del'); };
       addEventListener('keydown', kb);
-      d.addEventListener('click', e => { if (e.target.closest('#pinBio')) return tryBio(true); const b = e.target.closest('[data-n]'); if (b) press(b.dataset.n); });
+      d.addEventListener('click', e => { if (e.target.closest('#pinAcc')) { const r = reg(); r.cur = null; regSave(r); return location.reload(); } if (e.target.closest('#pinBio')) return tryBio(true); const b = e.target.closest('[data-n]'); if (b) press(b.dataset.n); });
       const sk = d.querySelector('#pinSkip'); if (sk) sk.onclick = () => { localStorage.setItem(PK, 'none'); done(); };
       paint();
       /* la huella se pide sola al abrir; si el navegador no lo deja sin un toque, queda el botón */
       if (bio) { if (document.visibilityState === 'visible' && document.hasFocus()) setTimeout(() => tryBio(false), 300); else addEventListener('focus', onF); }
+    });
+  }
+  function accLine() {
+    const r = reg(); if (r.list.length < 2) return '';
+    const n = accName(r.list.find(a => a.id === ACC));
+    return `<button type="button" class="pacc" id="pinAcc" aria-label="Cuenta ${escH(n)}. Cambiar de cuenta"><i>${escH(accIni(n))}</i>${escH(n)}<span>Cambiar</span></button>`;
+  }
+  /* pantalla para elegir cuenta: al cerrar sesión, o con varias cuentas y ninguna abierta */
+  function accScreen() {
+    return new Promise(() => {
+      if (!document.getElementById('amsPinCss')) { const st = document.createElement('style'); st.id = 'amsPinCss'; st.textContent = pinCss; document.head.appendChild(st); }
+      const d = document.createElement('div'); d.id = 'amsPin'; d.className = 'accs'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Elegir cuenta');
+      const list = () => { const r = reg();
+        d.innerHTML = `<div class="ptop">${MARK}<h1>¿Qué cuenta abres?</h1><p>Cada cuenta tiene sus propios datos, su código y su huella.</p></div>
+        <div class="accl">${r.list.map(a => { const n = accName(a); return `<button type="button" class="acc" data-acc="${escH(a.id)}"><i>${escH(accIni(n))}</i><span>${escH(n)}<small>${accHasPin(a.id) ? 'Pide su código' : 'Sin código'}</small></span></button>`; }).join('')}
+        <button type="button" class="acc add" id="accNew"><i>+</i><span>Añadir otra cuenta<small>Con sus datos aparte, para importar otra cuenta</small></span></button></div>`; };
+      const form = () => {
+        d.innerHTML = `<div class="ptop">${MARK}<h1>Nueva cuenta</h1><p>Tendrá sus propios datos, su código y su huella. Después importas su archivo de Trade Republic.</p></div>
+        <form class="accl" id="accF" novalidate><label class="accn">Nombre de la cuenta<input id="accName" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="Por ejemplo: Ahorro familiar"></label>
+        <button class="pri" type="submit">Crear cuenta</button><button type="button" class="skip" id="accBack">Volver</button></form>`;
+        d.querySelector('#accF').onsubmit = e => { e.preventDefault(); accAdd(d.querySelector('#accName').value); };
+        d.querySelector('#accBack').onclick = list;
+        setTimeout(() => d.querySelector('#accName').focus(), 50);
+      };
+      d.addEventListener('click', e => { const a = e.target.closest('[data-acc]'); if (a) return accOpen(a.dataset.acc); if (e.target.closest('#accNew')) form(); });
+      list(); document.body.appendChild(d);
     });
   }
   async function gate() {
@@ -364,6 +420,20 @@
     wait: getWait, setWait: ms => { if (WAITS.includes(ms)) try { localStorage.setItem(WK, String(ms)); } catch {} }
   });
 
+  if (!cloud) window.AMS_ACC = Object.freeze({
+    cur: ACC, main: ACC === 'main',
+    key: k => AP(ACC || 'main') + k,
+    name: () => accName(reg().list.find(a => a.id === ACC)),
+    ini: n => accIni(n),
+    list: () => reg().list.map(a => ({ id: a.id, name: accName(a), ini: accIni(accName(a)), cur: a.id === ACC, main: a.id === 'main', pin: accHasPin(a.id) })),
+    rename: n => { const r = reg(), a = r.list.find(x => x.id === ACC); if (!a) return; a.name = String(n || '').trim().slice(0, 40); regSave(r); },
+    add: accAdd, open: accOpen,
+    logout: () => { const r = reg(); if (ACC) accLock(ACC); r.cur = null; regSave(r); location.reload(); },
+    remove: () => { if (!ACC || ACC === 'main') return; const p = AP(ACC), ks = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(p)) ks.push(k); } ks.forEach(k => localStorage.removeItem(k)); const r = reg(); r.list = r.list.filter(a => a.id !== ACC); r.cur = null; regSave(r); location.reload(); },
+    fresh: () => { try { return localStorage.getItem(NEWK) === ACC; } catch { return false; } },
+    clearFresh: () => { try { localStorage.removeItem(NEWK); } catch {} }
+  });
+
   /* App instalable y sin conexión */
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     const had = !!navigator.serviceWorker.controller;
@@ -390,7 +460,7 @@
       if (name === 'downloads') return downloads;
       if (name !== 'db') return null;
       if (!cloud) {
-        dbP = dbP || gate().then(makeLocalDb);
+        dbP = dbP || (ACC ? gate().then(makeLocalDb) : accScreen());
         return dbP;
       }
       dbP = dbP || loadSb().then(currentUser).then(u => u ? makeDb(u) : null);
