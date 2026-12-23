@@ -217,48 +217,152 @@
   #amsPin .pad button:active{background:#2a2a2c}
   #amsPin .pad .x{background:none;font-size:15px;color:#8e8e93}
   #amsPin .skip{background:none;border:0;color:#8e8e93;font:500 14px Inter;margin-top:6px;cursor:pointer;min-height:44px}
+  #amsPin .skip.bio{display:inline-flex;align-items:center;gap:8px;color:#fff;padding:0 14px}
+  #amsPin .fpb{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:#161617;color:#fff}
+  #amsPin.offer p{max-width:34ch;line-height:1.45}
+  #amsPin .pbtn{display:grid;gap:4px;width:100%;max-width:340px;margin-bottom:auto}
+  #amsPin .pri{min-height:52px;border-radius:99px;border:0;background:#fff;color:#000;font:600 16px Inter,system-ui,sans-serif;cursor:pointer}
+  #amsPin .pri:disabled{opacity:.55}
   @media (prefers-reduced-motion:reduce){#amsPin .dots.bad{animation:none}}`;
+  /* Huella o cara: una llave de acceso (WebAuthn) guardada en el propio dispositivo.
+     El sistema comprueba la huella o la cara y firma un reto aleatorio; aquí solo se verifica esa firma con la clave pública.
+     La huella nunca llega a la app. El código de 4 dígitos sigue valiendo siempre. */
+  const BK = PK + 'bio', WK = PK + 'wait', SK = PK + 'seen', NK = PK + 'bioNo';
+  const WAITS = [0, 5 * 60 * 1000, 60 * 60 * 1000, 24 * 60 * 60 * 1000];
+  const getWait = () => { const v = localStorage.getItem(WK); return v != null && WAITS.includes(+v) ? +v : LOCK_MS; };
+  const seen = () => { try { localStorage.setItem(SK, String(Date.now())); } catch {} };
+  const ua = navigator.userAgent, IOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const [BIO, BIOT] = IOS ? ['Face ID o Touch ID', 'Face ID o Touch ID'] : /Android/.test(ua) ? ['huella', 'tu huella'] : /Macintosh/.test(ua) ? ['Touch ID', 'Touch ID'] : /Windows/.test(ua) ? ['Windows Hello', 'Windows Hello'] : ['huella', 'tu huella'];
+  const b64u = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const ub64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), c => c.charCodeAt(0));
+  const bioGet = () => { try { const o = JSON.parse(localStorage.getItem(BK) || 'null'); return o && o.id ? o : null; } catch { return null; } };
+  let bioAv = null, bioAvNow = false, AUTH = 0, authEnd = 0;
+  const bioAvail = () => bioAv || (bioAv = (async () => { try { bioAvNow = !!(window.PublicKeyCredential && PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); } catch { bioAvNow = false; } return bioAvNow; })());
+  const authed = p => { AUTH++; return p.finally(() => { AUTH--; authEnd = Date.now() + 2500; }); };
+  /* create y get se llaman sin nada asíncrono antes: Safari solo los deja dentro del toque del usuario */
+  function bioSetup() {
+    return authed(navigator.credentials.create({ publicKey: {
+      rp: { name: 'AMS Private Capital' },
+      user: { id: crypto.getRandomValues(new Uint8Array(16)), name: 'AMS Private Capital', displayName: 'AMS Private Capital' },
+      challenge: crypto.getRandomValues(new Uint8Array(32)),
+      pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+      authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged', requireResidentKey: false },
+      timeout: 60000, attestation: 'none'
+    } }).then(c => {
+      if (!c) throw new Error('none');
+      const r = c.response; let spki = null, alg = -7;
+      try { spki = r.getPublicKey ? r.getPublicKey() : null; alg = r.getPublicKeyAlgorithm ? r.getPublicKeyAlgorithm() : -7; } catch {}
+      localStorage.setItem(BK, JSON.stringify({ id: b64u(c.rawId), pk: spki ? b64u(spki) : '', alg, at: new Date().toISOString() }));
+      localStorage.removeItem(NK); bioAvNow = true;
+      return true;
+    }));
+  }
+  function der2raw(s) {
+    let i = 2; if (s[1] & 0x80) i += s[1] & 0x7f;
+    const part = () => { if (s[i++] !== 2) throw new Error('der'); const n = s[i++]; let v = s.slice(i, i + n); i += n; while (v.length > 32 && v[0] === 0) v = v.slice(1); const o = new Uint8Array(32); o.set(v, 32 - v.length); return o; };
+    const r = part(), t = part(), o = new Uint8Array(64); o.set(r); o.set(t, 32); return o;
+  }
+  function bioCheck() {
+    const b = bioGet(); if (!b) return Promise.resolve(false);
+    const ch = crypto.getRandomValues(new Uint8Array(32));
+    return authed(navigator.credentials.get({ publicKey: { challenge: ch, allowCredentials: [{ type: 'public-key', id: ub64(b.id) }], userVerification: 'required', timeout: 60000 } }).then(async a => {
+      if (!a || b64u(a.rawId) !== b.id) return false;
+      const r = a.response, cdj = new Uint8Array(r.clientDataJSON), ad = new Uint8Array(r.authenticatorData);
+      const cd = JSON.parse(new TextDecoder().decode(cdj));
+      if (cd.type !== 'webauthn.get' || cd.challenge !== b64u(ch) || cd.origin !== location.origin) return false;
+      if ((ad[32] & 5) !== 5) return false; /* presencia y verificación del usuario */
+      if (!crypto.subtle) return true;
+      const rp = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(location.hostname)));
+      if (rp.some((x, i) => x !== ad[i])) return false;
+      if (!b.pk || (b.alg !== -7 && b.alg !== -257)) return true;
+      const h = new Uint8Array(await crypto.subtle.digest('SHA-256', cdj)), data = new Uint8Array(ad.length + 32); data.set(ad); data.set(h, ad.length);
+      const sig = new Uint8Array(r.signature);
+      if (b.alg === -257) { const k = await crypto.subtle.importKey('spki', ub64(b.pk), { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']); return crypto.subtle.verify('RSASSA-PKCS1-v1_5', k, sig, data); }
+      const k = await crypto.subtle.importKey('spki', ub64(b.pk), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+      return crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, k, der2raw(sig), data);
+    }));
+  }
+  const FP = s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${s > 30 ? 1.1 : 1.7}" stroke-linecap="round" aria-hidden="true"><path d="M6.2 4.9A9 9 0 0 1 18.4 5.6"/><path d="M3.6 9.6a9 9 0 0 1 1.3-2.9"/><path d="M20.1 8.2a9 9 0 0 1 .9 4"/><path d="M5.4 18.6A12 12 0 0 0 6.6 13.2V12a5.4 5.4 0 0 1 9.7-3.3"/><path d="M17.3 11.1a5 5 0 0 1 .1 1v1.3a15 15 0 0 1-.7 4.5"/><path d="M9.4 20.6A14 14 0 0 0 10.2 13.2V12a1.8 1.8 0 0 1 3.6 0v1.2a17 17 0 0 1-1.7 7.6"/><path d="M14.6 21a19 19 0 0 0 .9-3.1"/></svg>`;
+  bioAvail();
   function pinScreen(mode) {
     return new Promise(resolve => {
       if (!document.getElementById('amsPinCss')) { const st = document.createElement('style'); st.id = 'amsPinCss'; st.textContent = pinCss; document.head.appendChild(st); }
       const d = document.createElement('div'); d.id = 'amsPin'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Código de acceso');
-      let code = '', first = null, step = mode;
-      const T = { unlock: ['Introduce tu código', 'Tus datos están guardados en este dispositivo.'], create: ['Crea tu código de acceso', '4 dígitos para abrir la app. Tus datos se guardan solo en este dispositivo.'], confirm: ['Repite el código', 'Para confirmar.'] };
-      d.innerHTML = `<div class="ptop"><svg width="72" height="72" style="color:#fff" viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="32" cy="32" r="30.2" stroke-width="1.5"/><circle cx="32" cy="32" r="27" stroke-width=".7"/><circle cx="32" cy="32" r="23.6" stroke-width=".9" stroke-dasharray=".9 2.05"/><path d="M32 5.2v7.4M32 51.4v7.4" stroke-width="1"/><path d="M20.4 43.6V24.4M43.6 43.6V24.4" stroke-width="3.1"/><path d="M20.4 24.4L32 40.2l11.6-15.8" stroke-width="1.6" stroke-linejoin="miter"/><path d="M17.2 43.6h6.4M40.4 43.6h6.4M17.6 24.4h4.4M42 24.4h4.4" stroke-width="1.3"/><path d="M32 22.2v25.6" stroke-width=".9"/><g fill="currentColor" stroke="none"><path d="M32 13.6l1.15 2.6 2.8.25-2.12 1.85.64 2.75L32 19.6l-2.47 1.45.64-2.75-2.12-1.85 2.8-.25z"/><circle cx="32" cy="47.2" r="1"/></g></svg>
-        <h1 id="pinT"></h1><p id="pinS"></p><div class="dots" id="pinD">${'<i></i>'.repeat(4)}</div></div>
+      let code = '', first = null, step = mode, busy = false;
+      const bio = mode === 'unlock' && !!bioGet();
+      const T = { unlock: ['Introduce tu código', bio ? `Entra con ${BIOT}${BIOT.includes(' o ') ? ',' : ''} o con tu código.` : 'Tus datos están guardados en este dispositivo.'], create: ['Crea tu código de acceso', '4 dígitos para abrir la app. Tus datos se guardan solo en este dispositivo.'], confirm: ['Repite el código', 'Para confirmar.'] };
+      const MARK = `<svg width="72" height="72" style="color:#fff" viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="32" cy="32" r="30.2" stroke-width="1.5"/><circle cx="32" cy="32" r="27" stroke-width=".7"/><circle cx="32" cy="32" r="23.6" stroke-width=".9" stroke-dasharray=".9 2.05"/><path d="M32 5.2v7.4M32 51.4v7.4" stroke-width="1"/><path d="M20.4 43.6V24.4M43.6 43.6V24.4" stroke-width="3.1"/><path d="M20.4 24.4L32 40.2l11.6-15.8" stroke-width="1.6" stroke-linejoin="miter"/><path d="M17.2 43.6h6.4M40.4 43.6h6.4M17.6 24.4h4.4M42 24.4h4.4" stroke-width="1.3"/><path d="M32 22.2v25.6" stroke-width=".9"/><g fill="currentColor" stroke="none"><path d="M32 13.6l1.15 2.6 2.8.25-2.12 1.85.64 2.75L32 19.6l-2.47 1.45.64-2.75-2.12-1.85 2.8-.25z"/><circle cx="32" cy="47.2" r="1"/></g></svg>`;
+      d.innerHTML = `<div class="ptop">${MARK}
+        <h1 id="pinT"></h1><p id="pinS" aria-live="polite"></p><div class="dots" id="pinD">${'<i></i>'.repeat(4)}</div></div>
         <div><div class="pad">${[1,2,3,4,5,6,7,8,9].map(n => `<button type="button" data-n="${n}">${n}</button>`).join('')}<span></span><button type="button" data-n="0">0</button><button type="button" class="x" data-n="del" aria-label="Borrar">Borrar</button></div>
-        ${mode === 'create' ? '<div style="text-align:center"><button type="button" class="skip" id="pinSkip">Ahora no</button></div>' : ''}</div>`;
+        ${mode === 'create' ? '<div style="text-align:center"><button type="button" class="skip" id="pinSkip">Ahora no</button></div>' : bio ? `<div style="text-align:center"><button type="button" class="skip bio" id="pinBio">${FP(18)}Usar ${BIO}</button></div>` : ''}</div>`;
       document.body.appendChild(d);
       const dots = d.querySelector('#pinD');
       const paint = () => { d.querySelector('#pinT').textContent = T[step][0]; d.querySelector('#pinS').textContent = T[step][1]; dots.querySelectorAll('i').forEach((x, i) => x.classList.toggle('on', i < code.length)); };
+      const say = t => { const s = d.querySelector('#pinS'); if (s) s.textContent = t; };
       const bad = () => { dots.classList.remove('bad'); void dots.offsetWidth; dots.classList.add('bad'); try { navigator.vibrate && navigator.vibrate(60); } catch {} };
-      const done = () => { d.remove(); removeEventListener('keydown', kb); resolve(); };
+      const done = () => { d.remove(); removeEventListener('keydown', kb); removeEventListener('focus', onF); seen(); resolve(); };
+      /* después de entrar con el código: ofrece la huella una vez, si el dispositivo la tiene */
+      async function offer() {
+        removeEventListener('keydown', kb);
+        let ok = false; try { ok = !bioGet() && !localStorage.getItem(NK) && await bioAvail(); } catch {}
+        if (!ok) return done();
+        d.classList.add('offer');
+        d.innerHTML = `<div class="ptop"><span class="fpb">${FP(54)}</span><h1>¿Entrar con ${BIOT}?</h1><p id="pinS" aria-live="polite">Así no tendrás que teclear el código. El ${IOS || /Android/.test(ua) ? 'móvil' : 'dispositivo'} te pedirá guardar una llave de acceso para esta app: acéptala. La app nunca ve tu huella ni tu cara, lo comprueba el propio ${IOS || /Android/.test(ua) ? 'móvil' : 'dispositivo'}. Tu código sigue valiendo.</p></div>
+          <div class="pbtn"><button type="button" class="pri" id="bioYes">Activar ${BIO}</button><button type="button" class="skip" id="bioNo">Ahora no</button></div>`;
+        d.querySelector('#bioYes').onclick = ev => { const b = ev.currentTarget; b.disabled = true;
+          bioSetup().then(() => done()).catch(() => { b.disabled = false; b.textContent = 'Probar otra vez'; say('No se activó. Puedes probar otra vez, o hacerlo más tarde en Más → Entrar con ' + BIO + '.'); }); };
+        d.querySelector('#bioNo').onclick = () => { try { localStorage.setItem(NK, '1'); } catch {} done(); };
+      }
+      async function tryBio(manual) {
+        if (busy || !bio || !d.isConnected) return; busy = true;
+        try { if (await bioCheck()) return done(); if (manual) say('No se ha podido comprobar. Prueba otra vez o usa tu código.'); }
+        catch (e) { if (manual && e && e.name !== 'NotAllowedError' && e.name !== 'AbortError') say('Aquí no se puede usar ' + BIOT + '. Usa tu código.'); }
+        finally { busy = false; }
+      }
+      function onF() { removeEventListener('focus', onF); setTimeout(() => tryBio(false), 250); }
       async function full() {
-        if (step === 'unlock') { if (await hash(code) === localStorage.getItem(PK)) return done(); code = ''; bad(); paint(); return; }
+        if (step === 'unlock') { if (await hash(code) === localStorage.getItem(PK)) return offer(); code = ''; bad(); paint(); return; }
         if (step === 'create') { first = code; code = ''; step = 'confirm'; paint(); return; }
-        if (code === first) { localStorage.setItem(PK, await hash(code)); return done(); }
+        if (code === first) { localStorage.setItem(PK, await hash(code)); return offer(); }
         code = ''; first = null; step = 'create'; bad(); paint();
       }
       const press = n => { if (n === 'del') code = code.slice(0, -1); else if (code.length < 4) code += n; paint(); if (code.length === 4) setTimeout(full, 120); };
       const kb = e => { if (/^[0-9]$/.test(e.key)) press(e.key); else if (e.key === 'Backspace') press('del'); };
       addEventListener('keydown', kb);
-      d.addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) press(b.dataset.n); });
+      d.addEventListener('click', e => { if (e.target.closest('#pinBio')) return tryBio(true); const b = e.target.closest('[data-n]'); if (b) press(b.dataset.n); });
       const sk = d.querySelector('#pinSkip'); if (sk) sk.onclick = () => { localStorage.setItem(PK, 'none'); done(); };
       paint();
+      /* la huella se pide sola al abrir; si el navegador no lo deja sin un toque, queda el botón */
+      if (bio) { if (document.visibilityState === 'visible' && document.hasFocus()) setTimeout(() => tryBio(false), 300); else addEventListener('focus', onF); }
     });
   }
   async function gate() {
-    const p = localStorage.getItem(PK);
-    if (!p) await pinScreen('create'); else if (p !== 'none') await pinScreen('unlock');
+    const p = localStorage.getItem(PK), ago = Date.now() - (+localStorage.getItem(SK) || 0);
+    if (!p) await pinScreen('create');
+    else if (p !== 'none') { if (ago >= 0 && ago < getWait()) seen(); else await pinScreen('unlock'); }
     let hiddenAt = 0;
+    const locked = () => !!document.getElementById('amsPin'), hasPin = () => { const x = localStorage.getItem(PK); return !!x && x !== 'none'; };
     document.addEventListener('visibilitychange', () => {
-      const p2 = localStorage.getItem(PK); if (!p2 || p2 === 'none' || document.getElementById('amsPin')) return;
-      if (document.visibilityState === 'hidden') hiddenAt = Date.now(); else if (hiddenAt && Date.now() - hiddenAt > LOCK_MS) pinScreen('unlock');
+      if (!hasPin() || locked()) return;
+      /* el aviso de la huella del sistema puede ocultar la página un momento: eso no cuenta como salir */
+      if (AUTH || Date.now() < authEnd) { hiddenAt = 0; return; }
+      if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); seen(); }
+      else { if (hiddenAt && Date.now() - hiddenAt > getWait()) pinScreen('unlock'); hiddenAt = 0; }
     });
+    addEventListener('pagehide', () => { if (hasPin() && !locked()) seen(); });
+    setInterval(() => { if (hasPin() && !locked() && document.visibilityState === 'visible') seen(); }, 30000);
     const lo = document.getElementById('logout');
-    if (lo) { lo.hidden = false; lo.textContent = 'Bloquear'; lo.onclick = () => { const p3 = localStorage.getItem(PK); if (p3 && p3 !== 'none') pinScreen('unlock'); else pinScreen('create'); }; }
+    if (lo) { lo.hidden = false; lo.textContent = 'Bloquear'; lo.onclick = () => { if (locked()) return; if (hasPin()) { try { localStorage.setItem(SK, '0'); } catch {} pinScreen('unlock'); } else pinScreen('create'); }; }
     window.AMS_MODE_LABEL = 'Guardado en este dispositivo';
   }
+  window.AMS_LOCK = Object.freeze({
+    label: BIO, labelT: BIOT, waits: WAITS,
+    has: () => { const x = localStorage.getItem(PK); return !!x && x !== 'none'; },
+    bio: () => !!bioGet(), avail: bioAvail, availNow: () => bioAvNow,
+    setup: bioSetup, off: () => { try { localStorage.removeItem(BK); } catch {} },
+    wait: getWait, setWait: ms => { if (WAITS.includes(ms)) try { localStorage.setItem(WK, String(ms)); } catch {} }
+  });
 
   /* App instalable y sin conexión */
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
