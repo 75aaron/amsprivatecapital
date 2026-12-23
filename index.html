@@ -1420,7 +1420,7 @@ function hist(){const BK=bInfo().k,k=[S.trades,S.flows,S.navs,S.marks,today(),EO
   // precio de cada día: cierre real del día (o el último hábil), precio en vivo hoy y, si no hay historial, la estimación de antes
   const T=today(),ISO={},iso=t=>ISO[t]??(ISO[t]=isinOf(t)||'');
   const lvp=t=>{const l=LIVE_ON&&LV[t],m=S.marks[t];if(l&&l.px>0&&(!m||!m.updatedAt||l.f>=m.updatedAt))return l.px;return m&&m.date===T?num(m.price)*(num(m.fx)||1):null};
-  const price=(t,ds,x)=>{if(ds===T){const l=lvp(t);if(l)return [l,1]}const i=iso(t);if(i){const v=eodAt(i,ds);if(v!=null)return [v,1];const a=ancAt(i,ds);if(a)return [a,1]}return [pxo(t,x),0]};
+  const price=(t,ds,x)=>{if(ds===T){const l=lvp(t);if(l)return [l,1]}const i=iso(t);if(i){const v=eodAt(i,ds);if(v!=null&&pxFit(t,v,x))return [v,1];const a=ancAt(i,ds);if(a&&pxFit(t,a,x))return [a,1]}return [pxo(t,x),0]};
   const bOK=eodHas(BK),bT=bInfo().t,e0=OB[bT]?OB[bT][0][0]:null;
   const d=pd(first);d.setDate(d.getDate()-1);out.push({date:ymd(d),nav:0,mv:0,cash:0,iflow:0,origin:true,x:1,b:bOK?eodAt(BK,ymd(d)):null});d.setDate(d.getDate()+1);
   const q={},end=pd(T);let cash=0,ti=0,fi=0;
@@ -1440,9 +1440,12 @@ function perf(nowNav,mode){
    pts.sort((a,b)=>a.date.localeCompare(b.date));
    const z=pts[pts.length-1];if(z.date===today()&&!z.official)Object.assign(z,{nav:z.nav,e:z.nav,live:true,est:false,bench:benchNow()??z.bench});
    // la estimación pasa por cada cierre oficial y por el valor de hoy: se reparte la diferencia entre anclas
-   const A=inv?[]:pts.filter(p=>p.official||p.origin||p.live).map(p=>[pd(p.date).getTime(),p.live?nowNav-p.e:p.official&&p.e!=null?p.nav-p.e:0]);
+   // si la diferencia es grande (más de la mitad del valor), los datos de ese día no cuadran y no se reparte: inventaría valores imposibles
+   const A=inv?[]:pts.filter(p=>p.official||p.origin||p.live).map(p=>{const v=p.live?nowNav:p.nav,r=p.live?v-p.e:p.official&&p.e!=null?v-p.e:0;return [pd(p.date).getTime(),Math.abs(r)>Math.max(Math.abs(v),Math.abs(p.e||0),1)*.5?0:r]});
    if(A.length>1){let j=0;pts.forEach(p=>{if(!p.est)return;const x=pd(p.date).getTime();while(j<A.length-2&&A[j+1][0]<x)j++;const [x0,r0]=A[j],[x1,r1]=A[j+1];p.nav+=x1>x0?r0+(r1-r0)*Math.min(1,Math.max(0,(x-x0)/(x1-x0))):r0})}
    if(z.live)z.nav=nowNav;
+   // una cuenta de valores no puede valer menos de cero: si un día sale así, le faltan datos y no se dibuja
+   pts=pts.filter((p,i)=>!i||p.official||p.live||p.origin||p.nav>=-1);
    const inc=INC();if(inc&&pts.length>1&&inc>pts[0].date){const k=pts.findIndex(p=>p.date>=inc);if(k>0){pts=pts.slice(k-1);pts[0]={...pts[0],origin:true,est:false,F:0,official:false,live:false};cut=true}}
   }else{
    pts=S.navs.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(x=>({date:x.date,nav:num(x.nav),bench:num(x.bench)||null,official:true}));
@@ -1454,7 +1457,7 @@ function perf(nowNav,mode){
   let idx=100,peak=100,mdd=0,b0=null,bi=null,fi=0,cf=0;const rows=[];
   pts.forEach((p,i)=>{let F=0;if(inv)F=i?p.F||0:0;else while(fi<fl.length&&fl[fi].date<=p.date)F+=ext(fl[fi++]);if(cut&&!i)F=0;cf+=F;
     const prev=i?pts[i-1]:null;let r=null,br=null;
-    if(prev){const base=prev.nav+F;r=base>0?(p.nav-prev.nav-F)/base:0;idx*=1+r;if(p.bench&&prev.bench)br=p.bench/prev.bench-1}
+    if(prev){const base=prev.nav+F;r=base>=1?(p.nav-prev.nav-F)/base:0;idx*=1+r;if(p.bench&&prev.bench)br=p.bench/prev.bench-1}
     if(p.bench&&b0===null){b0=p.bench;bi=idx}
     peak=Math.max(peak,idx);mdd=Math.min(mdd,idx/peak-1);
     rows.push({...p,flow:F,cf,r,br,idx,bidx:p.bench&&b0?p.bench/b0*bi:null});
@@ -2464,11 +2467,18 @@ function obsAll(){const BK=bInfo().k,bT=bInfo().t,k=[S.trades,S.navs,S.marks,EOD
  S.trades.filter(t=>!t.void&&t.date).forEach(t=>add(t.ticker,t.date,num(t.price)*(num(t.fx)||1)));
  S.navs.forEach(n=>Object.entries(n.px||{}).forEach(([t,v])=>add(t,n.date,num(v))));
  Object.entries(S.marks).forEach(([t,m])=>{Object.entries(m.h||{}).forEach(([d,v])=>add(t,d,num(v)));add(t,m.date||today(),num(m.price)*(num(m.fx)||1))});
+ const arr=m=>[...m.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([d,x])=>[pd(d).getTime(),x]),own={};for(const [t,m] of Object.entries(ob))own[t]=arr(m);
+ const fit=(t,d,v)=>pxFitO(own[t],num(v),pd(d).getTime());
  const tk=new Set([...Object.keys(ob),bT]);
- for(const t of tk){const i=t===bT?BK:isinOf(t),o=i&&EOD[i];if(!o)continue;Object.entries(o.a||{}).forEach(([d,v])=>add(t,d,num(v)));Object.entries(o.h||{}).forEach(([d,v])=>add(t,d,num(v),1));
-  if(o.d&&!(o.none))Object.entries(o.d).forEach(([d,v])=>add(t,d,num(v)))}
- const v={};for(const [t,m] of Object.entries(ob))v[t]=[...m.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([d,x])=>[pd(d).getTime(),x]);
- OBC={k,v};return v}
+ for(const t of tk){const i=t===bT?BK:isinOf(t),o=i&&EOD[i];if(!o)continue;Object.entries(o.a||{}).forEach(([d,v])=>fit(t,d,v)&&add(t,d,num(v)));Object.entries(o.h||{}).forEach(([d,v])=>fit(t,d,v)&&add(t,d,num(v),1));
+  if(o.d&&!(o.none))Object.entries(o.d).forEach(([d,v])=>fit(t,d,v)&&add(t,d,num(v)))}
+ const v={};for(const [t,m] of Object.entries(ob))v[t]=arr(m);
+ OBC={k,v,own};return v}
+/* un precio de fuera (cierre diario o de referencia) solo vale si encaja con tus propios precios de ese activo: los de tus operaciones,
+   tus precios guardados y tus cierres. Si viene en otra unidad o es de otro producto (6 veces más o menos), se descarta y se usa tu precio. */
+const PXF=6;
+function pxFitO(o,v,x){if(!(v>0))return false;if(!o||!o.length)return true;const r=pxoA(o,x);return !(r>0)||(v<r*PXF&&v>r/PXF)}
+function pxFit(t,v,x){obsAll();return pxFitO(OBC.own[t],v,x)}
 function pxoA(o,x){if(!o||!o.length)return 0;if(x<=o[0][0])return o[0][1];const z=o[o.length-1];if(x>=z[0])return z[1];let i=1;while(o[i][0]<x)i++;const [x0,v0]=o[i-1],[x1,v1]=o[i];return v0+(v1-v0)*(x-x0)/(x1-x0)}
 /* valor del índice un día: cierre diario, cierre de referencia o, entre dos precios conocidos, una estimación */
 function bAt(ds){const B=bInfo(),T=today();if(ds===T){const n=benchNow();if(n)return n}const v=eodAt(B.k,ds);if(v)return v;const a=ancAt(B.k,ds);if(a)return a;
@@ -2747,7 +2757,7 @@ function incD0(){const i=INC();if(!i)return '';const d=pd(i);d.setDate(d.getDate
 function incH0(){const i=INC();return i?hist().filter(h=>h.date<i).pop()||null:null}
 Object.defineProperty(RL,'all',{get:()=>INC()?'Desde el '+fdate(INC()):'Desde el inicio',enumerable:true,configurable:true});
 /* precio en euros de un activo un día: cierre real, si no el último precio anotado y si no el de tu última operación */
-function pxOn(t,ds){const i=isinOf(t),v=i?eodAt(i,ds)||ancAt(i,ds):null;if(v)return v;{const o=obsAll()[t],x=pd(ds).getTime();if(o&&o.length&&x>=o[0][0]){const w=pxoA(o,x);if(w>0)return w}}const m=S.marks[t];if(m&&m.h){const k=Object.keys(m.h).filter(d=>d<=ds).sort().pop();if(k&&num(m.h[k])>0)return num(m.h[k])}
+function pxOn(t,ds){const i=isinOf(t),x0=pd(ds).getTime(),v=i?[eodAt(i,ds),ancAt(i,ds)].find(y=>y&&pxFit(t,y,x0)):null;if(v)return v;{const o=obsAll()[t],x=pd(ds).getTime();if(o&&o.length&&x>=o[0][0]){const w=pxoA(o,x);if(w>0)return w}}const m=S.marks[t];if(m&&m.h){const k=Object.keys(m.h).filter(d=>d<=ds).sort().pop();if(k&&num(m.h[k])>0)return num(m.h[k])}
  const x=S.trades.filter(y=>!y.void&&y.ticker===t&&y.date<=ds).sort((a,b)=>a.date.localeCompare(b.date)).pop();return x?num(x.price)*(num(x.fx)||1):null}
 /* resultado de una posición desde el inicio del fondo: lo que valía ese día cuenta como si la compraras entonces */
 function sinceInc(p){const inc=INC(),d0=incD0();if(!inc)return {total:p.total,base:p.cost||0};const tr=S.trades.filter(t=>!t.void&&t.ticker===p.ticker);
