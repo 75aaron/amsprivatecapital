@@ -489,26 +489,17 @@ label .chips{margin-top:2px}
  #feeB .li .ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}#feeB .li b{display:block;font-weight:600}#feeB .li small{display:block;color:var(--mu);font-size:12.5px}}
 
 /* balance y efectivo por invertir */
-.cashc{background:var(--sf2);border-radius:20px;padding:16px 16px 6px;margin:22px 0 4px}
+.cashc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--sf2);border-radius:20px;padding:14px 16px;margin:22px 0 4px}
+.ccm{display:block;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:0;cursor:pointer;min-width:0}
+.ccm small.ok{color:var(--up)}.ccm small.bad{color:var(--warn)}.ccm small+small{margin-top:2px}
+.ccsw{display:grid;justify-items:center;gap:6px;border:0;background:none;color:var(--mu);font:500 12px Inter;cursor:pointer;padding:6px 0 6px 6px;min-width:76px;text-align:center}
+.ccsw small{font-size:12px;line-height:1.2;max-width:84px}
 .cashc .k{font:500 14px Inter;color:var(--mu)}
 .cca{display:block;font:700 28px/1.1 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;margin:4px 0 2px;font-variant-numeric:tabular-nums}
 .cashc small{display:block;color:var(--mu);font-size:13px;line-height:1.35}
-.ccb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.ccb .btn{min-height:46px;border-radius:99px;justify-content:center;font:600 15px Inter}
-.ccb .btn:not(.p){background:var(--bg);color:var(--ink);border:0}
-.ccb svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2}
-.ccr{display:flex;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;width:100%;border:0;background:none;color:var(--mu);font:500 13px Inter;padding:12px 0 8px;margin-top:6px;border-top:1px solid var(--ln);cursor:pointer;text-align:left}
-.ccr b{color:var(--ink);font-weight:650;font-variant-numeric:tabular-nums}
-.ccr .ok{color:var(--up)}.ccr .bad{color:var(--warn)}
 .cashc.dk{margin:0 0 20px;border-radius:14px}
 .hlow>*{margin:0!important}
 .cashc.dk .cca{font-size:26px}
-.cmnow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;background:var(--sf2);border-radius:14px;padding:12px 14px;color:var(--mu);font:500 14px Inter}
-.cmnow b{color:var(--ink);font:700 18px 'Inter Tight',Inter,sans-serif;font-variant-numeric:tabular-nums}
-#cmAmt{font:700 24px 'Inter Tight',Inter,sans-serif!important;min-height:56px}
-.cmafter{margin:4px 0 0;color:var(--mu);font-size:14px;line-height:1.45;min-height:1.45em}.cmafter b{color:var(--ink)}
-#fCm{display:grid;gap:12px}
-#fCm .btns .btn{flex:1;min-height:52px;justify-content:center;font-size:16px}
 @media(max-width:820px){.trh.hb{padding-top:14px}.trh.hb .k{font-size:15px}.trh.hb .mbig{font-size:52px;margin:6px 0 10px}.trchart.hb{margin-top:26px}}
 
 /* perfil (todas las pantallas) */
@@ -1226,7 +1217,6 @@ dialog.pad{display:none}
 <dialog class="dr" id="dView"><div class="drh"><div><h2 id="vTitle"></h2><p id="vSub"></p></div><div class="btns"><button class="btn sm" id="vEdit" type="button">Editar</button><button class="btn gh sm" data-close type="button">Cerrar</button></div></div><div class="memo" id="vBody"></div></dialog>
 
 <dialog class="dr sheet" id="dFee"><div class="drh"><div><h2>Comisiones e intereses</h2><p>Cuánto, cuándo y en qué operación. No cuentan en tu rentabilidad.</p></div><button class="btn gh sm" data-close type="button">Cerrar</button></div><div class="memo" id="feeB"></div></dialog>
-<dialog class="dr" id="dCm"><div class="drh"><div><h2 id="cmT">Añadir efectivo</h2><p id="cmP"></p></div><button class="btn gh sm" data-close type="button">Cerrar</button></div><form id="fCm" class="memo" novalidate><div class="cmnow">Por invertir ahora<b id="cmNow"></b></div><label>Importe (€)<input id="cmAmt" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="0,00"></label><label>Fecha<input id="cmDate" type="date"></label><label>Nota (opcional)<input id="cmNote" maxlength="80" placeholder="Por ejemplo: transferencia de la nómina"></label><p class="cmafter" id="cmAfter" aria-live="polite"></p><div class="btns"><button class="btn p" type="submit" id="cmGo">Añadir</button></div></form></dialog>
 <dialog class="dr" id="dFlow"><div class="drh"><div><h2>Movimiento de capital</h2><p>Aportaciones y retiradas no cuentan como rentabilidad.</p></div><button class="btn gh sm" data-close type="button">Cerrar</button></div>
 <form id="fFlow" method="dialog">
 <label>Tipo<select id="fType"><option value="deposit">Aportación de capital</option><option value="withdrawal">Retirada de capital</option><option value="dividend">Dividendo</option><option value="interest">Intereses</option><option value="fee">Comisión o custodia</option><option value="tax">Impuesto o retención</option></select></label>
@@ -1638,7 +1628,7 @@ const kpi=(k,v,c='',sub='')=>`<div class="card s3 kp">${KIC[k]&&IC[KIC[k]]?`<i c
 const rangeSeg=()=>`<div class="seg" role="group" aria-label="Periodo">${[['1m','1M'],['3m','3M'],['ytd','Año'],['all','Todo']].map(([k,t])=>`<button data-range="${k}" class="${S.range===k?'on':''}" type="button">${t}</button>`).join('')}</div>`;
 function hello(){const h=new Date().getHours();return h<13?'Buenos días':h<21?'Buenas tardes':'Buenas noches'}
 
-V.resumen=()=>{const e=engine(),pf=perf(e.mv,'inv'),s=S.settings;
+V.resumen=()=>{const e=engine(),wc=withCash(),pi=perf(e.mv,'inv'),pf=wc?perf(e.nav):pi,s=S.settings;
  const books=['Core','Satélite','Riesgo'].map(b=>[b,e.open.filter(p=>p.book===b).reduce((t,p)=>t+p.mv,0),BOOKC[b]]).concat([['Liquidez',Math.max(0,e.cash),BOOKC.Liquidez]]);
  const lastNav=S.navs.map(n=>n.date).sort().pop();const since=lastNav?days(lastNav,today()):null;
  const lastLetter=S.letters.map(l=>l.date).sort().pop();
@@ -1654,8 +1644,8 @@ V.resumen=()=>{const e=engine(),pf=perf(e.mv,'inv'),s=S.settings;
  const ideas=S.memos.filter(m=>m.status==='watch'),po=pend();
  return `<div class="ph"><div><h1>${hello()}</h1><p>${esc(s.name||'AMS Private Capital')} · valoración a ${fdate(today())} · referencia ${esc(s.bench||'MSCI World (EUNL)')}</p></div><div class="btns"><button class="btn" data-act="prices">Precios</button><button class="btn" data-act="flow">${IC.cash}Capital</button><button class="btn" data-act="nav">${IC.flag}Cerrar periodo</button><button class="btn p" data-act="trade">${IC.plus}Operación</button></div></div>
  <div class="grid">
- <div class="card hero s8"><div class="hd"><div><div class="k">Balance · lo invertido</div><div class="big">${EUR(e.mv)}</div>${liveLine()}
-  <div class="btns" style="margin-top:10px">${(()=>{const i=INC(),pl=chg(pf.rows.filter(r=>r.idx!=null)).pl;return `<span class="pill ${pf.tot>=0?'g':'r'}">${P(pf.tot)} ${i?'desde el '+fdate(i):'desde inicio'}</span><span class="pill ${pl>=0?'g':'r'}">${pl>=0?'+':''}${EUR(pl)} de resultado</span>`})()}${(pi=>pi.alpha!=null?`<span class="pill ${pi.alpha>=0?'g':'r'}" title="Lo invertido frente al ${esc(bName())}, sin contar el efectivo">${(pi.alpha<0?'−':'+')+E(Math.abs(pi.alpha*100),2)} pts frente al ${esc(bName())}</span>`:'')(pf)}</div></div>${rangeSeg()}</div>
+ <div class="card hero s8"><div class="hd"><div><div class="k">${wc?'Balance · con efectivo':'Balance · lo invertido'}</div><div class="big">${EUR(wc?e.nav:e.mv)}</div>${liveLine()}
+  <div class="btns" style="margin-top:10px">${(()=>{const i=INC(),pl=chg(pf.rows.filter(r=>r.idx!=null)).pl;return `<span class="pill ${pf.tot>=0?'g':'r'}">${P(pf.tot)} ${i?'desde el '+fdate(i):'desde inicio'}</span><span class="pill ${pl>=0?'g':'r'}">${pl>=0?'+':''}${EUR(pl)} de resultado</span>`})()}${(pa=>pa.alpha!=null?`<span class="pill ${pa.alpha>=0?'g':'r'}" title="Lo invertido frente al ${esc(bName())}, sin contar el efectivo">${(pa.alpha<0?'−':'+')+E(Math.abs(pa.alpha*100),2)} pts frente al ${esc(bName())}</span>`:'')(pi)}</div></div>${rangeSeg()}</div>
   ${area('chHero',pf.rows,true)}
   <div class="k vzhl"><span><b style="color:#ffffff">━</b> Tu cartera</span><span><b style="color:#5d687b">╍</b> ${esc(bName())}</span><button type="button" class="vzbb dk" data-act="bench">Cambiar índice<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
  <div class="card s4">${S.trades.length||S.flows.length?cashCard(e,true):''}<div class="hd"><div><h2>Distribución</h2><p>Por libro de inversión, con el efectivo</p></div></div>
@@ -1814,8 +1804,8 @@ const trRange=()=>`<div class="trr" role="group" aria-label="Periodo">${[['1w','
 const CAL='<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',UPD='<svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>';
 function fresh(){if(S.trades.length||S.flows.length||S.loaded.size<COLS.length||window.AMS_CLOUD)return '';
  return `<div class="fresh"><i>${IC.phone}</i><div><b>${STANDALONE?'Esta app empieza vacía':'Aún no hay datos en este dispositivo'}</b><p>${STANDALONE?'En iPhone, la app de la pantalla de inicio guarda sus datos aparte de Safari. Trae aquí tu historial:':'Trae tu historial en un paso:'} importa el archivo de Trade Republic o restaura tu copia de seguridad.</p><div class="fb"><button type="button" class="btn p" data-act="trimport">${IC.imp}Importar</button><button type="button" class="btn" data-act="import">${IC.up}Restaurar copia</button></div></div></div>`}
-MV.resumen=()=>{const e=engine(),pf=perf(e.mv,'inv'),pts=inRange(pf.rows),ch=chg(pts),nx=pend()[0],ck=checksOf(e),ok=ck.filter(c=>c[0]).length,un=e.open.reduce((s,p)=>s+p.unreal,0),F=fresh(),hm=heatmap(e,true);
- return `<section class="trh hb"><div class="k">Balance</div><div class="mbig" id="heroV">${EUR(e.mv)}</div>
+MV.resumen=()=>{const e=engine(),wc=withCash(),pi=perf(e.mv,'inv'),pf=wc?perf(e.nav):pi,pts=inRange(pf.rows),ch=chg(pts),nx=pend()[0],ck=checksOf(e),ok=ck.filter(c=>c[0]).length,un=e.open.reduce((s,p)=>s+p.unreal,0),F=fresh(),hm=heatmap(e,true);
+ return `<section class="trh hb"><div class="k">${wc?'Balance · con efectivo':'Balance'}</div><div class="mbig" id="heroV">${EUR(wc?e.nav:e.mv)}</div>
  <div class="trc ${C(ch.pl)}" id="heroC">${TRI(ch.pl)}${EUR(Math.abs(ch.pl))} (${E(Math.abs(ch.pc*100))} %)<span>${RL[S.range]||''}</span></div>${liveLine()}</section>
  ${F||`<div class="trchart hb">${area('chM',pf.rows,false,250,true,true)}</div>${pts.length>=2?trRange()+(pts.some(r=>r.bidx!=null)?benchLegend(true):''):''}`}
  ${S.trades.length||S.flows.length?cashCard(e):''}
@@ -1826,7 +1816,7 @@ MV.resumen=()=>{const e=engine(),pf=perf(e.mv,'inv'),pts=inRange(pf.rows),ch=chg
  ${nx?`<div class="msec"><h2>Siguiente orden</h2><a href="#plan">Plan</a></div>${nextCard(nx)}`:''}
  <div class="msec"><h2>Inversiones</h2><a href="#cartera">Ver todo</a></div>${posList(e.open.slice(0,6),e)}
  <div class="msec"><h2>Rendimiento</h2><a href="#rendimiento">Detalle</a></div>
- <div class="tiles">${tile(IC.trend,'Rentabilidad',P(pf.tot),C(pf.tot),'De lo invertido, sin comisiones')}${tile(IC.target,'Frente al '+esc(bName()),pf.alpha==null?'—':(pf.alpha<0?'−':'+')+E(Math.abs(pf.alpha*100),2)+' pts',C(pf.alpha),'Lo invertido, sin el efectivo')}${tile(IC.down,'Máxima caída',P(pf.mdd),pf.mdd<0?'dn':'')}${tile(IC.pct,'Latente',(un<0?'−':'+')+EUR(Math.abs(un)),C(un),(e.nav?E(e.mv/e.nav*100,0):0)+' % invertido')}</div>
+ <div class="tiles">${tile(IC.trend,'Rentabilidad',P(pf.tot),C(pf.tot),wc?'Con el efectivo, sin comisiones':'De lo invertido, sin comisiones')}${tile(IC.target,'Frente al '+esc(bName()),pi.alpha==null?'—':(pi.alpha<0?'−':'+')+E(Math.abs(pi.alpha*100),2)+' pts',C(pi.alpha),'Lo invertido, sin el efectivo')}${tile(IC.down,'Máxima caída',P(pf.mdd),pf.mdd<0?'dn':'')}${tile(IC.pct,'Latente',(un<0?'−':'+')+EUR(Math.abs(un)),C(un),(e.nav?E(e.mv/e.nav*100,0):0)+' % invertido')}</div>
  ${(d=>d.fee||d.int?`<div class="list fel"><button type="button" class="li" data-act="fees"><span class="ic">${IC.pct}</span><div><b>Comisiones e intereses</b><small>−${EUR(d.fee)} en comisiones${d.int?' · +'+EUR(d.int)+' de intereses':''} · no cuentan</small></div><div class="r"><b class="chev">›</b></div></button></div>`:'')(feeData())}
  ${S.trades.length?vsCard(e,true):''}
  <div class="msec"><h2>Actividad</h2><a href="#actividad">Ver todo</a></div>${actList(acts().slice(0,4))}
@@ -1904,7 +1894,7 @@ function moreSheet(){const A=window.AMS_ACC,L=[['propuestas','Propuestas',prAll(
  ${sec('Datos')}<div class="list">${row('data-act="trimport"',IC.imp,'Importar de Trade Republic','Operaciones, aportaciones y dividendos')}${row('data-act="cash"',IC.scale,'Cuadrar el efectivo','Compáralo con tu saldo en Trade Republic')}${row('data-act="fees"',IC.pct,'Comisiones e intereses','Cada cobro, cuándo y cuánto pesó')}${row('data-act="backup"',IC.dl,'Copia de seguridad','Descarga todos los datos de esta cuenta')}${row('data-act="import"',IC.up,'Restaurar copia','Añade lo que falte desde un archivo')}</div>
  ${lock?sec('Seguridad')+`<div class="list">${hasPin?lockRows()+row('data-act="lock"',IC.lock,'Bloquear ahora','Pide el código para volver a entrar'):row('data-act="lock"',IC.lock,'Crear código de acceso','Protege esta cuenta con 4 dígitos')}</div>`:''}
  ${sec('App')}<div class="list"><button type="button" class="li" data-act="livetoggle" role="switch" aria-checked="${LIVE_ON}"><span class="ic">${IC.trend}</span><div><b>Precios en vivo</b><small style="white-space:normal">Cada minuto desde LS Exchange, con los cierres reales que trae esa consulta para compararte con el índice. Solo se envía el ISIN, nunca cantidades</small></div><div class="r"><span class="swt ${LIVE_ON?'on':''}"><i></i></span></div></button><div class="li"><span class="ic">${IC.moon}</span><div><b>Apariencia</b></div><div class="seg3" role="group" aria-label="Apariencia">${[['auto','Auto'],['light','Claro'],['dark','Oscuro']].map(([k,t])=>`<button type="button" data-theme-set="${k}" class="${curTheme()===k?'on':''}" aria-pressed="${curTheme()===k}">${t}</button>`).join('')}</div></div>${row('data-act="repair"',IC.wrench,'Reparar la app','Si no carga bien. Tus datos no se tocan')}</div>
- <div class="pfend">${A||window.AMS_CLOUD?`<button type="button" class="pfout" data-act="logout">Cerrar sesión</button><small>${A?'Para volver a entrar eliges la cuenta y pones su código.':'Tus datos siguen en la nube.'}</small>`:''}${A&&!A.main?`<button type="button" class="pfdel" data-act="accdel">Eliminar esta cuenta</button><small>Borra de este dispositivo los datos de «${esc(accNm())}». Haz antes una copia si los quieres guardar.</small>`:''}<small class="pfv">AMS Private Capital · versión 23</small></div>`;
+ <div class="pfend">${A||window.AMS_CLOUD?`<button type="button" class="pfout" data-act="logout">Cerrar sesión</button><small>${A?'Para volver a entrar eliges la cuenta y pones su código.':'Tus datos siguen en la nube.'}</small>`:''}${A&&!A.main?`<button type="button" class="pfdel" data-act="accdel">Eliminar esta cuenta</button><small>Borra de este dispositivo los datos de «${esc(accNm())}». Haz antes una copia si los quieres guardar.</small>`:''}<small class="pfv">AMS Private Capital · versión 24</small></div>`;
  open('dMore')}
 
 Object.assign(TITLE,{plan:'Plan',actividad:'Actividad',propuestas:'Propuestas'});
@@ -1948,7 +1938,7 @@ function tVals(){const fx=num($('tFx').value)||1,px=num($('tPx').value),fee=num(
 function tPrev(){const v=tVals(),buy=v.side==='BUY',e=engine(),p=e.pos.find(x=>x.ticker===v.tk);
  const need=buy?v.gross+v.fee:0,cov=buy&&e.cash<need&&$('tCover').checked?need-Math.max(0,e.cash):0,after=(buy?e.cash-need:e.cash+v.gross-v.fee)+cov;
  const newMv=(p?p.mv:0)+(buy?v.gross:-v.gross),navAfter=e.nav+(buy&&e.cash<need&&$('tCover').checked?need-Math.max(0,e.cash):0)-v.fee,w=navAfter>0?newMv/navAfter:0;
- $('tPrev').innerHTML=`<div>${v.amtMode?'Títulos resultantes':'Importe'}<b>${v.amtMode?E(v.qty,6):EUR(v.gross)}</b></div><div>${buy?'Total cargado':'Neto recibido'}<b>${EUR(buy?v.gross+v.fee:v.gross-v.fee)}</b></div><div>Peso tras la orden<b>${v.gross?E(w*100,1)+' %':'—'}</b></div><div>Liquidez después<b class="${after<0?'dn':''}">${EUR(after)}</b></div>`;
+ $('tPrev').innerHTML=`<div>${v.amtMode?'Títulos resultantes':'Importe'}<b>${v.amtMode?E(v.qty,6):EUR(v.gross)}</b></div><div>${buy?'Total cargado':'Neto recibido'}<b>${EUR(buy?v.gross+v.fee:v.gross-v.fee)}</b></div><div>Peso tras la orden<b>${v.gross?E(w*100,1)+' %':'—'}</b></div><div>Por invertir después<b class="${after<0?'dn':''}">${EUR(after)}</b></div>`;
  const W=[],book=$('tBook').value,lim=num(S.settings.maxPos||15)/100,m=S.memos.find(x=>x.ticker===v.tk);
  if(!buy&&v.tk){if(!p||p.qty<=0)W.push(['bad','No tienes posición abierta en '+v.tk]);else if(v.qty>p.qty+1e-9)W.push(['bad',`Solo tienes ${E(p.qty,6)} títulos de ${v.tk}`]);else W.push(['ok',`Tienes ${E(p.qty,6)} títulos · coste medio ${EUR(p.cost/p.qty)} · resultado de esta venta ${EUR(v.gross-p.cost/p.qty*v.qty)} sin la comisión`])}
  if(buy&&book!=='Core'&&v.gross&&w>lim)W.push(['','Superas el límite por posición del mandato ('+E(lim*100,0)+' %)']);
@@ -2013,7 +2003,8 @@ async function saveTrade(again){const v=tVals();
   if(tOrder)await doneOrder(tOrder,id,now);
   const m=S.memos.find(x=>x.ticker===v.tk);
   if(m&&v.side==='BUY'&&m.status!=='open'){const c={...m};delete c.id;c.status='open';c.updatedAt=now;await put('memos',v.tk,c)}
-  const msg=(v.side==='BUY'?'Compra':'Venta')+' de '+v.tk+' registrada';
+  const cov=v.side==='BUY'&&!$('tCovL').hidden&&$('tCover').checked?need-Math.max(0,e.cash):0,left=r2(v.side==='BUY'?e.cash+cov-need:e.cash+v.gross-v.fee);
+  const msg=(v.side==='BUY'?'Compra':'Venta')+' de '+v.tk+' registrada · te quedan '+EUR(left)+' por invertir';
   if(again&&MOB.matches){$('dTrade').close();openPad('',v.side);toast(msg)}
   else if(again){const side=v.side,date=d.date,book=d.book;openTrade('',side);$('tDate').value=date;$('tBook').value=book;tPrev();toast(msg)}
   else{$('dTrade').close();if(!m||!m.thesis)toast(msg+'. Falta su tesis','Escribir tesis',()=>openMemo(v.tk));else toast(msg)}
@@ -2056,7 +2047,8 @@ function padUpd(){const i=padPx(PAD.t);if(PAD.t&&!i.live)padLive(PAD.t);const v=
  const shown=(ip?Number(ip).toLocaleString('es-ES'):'0')+(dp!=null?','+dp:'');
  $('padV').innerHTML=esc(shown)+`<small>${PAD.mode==='amt'?'€':'títulos'}</small>`;$('padV').style.fontSize=shown.length>9?'42px':shown.length>6?'52px':'';
  $('padS').textContent=!i.eur?'El precio lo indicas en el siguiente paso':PAD.mode==='amt'?`≈ ${E(v/i.eur,4)} títulos a ${EUR(i.eur)}`:`≈ ${EUR(v*i.eur)} a ${EUR(i.eur)}`;
- $('padS2').textContent=PAD.side==='SELL'?(i.p?`Tienes ${E(i.p.qty,4)} títulos · ${EUR(i.p.mv)}`:''):`Efectivo disponible ${EUR(Math.max(0,e.cash))}`;
+ {const g=PAD.mode==='amt'?v:v*(i.eur||0),left=r2(e.cash-g-(g>0?num(S.settings.fee??1):0));
+ $('padS2').textContent=PAD.side==='SELL'?(i.p?`Tienes ${E(i.p.qty,4)} títulos · ${EUR(i.p.mv)}`:''):g>0?(left<-0.005?`Por invertir ${EUR(Math.max(0,e.cash))} · te faltan ${EUR(-left)}`:`Por invertir ${EUR(e.cash)} → te quedarán ${EUR(left)}`):`Por invertir ${EUR(Math.max(0,e.cash))}`}
  $('padGo').disabled=!(v>0)}
 function padKey(k){let s=PAD.s;const dm=PAD.mode==='amt'?2:6;
  if(k==='del')s=s.slice(0,-1);else if(k===','){if(!s.includes(','))s=(s||'0')+','}
@@ -2121,12 +2113,6 @@ $('fMemo').addEventListener('submit',async ev=>{ev.preventDefault();const tk=$('
 $('fFlow').addEventListener('submit',async ev=>{ev.preventDefault();const a=num($('fAmt').value);if(a<=0){toast('Importe no válido');return}
  const d={date:$('fDate').value,type:$('fType').value,amount:a,ticker:$('fTicker').value.trim().toUpperCase(),note:$('fNote').value.trim(),createdAt:new Date().toISOString()};
  try{await put('flows',uid(),d);$('dFlow').close();toast('Movimiento registrado')}catch{}});
-$('fCm').addEventListener('input',cmUpd);
-$('fCm').addEventListener('submit',async ev=>{ev.preventDefault();const w=$('fCm').dataset.k==='withdrawal',a=r2(Math.abs(trN($('cmAmt').value))),e=engine();
- if(!(a>0)){toast('Escribe un importe');$('cmAmt').focus();return}
- if(w&&a>e.cash+0.005){toast('Solo tienes '+EUR(e.cash)+' por invertir');return}
- const b=$('cmGo');b.disabled=true;
- try{await put('flows',uid(),{date:$('cmDate').value||today(),type:w?'withdrawal':'deposit',amount:a,ticker:'',note:$('cmNote').value.trim()||(w?'Retirada de efectivo':'Efectivo añadido'),src:'cash',createdAt:new Date().toISOString()});$('dCm').close();toast((w?'Retirados ':'Añadidos ')+EUR(a)+' · por invertir '+EUR(r2(e.cash+(w?-a:a))))}catch{}finally{b.disabled=false}});
 let markT=null;
 $('fMark').addEventListener('submit',async ev=>{ev.preventDefault();const p=engine().pos.find(x=>x.ticker===markT);
  try{await put('marks',markT,mkMark(markT,num($('kPx').value),num($('kFx').value)||(p?p.fx:1)));$('dMark').close();toast('Precio de '+markT+' actualizado')}catch{}});
@@ -2299,6 +2285,8 @@ function cashRes(){const e=engine(),it=cashItems(),raw=($('cashIn')?.value||'').
  const act=`<div class="cashact"><button type="button" class="btn" data-act="trimport">${IC.imp}Importar de nuevo</button>${dif!=null&&Math.abs(dif)>=0.01?`<button type="button" class="btn" id="cashAdj" data-v="${dif}">Ajustar ${sg(dif)}</button>`:''}</div>${dif!=null&&Math.abs(dif)>=0.01?`<p class="note">El ajuste se anota como aportación o retirada, así no cambia tu rentabilidad. Úsalo solo si no encuentras la causa.</p>`:''}`;
  return top+act+`<div class="imh">Cómo sale el efectivo de la app</div><div class="imk">${Object.keys(CK).filter(k=>Math.abs(sums[k]||0)>=0.005).map(k=>kv(CK[k],sg(sums[k]))).join('')||kv('Sin movimientos','—')}${kv('Efectivo',`<b>${EUR(e.cash)}</b>`)}</div>
  `}
+/* interruptor «Sumar al balance»: el balance es lo invertido; con él encendido, suma también el efectivo */
+const BCK=()=>ACCK('ams:bcash'),withCash=()=>{try{return localStorage.getItem(BCK())==='1'}catch{return false}};
 /* comisiones e intereses: cuánto, cuándo y en qué operación. No cuentan en la rentabilidad */
 function feeData(){const L=[];
  S.trades.filter(t=>!t.void&&t.date).forEach(t=>{const f=num(t.fees),v=num(t.qty)*num(t.price)*(num(t.fx)||1);if(f>0)L.push({date:t.date,k:'fee',t:(t.side==='BUY'?'Compra ':'Venta ')+t.ticker,tk:t.ticker,a:f,base:v})});
@@ -2322,16 +2310,10 @@ function feeSheet(){const d=feeData(),e=engine(),a=perf(e.mv,'inv'),b=perf(e.mv,
  ${d.L.length?Object.entries(g).map(([k,l])=>{const tf=r2(l.filter(x=>x.k==='fee').reduce((s,x)=>s+x.a,0)),ti=r2(l.filter(x=>x.k==='int').reduce((s,x)=>s+x.a,0));return `<div class="mgroup feg"><span>${monthName(k)}</span><span>${tf?'−'+EUR(tf)+' comisiones':''}${tf&&ti?' · ':''}${ti?'+'+EUR(ti)+' intereses':''}</span></div><div class="list">${l.map(x=>`<div class="li">${x.tk&&LOGO[x.tk]?logo(x.tk):`<span class="ic">${x.k==='int'?IC.cash:x.k==='tax'?IC.pct:IC.receipt||IC.doc}</span>`}<div><b>${esc(x.t)}</b><small>${fdate(x.date)}${x.base?' · '+E(x.a/x.base*100,1)+' % de '+EUR(x.base):x.k==='int'?' · no cuentan como rentabilidad':x.k==='tax'?' · cuenta en el resultado':' · no cuenta en la rentabilidad'}</small></div><div class="r"><b class="${x.k==='int'?'up':'dn'}">${sg(x)}${EUR(x.a)}</b></div></div>`).join('')}</div>`}).join(''):'<div class="card empty">No hay comisiones ni intereses anotados.</div>'}`;
  open('dFee')}
 /* efectivo por invertir: va aparte del balance, como en Trade Republic */
-function cashCard(e,desk){const st=jl(ACCK('ams:brk'),{}),bv=st.v?trN(st.v):null,has=bv!=null&&isFinite(bv),dif=has?r2(bv-e.cash):0,ok=has&&Math.abs(dif)<0.01,neg=e.cash<-0.005;
+function cashCard(e,desk){const st=jl(ACCK('ams:brk'),{}),bv=st.v?trN(st.v):null,has=bv!=null&&isFinite(bv),dif=has?r2(bv-e.cash):0,ok=has&&Math.abs(dif)<0.01,neg=e.cash<-0.005,wc=withCash();
  const sub=neg?'Sale negativo: falta alguna aportación':!has?'Compruébalo con Trade Republic':ok?'✓ Cuadra con Trade Republic':`No cuadra: ${dif<0?'−':'+'}${EUR(Math.abs(dif))}`;
- return `<div class="cashc${desk?' dk':''}"><div class="cct"><div><div class="k">Por invertir</div><b class="cca ${neg?'dn':''}">${EUR(e.cash)}</b><small>Efectivo aún sin invertir. No suma al balance.</small></div></div>
- <div class="ccb"><button type="button" class="btn p" data-act="cashin">${IC.plus}Añadir</button><button type="button" class="btn" data-act="cashout"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>Retirar</button></div>
- <button type="button" class="ccr" data-act="cash"><span class="${neg||has&&!ok?'bad':ok?'ok':''}">${sub}</span><span>Total con efectivo <b>${EUR(e.nav)}</b></span></button></div>`}
-function cmOpen(k){const e=engine(),w=k==='withdrawal';$('fCm').reset();$('fCm').dataset.k=k;$('cmT').textContent=w?'Retirar efectivo':'Añadir efectivo';
- $('cmP').textContent=w?'Dinero que sacas de tu cuenta y no vas a invertir. No cambia tu rentabilidad.':'Dinero que pasas a tu cuenta para invertir más adelante. Queda pendiente, sin sumar al balance.';
- $('cmNow').textContent=EUR(e.cash);$('cmDate').value=today();$('cmGo').textContent=w?'Retirar':'Añadir';cmUpd();open('dCm');setTimeout(()=>$('cmAmt').focus(),80)}
-function cmUpd(){const e=engine(),w=$('fCm').dataset.k==='withdrawal',a=Math.abs(trN($('cmAmt').value)),n=r2(e.cash+(w?-a:a));
- $('cmAfter').innerHTML=a>0?`Quedará por invertir <b class="${n<-0.005?'dn':''}">${EUR(n)}</b>${w&&n<-0.005?'<br><span class="dn">No puedes retirar más de lo que tienes por invertir.</span>':''}`:''}
+ return `<div class="cashc${desk?' dk':''}"><button type="button" class="ccm" data-act="cash"><span class="k">Por invertir</span><b class="cca ${neg?'dn':''}">${EUR(e.cash)}</b><small>Se descuenta solo cuando compras</small><small class="${neg||has&&!ok?'bad':ok?'ok':''}">${sub}</small></button>
+ <button type="button" class="ccsw" data-act="bcash" role="switch" aria-checked="${wc}" aria-label="Sumar el efectivo al balance"><span class="swt ${wc?'on':''}"><i></i></span><small>${wc?'Sumado al balance':'Sumar al balance'}</small></button></div>`}
 function cashUpd(){const r=$('cashR');if(r)r.innerHTML=cashRes()}
 function cashOpen(){const st=jl(ACCK('ams:brk'),{});$('cashB').innerHTML=`<label class="cashin">Efectivo en Trade Republic<input id="cashIn" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" value="${esc(st.v||'')}"></label><p class="note" style="margin-top:8px">Es el saldo de tu cuenta de efectivo, en la pantalla principal de Trade Republic.</p><div id="cashR"></div>`;cashUpd();open('dCash')}
 $('dCash').addEventListener('input',ev=>{if(ev.target.id!=='cashIn')return;try{localStorage.setItem(ACCK('ams:brk'),JSON.stringify({v:ev.target.value.trim(),at:today()}))}catch{}clearTimeout(cashUpd.t);cashUpd.t=setTimeout(()=>{cashUpd();render()},250)});
@@ -2346,7 +2328,7 @@ document.addEventListener('submit',async ev=>{if(ev.target.id!=='fSet')return;ev
 function confirmBtn(b,fn){if(b.dataset.sure){fn()}else{b.dataset.sure=1;const t=b.textContent;b.textContent='¿Seguro?';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent=t}},3000)}}
 const ACT={
  fees:()=>feeSheet(),
- cashin:()=>cmOpen('deposit'),cashout:()=>cmOpen('withdrawal'),
+ bcash:()=>{try{localStorage.setItem(BCK(),withCash()?'0':'1')}catch{}render();toast(withCash()?'El efectivo se suma al balance':'El balance es solo lo invertido')},
  trade:t=>MOB.matches?openPad(t,'BUY'):openTrade(t),sell:t=>MOB.matches?openPad(t,'SELL'):openTrade(t,'SELL'),sellpick:()=>MOB.matches?openPad('','SELL'):openTrade('','SELL'),sheet:()=>open('dAct'),more:()=>moreSheet(),pal:()=>palOpen(),pos:t=>posSheet(t),tx:k=>txSheet(k),viewmemo:t=>viewMemo(t),memo:t=>openMemo(t),order:t=>openOrder(t),prices:()=>livePrices(),cash:()=>cashOpen(),live:()=>{if(!LR)liveRefresh(true)},
  livetoggle:()=>{LIVE_ON=!LIVE_ON;try{LIVE_ON?localStorage.removeItem('ams:liveoff'):localStorage.setItem('ams:liveoff','1')}catch{}render();moreSheet();if(LIVE_ON)liveRefresh(true)},
  exec:id=>{const o=S.orders.find(x=>x.id===id);if(o)openTrade(o.ticker,o.side,{amt:num(o.amount),why:'Orden planificada'+(o.note?': '+o.note:''),orderId:id})},
