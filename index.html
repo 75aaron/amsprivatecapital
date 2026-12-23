@@ -31,7 +31,7 @@ function repair(){var p=[];try{if(navigator.serviceWorker&&navigator.serviceWork
 function show(){if(shown)return;shown=true;var d=document.createElement('div');d.id='amsRescue';d.setAttribute('role','alertdialog');
  d.style.cssText='position:fixed;inset:0;z-index:99;background:#000;color:#fff;font:16px/1.45 -apple-system,system-ui,sans-serif;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));overflow:auto';
  var e=errs.length?'<div style="background:#161617;border-radius:14px;padding:12px 14px;font:13px/1.45 ui-monospace,Menlo,monospace;color:#ff8a80;word-break:break-word">'+errs.slice(0,6).map(function(m){return String(m).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}).join('<br>')+'</div>':'';
- d.innerHTML='<svg width="64" height="64" style="color:#fff;display:block" viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="32" cy="32" r="30.2" stroke-width="1.5"/><circle cx="32" cy="32" r="27" stroke-width=".7"/><circle cx="32" cy="32" r="23.6" stroke-width=".9" stroke-dasharray=".9 2.05"/><path d="M32 5.2v7.4M32 51.4v7.4" stroke-width="1"/><path d="M20.4 43.6V24.4M43.6 43.6V24.4" stroke-width="3.1"/><path d="M20.4 24.4L32 40.2l11.6-15.8" stroke-width="1.6" stroke-linejoin="miter"/><path d="M17.2 43.6h6.4M40.4 43.6h6.4M17.6 24.4h4.4M42 24.4h4.4" stroke-width="1.3"/><path d="M32 22.2v25.6" stroke-width=".9"/><g fill="currentColor" stroke="none"><path d="M32 13.6l1.15 2.6 2.8.25-2.12 1.85.64 2.75L32 19.6l-2.47 1.45.64-2.75-2.12-1.85 2.8-.25z"/><circle cx="32" cy="47.2" r="1"/></g></svg><h1 style="font:700 26px/1.15 system-ui;margin:0">La app no ha terminado de cargar</h1><p style="margin:0;color:#a1a1a6">Tus datos siguen guardados en este dispositivo. Pulsa <b style="color:#fff">Reintentar</b>. Si vuelve a pasar, <b style="color:#fff">Reparar</b> borra solo la copia de la app guardada para usar sin conexión y la descarga de nuevo; tus operaciones no se tocan.</p>'+e+'<button type="button" id="rsRetry" style="font:600 17px system-ui;min-height:54px;border-radius:99px;border:0;background:#fff;color:#000">Reintentar</button><button type="button" id="rsFix" style="font:600 17px system-ui;min-height:54px;border-radius:99px;border:0;background:#1c1c1e;color:#fff">Reparar y recargar</button><p style="margin:0;color:#636366;font-size:12px">AMS · versión 18 · '+(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)?'app de inicio':'navegador')+' · '+String(navigator.userAgent).replace(/^.*?\(([^)]*)\).*$/,'$1').slice(0,60)+'</p>';
+ d.innerHTML='<svg width="64" height="64" style="color:#fff;display:block" viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="32" cy="32" r="30.2" stroke-width="1.5"/><circle cx="32" cy="32" r="27" stroke-width=".7"/><circle cx="32" cy="32" r="23.6" stroke-width=".9" stroke-dasharray=".9 2.05"/><path d="M32 5.2v7.4M32 51.4v7.4" stroke-width="1"/><path d="M20.4 43.6V24.4M43.6 43.6V24.4" stroke-width="3.1"/><path d="M20.4 24.4L32 40.2l11.6-15.8" stroke-width="1.6" stroke-linejoin="miter"/><path d="M17.2 43.6h6.4M40.4 43.6h6.4M17.6 24.4h4.4M42 24.4h4.4" stroke-width="1.3"/><path d="M32 22.2v25.6" stroke-width=".9"/><g fill="currentColor" stroke="none"><path d="M32 13.6l1.15 2.6 2.8.25-2.12 1.85.64 2.75L32 19.6l-2.47 1.45.64-2.75-2.12-1.85 2.8-.25z"/><circle cx="32" cy="47.2" r="1"/></g></svg><h1 style="font:700 26px/1.15 system-ui;margin:0">La app no ha terminado de cargar</h1><p style="margin:0;color:#a1a1a6">Tus datos siguen guardados en este dispositivo. Pulsa <b style="color:#fff">Reintentar</b>. Si vuelve a pasar, <b style="color:#fff">Reparar</b> borra solo la copia de la app guardada para usar sin conexión y la descarga de nuevo; tus operaciones no se tocan.</p>'+e+'<button type="button" id="rsRetry" style="font:600 17px system-ui;min-height:54px;border-radius:99px;border:0;background:#fff;color:#000">Reintentar</button><button type="button" id="rsFix" style="font:600 17px system-ui;min-height:54px;border-radius:99px;border:0;background:#1c1c1e;color:#fff">Reparar y recargar</button><p style="margin:0;color:#636366;font-size:12px">AMS · versión 19 · '+(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)?'app de inicio':'navegador')+' · '+String(navigator.userAgent).replace(/^.*?\(([^)]*)\).*$/,'$1').slice(0,60)+'</p>';
  (document.body||D).appendChild(d);d.querySelector('#rsRetry').onclick=function(){location.reload()};d.querySelector('#rsFix').onclick=function(){this.textContent='Reparando…';repair()}}
 window.AMS_RESCUE=show;window.AMS_REPAIR=repair;
 try{var th=localStorage.getItem('ams:theme');if(th==='light'||th==='dark')D.setAttribute('data-theme',th)}catch(x){}
@@ -912,6 +912,19 @@ dialog.pad{display:none}
 .vzsh{display:flex;justify-content:space-between;gap:8px 16px;align-items:center;margin-top:12px;padding:12px 14px;background:var(--sf2);border-radius:14px;font-size:14px;flex-wrap:wrap}
 .vzsh>b{white-space:nowrap}
 .vzbq{display:flex;align-items:center;gap:12px;margin:2px 0 12px;padding:10px 12px;background:var(--sf2);border-radius:14px}
+#moreB .li.lw{grid-template-columns:44px minmax(0,1fr)}#moreB .li.lw .seg3{display:inline-flex;flex-wrap:wrap;margin-top:9px}
+.outh{display:flex;align-items:center;gap:12px;margin:4px 0 12px}.outh b{display:block;font:700 17px 'Inter Tight',Inter,sans-serif}.outh small{display:block;color:var(--mu);font-size:12.5px}
+.outw{display:grid;gap:6px;font:600 13px Inter,sans-serif;color:var(--mu);margin:16px 0 4px}
+#outS .li small,#outB .li small,#outB .li b{white-space:normal}
+.outn{color:var(--mu);font-size:14px;line-height:1.45;margin:12px 0}
+@media(min-width:821px){#dOut .list,#dInc .list{background:var(--sf);border:1px solid var(--ln);border-radius:14px;overflow:hidden}
+ #dOut .li,#dInc .li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border:0;border-bottom:1px solid var(--ln);width:100%;background:none;text-align:left;color:inherit;font:inherit}
+ #dOut button.li,#dInc button.li{cursor:pointer}#dOut button.li:hover,#dInc button.li:hover{background:var(--sf2)}
+ #dOut .li:last-child,#dInc .li:last-child{border-bottom:0}
+ #dOut .li .ic,#dInc .li .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--sf2)}
+ #dOut .li .ic svg,#dInc .li .ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+ #dOut .li b,#dInc .li b{display:block;font-weight:600}#dOut .li small,#dInc .li small{display:block;color:var(--mu);font-size:12.5px}
+ #dOut .li .r,#dInc .li .r{text-align:right}}
 .vzbq>div:nth-child(2){flex:1;min-width:0}.vzbq b{display:block;font-size:14px}.vzbq small{display:block;color:var(--mu);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vzbq small i.on{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gg,#21c26b);margin-right:5px;vertical-align:1px}
 .vzbqn{text-align:right;flex:none}.vzbqn b{font-size:16px}
@@ -1256,7 +1269,7 @@ function setTheme(t){try{t==='auto'?localStorage.removeItem('ams:theme'):localSt
  t==='auto'?document.documentElement.removeAttribute('data-theme'):document.documentElement.setAttribute('data-theme',t)}
 const curTheme=()=>document.documentElement.getAttribute('data-theme')||'auto';
 
-const S={settings:{},trades:[],flows:[],memos:[],marks:{},navs:[],letters:[],orders:[],loaded:new Set(),range:'all',q:'',showVoid:true};
+const S={settings:{},trades:[],flows:[],outT:[],outF:[],memos:[],marks:{},navs:[],letters:[],orders:[],loaded:new Set(),range:'all',q:'',showVoid:true};
 let db=null,dl=null;
 const COLS=['trades','flows','memos','marks','navs','letters','orders','settings'];
 
@@ -1769,7 +1782,7 @@ function posSheet(t){const e=engine(),p=e.pos.find(x=>x.ticker===t),m=S.memos.fi
  const val=[num(m?.bear),num(m?.base),num(m?.bull)];const vr=val[0]&&val[2]&&px&&val[2]>val[0]?Math.max(0,Math.min(100,(px-val[0])/(val[2]-val[0])*100)):null;
  $('psB').innerHTML=(held?`<div class="pshero"><div class="k">Tu posición</div><div class="mbig">${EUR(p.mv)}</div><div class="trc ${C(p.unreal)}">${TRI(p.unreal)}${EUR(Math.abs(p.unreal))} (${E(Math.abs(p.cost?p.unreal/p.cost*100:0))} %)<span>Desde la compra</span></div></div>
  <div class="kvl"><div><span>Títulos</span><b>${E(p.qty,4)}</b></div><div><span>Precio medio de compra</span><b>${EUR(p.cost/p.qty)}</b></div>${p.live?`<div><span>Cotización · ${esc(p.live.src)} · ${hm(p.live.at)}</span><b>${E(p.px)} ${esc(p.ccy)}</b></div>${p.live.pct!=null?`<div><span>Hoy</span><b class="${C(p.live.pct)}">${P(p.live.pct)}</b></div>`:''}`:`<div><span>Último precio · ${p.markDate?fdate(p.markDate):'de compra'}</span><b>${E(p.px)} ${esc(p.ccy)}</b></div>`}<div><span>Peso en la cartera</span><b>${E(p.w*100,1)} %</b></div><div><span>Realizado + dividendos</span><b class="${C(p.realized+p.divs)}">${EUR(p.realized+p.divs)}</b></div></div>`:(px?`<div class="pshero"><div class="k">Último precio</div><div class="mbig">${E(px)}</div></div>`:''))+
- `<div class="pslinks">${held?`<button class="btn" data-act="mark" data-t="${esc(t)}">${UPD}Precio</button>`:''}<button class="btn" data-act="order" data-t="${esc(t)}">${CAL}Planificar</button></div>`+
+ `<div class="pslinks">${held?`<button class="btn" data-act="mark" data-t="${esc(t)}">${UPD}Precio</button>`:''}<button class="btn" data-act="order" data-t="${esc(t)}">${CAL}Planificar</button>${!held&&tr.some(x=>!x.void)?`<button class="btn" data-act="outsheet" data-t="t:${esc(t)}">${IC.outx}Quitar del fondo</button>`:''}</div>`+
  (m?`<div><h3>Tesis</h3><p>${esc(m.thesis||'Sin tesis escrita.')}</p></div>${m.entry?`<div><h3>Condición de entrada</h3><p>${esc(m.entry)}</p></div>`:''}${m.exit?`<div><h3>Condición de salida</h3><p>${esc(m.exit)}</p></div>`:''}
   ${vr!=null?`<div><h3>Valoración (${esc(m.vccy||'')})</h3><div style="position:relative;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--dn),var(--warn),var(--up));margin:14px 0 8px"><i style="position:absolute;left:${vr}%;top:-5px;width:4px;height:18px;border-radius:2px;background:var(--ink);transform:translateX(-50%)"></i></div><div style="display:flex;justify-content:space-between;font-size:12.5px" class="mu"><span>Pesimista ${E(val[0])}</span><span>Base ${E(val[1])}</span><span>Optimista ${E(val[2])}</span></div></div>`:''}
   <div class="btns"><button class="btn" data-act="viewmemo" data-t="${esc(t)}">Ver tesis completa</button><button class="btn gh" data-act="memo" data-t="${esc(t)}">Editar</button></div>`:`<div class="btns"><button class="btn" data-act="memo" data-t="${esc(t)}">Escribir tesis</button></div>`)+
@@ -1788,8 +1801,8 @@ function moreSheet(){const L=[['propuestas','Propuestas',prAll().length?'Tu prop
  const row=(attrs,ic,t,d)=>`<button type="button" class="li" ${attrs}><span class="ic">${ic}</span><div><b>${t}</b><small>${d}</small></div><div class="r"><b class="chev">›</b></div></button>`;
  const lock=$('logout')&&!$('logout').hidden&&!window.AMS_CLOUD;let hasPin=false;try{const p=localStorage.getItem('ams:v1:_pin');hasPin=!!p&&p!=='none'}catch{}
  $('moreS').textContent=(S.settings.name||'AMS Private Capital')+' · '+$('sync').textContent;$('moreB').innerHTML=`<div class="mgrid">${L.map(([h,t,d,ic])=>`<a href="#${h}" data-close-sheet><span class="ic">${ic}</span><b>${t}</b><small>${d}</small></a>`).join('')}</div>
- <div class="msec"><h2>Datos</h2></div><div class="list">${row('data-act="trimport"',IC.imp,'Importar de Trade Republic','Operaciones, aportaciones y dividendos')}${row('data-act="cash"',IC.scale,'Cuadrar el efectivo','Compáralo con tu saldo en Trade Republic')}${row('data-act="backup"',IC.dl,'Copia de seguridad','Descarga todos tus datos en un archivo')}${row('data-act="import"',IC.up,'Restaurar copia','Añade lo que falte desde un archivo')}</div>
- <div class="msec"><h2>App</h2></div><div class="list"><button type="button" class="li" data-act="livetoggle" role="switch" aria-checked="${LIVE_ON}"><span class="ic">${IC.trend}</span><div><b>Precios en vivo</b><small style="white-space:normal">Cada minuto desde LS Exchange, con los cierres reales que trae esa consulta para compararte con el índice. Solo se envía el ISIN, nunca cantidades</small></div><div class="r"><span class="swt ${LIVE_ON?'on':''}"><i></i></span></div></button><div class="li"><span class="ic">${IC.moon}</span><div><b>Apariencia</b></div><div class="seg3" role="group" aria-label="Apariencia">${[['auto','Auto'],['light','Claro'],['dark','Oscuro']].map(([k,t])=>`<button type="button" data-theme-set="${k}" class="${curTheme()===k?'on':''}" aria-pressed="${curTheme()===k}">${t}</button>`).join('')}</div></div>${lock?(hasPin?row('data-act="lock"',IC.lock,'Bloquear ahora','Pide el código para volver a entrar'):row('data-act="lock"',IC.lock,'Crear código de acceso','Protege la app con 4 dígitos')):''}${row('data-act="repair"',IC.wrench,'Reparar la app','Si no carga bien. Tus datos no se tocan')}</div>`;
+ <div class="msec"><h2>Datos</h2></div><div class="list">${row('data-act="trimport"',IC.imp,'Importar de Trade Republic','Operaciones, aportaciones y dividendos')}${row('data-act="cash"',IC.scale,'Cuadrar el efectivo','Compáralo con tu saldo en Trade Republic')}${row('data-act="outsheet"',IC.outx,'Quitar del fondo','Operaciones que no siguieron el criterio del fondo')}${row('data-act="backup"',IC.dl,'Copia de seguridad','Descarga todos tus datos en un archivo')}${row('data-act="import"',IC.up,'Restaurar copia','Añade lo que falte desde un archivo')}</div>
+ <div class="msec"><h2>App</h2></div><div class="list"><button type="button" class="li" data-act="livetoggle" role="switch" aria-checked="${LIVE_ON}"><span class="ic">${IC.trend}</span><div><b>Precios en vivo</b><small style="white-space:normal">Cada minuto desde LS Exchange, con los cierres reales que trae esa consulta para compararte con el índice. Solo se envía el ISIN, nunca cantidades</small></div><div class="r"><span class="swt ${LIVE_ON?'on':''}"><i></i></span></div></button><div class="li"><span class="ic">${IC.moon}</span><div><b>Apariencia</b></div><div class="seg3" role="group" aria-label="Apariencia">${[['auto','Auto'],['light','Claro'],['dark','Oscuro']].map(([k,t])=>`<button type="button" data-theme-set="${k}" class="${curTheme()===k?'on':''}" aria-pressed="${curTheme()===k}">${t}</button>`).join('')}</div></div>${lock?(hasPin?row('data-act="lock"',IC.lock,'Bloquear ahora','Pide el código para volver a entrar')+lockRows():row('data-act="lock"',IC.lock,'Crear código de acceso','Protege la app con 4 dígitos')):''}${row('data-act="repair"',IC.wrench,'Reparar la app','Si no carga bien. Tus datos no se tocan')}</div>`;
  open('dMore')}
 
 Object.assign(TITLE,{plan:'Plan',actividad:'Actividad',propuestas:'Propuestas'});
@@ -2019,7 +2032,7 @@ $('fLetter').addEventListener('submit',async ev=>{ev.preventDefault();if(!$('lTe
  try{await put('letters',uid(),{period:$('lPer').value.trim(),date:$('lDate').value||today(),text:$('lText').value.trim(),createdAt:new Date().toISOString()});$('dLetter').close();toast('Carta guardada')}catch{}});
 $('fImport').addEventListener('submit',async ev=>{ev.preventDefault();const f=$('iFile').files[0];if(!f)return;
  try{const j=JSON.parse(await f.text());let n=0;const ok=id=>/^[A-Za-z0-9_.~:@+-]+$/.test(id);
-  for(const c of ['trades','flows','memos','navs','letters','orders'])for(const r of (j[c]||[])){const id=String(r.id||'');if(!ok(id)||S[c].some(x=>x.id===id))continue;const d={...r};delete d.id;await put(c,id,d);n++}
+  for(const c of ['trades','flows','memos','navs','letters','orders'])for(const r of (j[c]||[])){const id=String(r.id||'');if(!ok(id)||[...S[c],...(c==='trades'?S.outT:c==='flows'?S.outF:[])].some(x=>x.id===id))continue;const d={...r};delete d.id;await put(c,id,d);n++}
   for(const [k,v] of Object.entries(j.marks||{}))if(!S.marks[k]&&ok(k)){const d={...v};delete d.id;await put('marks',k,d);n++}
   $('dImport').close();toast(n+' registros restaurados')}catch{toast('Archivo no válido')}});
 /* ---------- importar de Trade Republic (CSV oficial "Exportar transacciones") ---------- */
@@ -2058,8 +2071,8 @@ function trPlan(txt){
  const rows=csvRows(txt);if(rows.length<2)throw new Error('vacio');
  const h=rows[0].map(x=>x.trim().toLowerCase()),ix=k=>h.indexOf(k);
  if(ix('category')<0||ix('type')<0||ix('amount')<0||(ix('date')<0&&ix('datetime')<0))throw new Error('formato');
- const seen=new Set();[...S.trades,...S.flows].forEach(x=>(x.ext||[]).forEach(e=>seen.add(e)));
- const P={trades:[],flows:[],old:0,unsup:[],sec:{},from:'',to:'',rows:0,other:0},cards={};
+ const seen=new Set();[...S.trades,...S.flows,...S.outT,...S.outF].forEach(x=>(x.ext||[]).forEach(e=>seen.add(e)));
+ const P={trades:[],flows:[],old:0,out:0,unsup:[],sec:{},from:'',to:'',rows:0,other:0},cards={};
  const taken=(tk,sym)=>Object.values(P.sec).some(x=>x.tk===tk)||(KNOWN[tk]&&ISIN[sym]!==tk)||S.trades.some(t=>t.ticker===tk&&t.isin&&t.isin!==sym);
  const sec=(sym,nm,ac)=>{if(P.sec[sym])return P.sec[sym];let [tk,g]=trGuess(sym,nm||sym,ac);if(g){const b=tk;for(let i=2;taken(tk,sym);i++)tk=b+i}return P.sec[sym]={isin:sym,name:nm||sym,ac,tk,guess:g}};
  for(const r of rows.slice(1)){const G=k=>{const i=ix(k);return i<0?'':String(r[i]??'').trim()};
@@ -2068,6 +2081,7 @@ function trPlan(txt){
   const sym=G('symbol').toUpperCase(),nm=G('name'),ac=G('asset_class').toUpperCase(),ccy=(G('currency')||'EUR').toUpperCase();
   const id='tr:'+(G('transaction_id')||'h'+fnv([d,cat,ty,sym,sh,amt,fee,tax].join('|')));
   if(seen.has(id)){P.old++;continue}seen.add(id);
+  if(outSkip(d,sym,nm,ty)){P.out++;continue}
   if(!P.from||d<P.from)P.from=d;if(!P.to||d>P.to)P.to=d;
   const at=dt&&!isNaN(new Date(dt))?new Date(dt).toISOString():d+'T12:00:00.000Z',base={src:'tr',ext:[id],createdAt:at,date:d};
   const F=(type,a,note,s)=>{if(Math.abs(a)>=0.005)P.flows.push({...base,type,amount:r2(a),sym:s||'',note})};
@@ -2117,7 +2131,7 @@ function trShow(){const P=TRX.plan,B=trBuild(P),e=trSim(B),n=B.trades.length+B.f
   ...B.flows.map(f=>({d:f.date,c:f.createdAt,tk:f.ticker,k:'cash',t:FT[f.type]+(f.ticker?' '+f.ticker:''),s:f.note,v:(['withdrawal','fee','tax'].includes(f.type)?-1:1)*f.amount}))].sort((a,b)=>(b.d+b.c).localeCompare(a.d+a.c));
  const secs=Object.values(P.sec).sort((a,b)=>a.tk.localeCompare(b.tk)),M=60;
  const kv=(a,b)=>`<div><span>${a}</span><b>${b}</b></div>`;
- $('trBody').innerHTML=`<div class="imk">${kv('Periodo del archivo',P.from?fdate(P.from)+' – '+fdate(P.to):'—')}${kv('Compras',B.trades.filter(x=>x.side==='BUY').length)}${kv('Ventas',B.trades.filter(x=>x.side==='SELL').length)}${kv('Aportaciones y retiradas',cnt(['deposit','withdrawal']))}${kv('Dividendos, intereses y bonificaciones',cnt(['dividend','interest']))}${kv('Comisiones e impuestos',cnt(['fee','tax']))}${P.old+B.dup?kv('Ya registrados (se omiten)',P.old+B.dup):''}${B.rep.length?kv('Anotadas a mano que se corrigen',B.rep.length):''}</div>
+ $('trBody').innerHTML=`<div class="imk">${kv('Periodo del archivo',P.from?fdate(P.from)+' – '+fdate(P.to):'—')}${kv('Compras',B.trades.filter(x=>x.side==='BUY').length)}${kv('Ventas',B.trades.filter(x=>x.side==='SELL').length)}${kv('Aportaciones y retiradas',cnt(['deposit','withdrawal']))}${kv('Dividendos, intereses y bonificaciones',cnt(['dividend','interest']))}${kv('Comisiones e impuestos',cnt(['fee','tax']))}${P.old+B.dup?kv('Ya registrados (se omiten)',P.old+B.dup):''}${P.out?kv('Quitadas del fondo (se omiten)',P.out):''}${B.rep.length?kv('Anotadas a mano que se corrigen',B.rep.length):''}</div>
  ${B.rep.length?(()=>{const n=B.rep.length,d=B.rep.reduce((a,r)=>a+r.d,0);return `<div class="warn">${n>1?n+' operaciones que anotaste a mano están':'Una operación que anotaste a mano está'} también en el archivo, con otro importe o comisión. Se ${n>1?'anulan':'anula'} y ${n>1?'se guardan las':'se guarda la'} de Trade Republic, con tu motivo. Efecto en el efectivo: ${d<0?'−':'+'}${EUR(Math.abs(d))}.</div>`})():''}
  ${secs.length?`<div class="imh">Activos · revisa el ticker con el que quieres verlos</div><div class="list">${secs.map(s=>`<div class="li">${logo(s.tk)}<div><b>${esc(trMeta(s.tk,s).name)}</b><small>${esc(s.isin)}${s.guess?' · ticker sugerido':''}</small></div><input class="imt" data-isin="${esc(s.isin)}" value="${esc(s.tk)}" maxlength="12" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Ticker de ${esc(s.name)}"></div>`).join('')}</div>`:''}
  <div class="imh">Así quedará tu cartera</div><div class="imk">${kv('Patrimonio',EUR(e.nav))}${kv('Invertido',EUR(e.mv))}${kv('Efectivo',EUR(e.cash))}${kv('Posiciones abiertas',e.open.length)}</div>
@@ -2206,12 +2220,13 @@ const ACT={
  repair:()=>{if(confirm('Se volverá a descargar la app. Tus operaciones y ajustes se quedan en este dispositivo. ¿Continuar?'))window.AMS_REPAIR?.()},
  csv:()=>{const h=['fecha','lado','ticker','nombre','titulos','precio','divisa','tipo_cambio','comisiones_eur','importe_eur','libro','clase','sector','region','broker','motivo','sellada','anulada','motivo_anulacion'];const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
   save('AMS_operaciones_'+today()+'.csv','\ufeff'+[h.join(';'),...S.trades.slice().sort((x,y)=>x.date.localeCompare(y.date)).map(x=>[x.date,x.side,x.ticker,x.name,x.qty,x.price,x.ccy,x.fx,x.fees,num(x.qty)*num(x.price)*(num(x.fx)||1),x.book,x.cls,x.sector,x.region,x.broker,x.reason,x.createdAt,x.void?'si':'no',x.voidReason].map(q).join(';'))].join('\n'))},
- backup:()=>save('AMS_copia_'+today()+'.json',JSON.stringify({exported:new Date().toISOString(),settings:S.settings,trades:S.trades,flows:S.flows,memos:S.memos,marks:S.marks,navs:S.navs,letters:S.letters,orders:S.orders},null,1)),
+ backup:()=>save('AMS_copia_'+today()+'.json',JSON.stringify({exported:new Date().toISOString(),settings:S.settings,trades:[...S.trades,...S.outT],flows:[...S.flows,...S.outF],memos:S.memos,marks:S.marks,navs:S.navs,letters:S.letters,orders:S.orders},null,1)),
  dlrep:()=>{const css=document.querySelector('style').textContent.replace(/@font-face\{[^}]*\}/g,'');save('AMS_informe_'+today()+'.html',`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(S.settings.name||'AMS Private Capital')} · Informe ${today()}</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet"><style>${css}:root{color-scheme:light}body{background:#f4f5f7}main{max-width:1000px}@media print{body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}main{padding:0}}</style></head><body><main>${reportHTML(false).replace(/<span class="logo im" data-t="([^"]*)"><img[^>]*><\/span>/g,(x,t)=>ini(t))}</main></body></html>`)}
 };
 document.addEventListener('click',ev=>{
  const r=ev.target.closest('[data-range]');if(r){S.range=r.dataset.range;render();return}
  const th=ev.target.closest('[data-theme-set]');if(th){setTheme(th.dataset.themeSet);th.parentElement.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b===th);b.setAttribute('aria-pressed',b===th)});render();return}
+ const lw=ev.target.closest('[data-lockwait]');if(lw){window.AMS_LOCK?.setWait(+lw.dataset.lockwait);lw.parentElement.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b===lw);b.setAttribute('aria-pressed',b===lw)});return}
  const pj=ev.target.closest('[data-proj]');if(pj){S.projY=+pj.dataset.proj;render();return}
  const af=ev.target.closest('[data-af]');if(af){S.af=af.dataset.af;render();return}
  const cs=ev.target.closest('[data-close-sheet]');if(cs)cs.closest('dialog')?.close();
@@ -2769,6 +2784,86 @@ addEventListener('keydown',ev=>{if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase(
  if(ev.ctrlKey||ev.metaKey||ev.altKey||document.querySelector('dialog[open]')||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName))return;
  const k=ev.key.toLowerCase();if(k==='n'){ev.preventDefault();openTrade()}else if(k==='p'){ev.preventDefault();openPrices()}else if(k==='o'){ev.preventDefault();openOrder()}});
 
+/* ---------- quitar operaciones del fondo ----------
+   Para lo que no siguió el criterio del fondo. Las operaciones se anulan con su motivo y los movimientos de efectivo se apartan:
+   dejan de contar en la cartera, la rentabilidad, las estadísticas y la actividad. Para que el efectivo siga cuadrando con el
+   bróker, su resultado neto se anota como una retirada (o aportación) fuera del fondo, que no cambia la rentabilidad.
+   No se borra nada y se puede devolver al registro. Al importar de nuevo el archivo del bróker, se omiten. */
+Object.assign(IC,{finger:'<svg viewBox="0 0 24 24"><path d="M6.2 4.9A9 9 0 0 1 18.4 5.6"/><path d="M3.6 9.6a9 9 0 0 1 1.3-2.9"/><path d="M20.1 8.2a9 9 0 0 1 .9 4"/><path d="M5.4 18.6A12 12 0 0 0 6.6 13.2V12a5.4 5.4 0 0 1 9.7-3.3"/><path d="M17.3 11.1a5 5 0 0 1 .1 1v1.3a15 15 0 0 1-.7 4.5"/><path d="M9.4 20.6A14 14 0 0 0 10.2 13.2V12a1.8 1.8 0 0 1 3.6 0v1.2a17 17 0 0 1-1.7 7.6"/><path d="M14.6 21a19 19 0 0 0 .9-3.1"/></svg>',outx:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>'});
+const outNm=x=>incNorm(x).replace(/\s+/g,' ').trim();
+const outCash=x=>x.side?(x.side==='BUY'?-1:1)*num(x.qty)*num(x.price)*(num(x.fx)||1)-num(x.fees):(['withdrawal','fee','tax'].includes(x.type)?-1:1)*num(x.amount);
+const outSg=v=>(v<-0.004?'−':'+')+EUR(Math.abs(v));
+function outSkip(d,sym,nm,ty){return (S.settings.outRules||[]).some(r=>d<=r.until&&((r.isin&&sym&&sym===r.isin)||(r.name&&nm&&!TRT.card.includes(ty)&&outNm(nm).includes(r.name))))}
+function outGroups(){const G={},by={},add=(k,o)=>G[k]||(G[k]={key:k,tk:'',name:'',isin:'',t:[],f:[],...o});
+ S.trades.filter(t=>!t.void).forEach(t=>{const g=add('t:'+t.ticker,{tk:t.ticker,name:t.name||t.ticker});if(t.name)g.name=t.name;if(t.isin)g.isin=t.isin;g.t.push(t)});
+ Object.values(G).forEach(g=>{by[outNm(g.name)]=g;by[outNm(g.tk)]=g});
+ const rest=[];
+ S.flows.forEach(f=>{if(f.src==='adj')return;if(f.ticker&&G['t:'+f.ticker]){G['t:'+f.ticker].f.push(f);return}
+  const m=/^Efectivo · (?:Compra|Venta) (.+)$/.exec(f.note||'');
+  if(m){const k=outNm(m[1]),g=by[k]||add('n:'+k,{name:m[1]});by[k]=g;g.f.push(f);return}
+  if(f.ticker){add('t:'+f.ticker,{tk:f.ticker,name:f.ticker}).f.push(f);return}rest.push(f)});
+ rest.forEach(f=>{const m=/ · (.+)$/.exec(f.note||'');const g=m&&by[outNm(m[1])];if(g&&['dividend','tax','fee','deposit','withdrawal'].includes(f.type))g.f.push(f)});
+ const e=engine();
+ return Object.values(G).filter(g=>g.t.length+g.f.length).map(g=>{const it=[...g.t,...g.f],ds=it.map(x=>x.date).filter(Boolean).sort(),p=g.tk?e.open.find(x=>x.ticker===g.tk):null;
+  return {...g,n:it.length,cash:it.reduce((s,x)=>s+outCash(x),0),first:ds[0]||today(),last:ds[ds.length-1]||today(),pos:p||null}})
+  .sort((a,b)=>(!!a.pos-!!b.pos)||b.last.localeCompare(a.last))}
+function outDone(){const R=new Set(S.trades.map(t=>t.restoredFrom).filter(Boolean)),G={};
+ (S.outT||[]).filter(t=>!R.has(t.id)).forEach(t=>(G[t.voidAt]||(G[t.voidAt]={t:[],f:[]})).t.push(t));
+ (S.outF||[]).forEach(f=>(G[f.out]||(G[f.out]={t:[],f:[]})).f.push(f));
+ return Object.keys(G).sort().reverse().map(k=>{const g=G[k],r=(S.settings.outRules||[]).find(x=>x.at===k),t0=g.t[0];
+  return {at:k,t:g.t,f:g.f,n:g.t.length+g.f.length,tk:t0?.ticker||'',name:r?.label||t0?.name||t0?.ticker||(g.f[0]?.note||'').replace(/^Efectivo · (?:Compra|Venta) /,'')||'Operaciones'}})}
+function outList(q){const Q=outNm(q),A=outGroups(),L=Q?A.filter(g=>outNm(g.name+' '+g.tk+' '+g.isin+' '+g.f.map(f=>f.note||'').join(' ')).includes(Q)):A,D=outDone();
+ const row=g=>`<button type="button" class="li" data-outk="${esc(g.key)}">${g.tk?logo(g.tk):`<span class="ic">${IC.doc}</span>`}<div><b>${esc(g.name)}</b><small>${g.pos?'En cartera':'Sin posición'} · ${g.n} registro${g.n>1?'s':''} · ${g.pos?'vale '+EUR(g.pos.mv):'resultado '+outSg(g.cash)}</small></div><div class="r"><b class="chev">›</b></div></button>`;
+ $('outS').innerHTML=(L.length?`<h3 class="k" style="margin:12px 0 6px">${Q?'Coinciden':'Tus empresas'} · toca la que quieres quitar</h3><div class="list">${L.map(row).join('')}</div>`:`<p class="mu" style="margin:12px 0 0">${Q?`No encuentro «${esc(q)}» en tus operaciones ni en tus movimientos de efectivo. Si no la importaste, no hace falta quitarla.`:'No hay operaciones en el registro.'}</p>`)+
+ (D.length?`<h3 class="k" style="margin:20px 0 6px">Quitadas del fondo</h3><div class="list">${D.map(g=>`<div class="li">${g.tk?logo(g.tk):`<span class="ic">${IC.outx}</span>`}<div><b>${esc(g.name)}</b><small>${g.n} registro${g.n>1?'s':''} · quitadas el ${fdate(g.at.slice(0,10))}</small></div><div class="r"><button type="button" class="btn sm" data-outr="${esc(g.at)}">Devolver</button></div></div>`).join('')}</div><p class="mu" style="margin:8px 0 0;font-size:13px">Si las devuelves, vuelven a contar en la cartera y en la rentabilidad, y se borra su movimiento fuera del fondo.</p>`:'')}
+function outSheet(k){$('outA').hidden=false;$('outB').hidden=true;$('outQ').value='';outList('');open('dOut');if(k)outConfirm(k)}
+function outConfirm(k){const g=outGroups().find(x=>x.key===k);if(!g){toast('No encuentro esas operaciones');return}
+ const kv=(a,b)=>`<div><span>${a}</span><b>${b}</b></div>`,net=r2(g.cash),res=net+(g.pos?g.pos.mv:0),nv=S.navs.filter(n=>n.date>=g.first&&n.date<g.last).map(n=>n.date).sort();
+ const it=[...g.t.map(t=>({d:t.date,c:t.createdAt||'',k:t.side==='BUY'?'buy':'sell',t:(t.side==='BUY'?'Compra':'Venta')+' · '+E(num(t.qty),4)+' tít. a '+EUR(num(t.price)*(num(t.fx)||1)),v:outCash(t)})),
+  ...g.f.map(f=>({d:f.date,c:f.createdAt||'',k:'cash',t:f.note||FT[f.type]||f.type,v:outCash(f)}))].sort((a,b)=>(a.d+a.c).localeCompare(b.d+b.c));
+ $('outB').innerHTML=`<div class="outh">${g.tk?logo(g.tk):`<span class="ic">${IC.doc}</span>`}<div><b>${esc(g.name)}</b><small>${g.first===g.last?fdate(g.first):fdate(g.first)+' – '+fdate(g.last)}${g.isin?' · '+esc(g.isin):''}</small></div></div>
+ <div class="imk">${kv('Registros que se quitan',g.n)}${kv(g.pos?'Resultado hasta hoy':'Resultado que deja de contar',`<span class="${res<-0.004?'dn':'up'}">${outSg(res)}</span>`)}${kv('Tu efectivo','No cambia')}</div>
+ <p class="outn">${Math.abs(net)>=0.005?`Para que el efectivo siga cuadrando con Trade Republic, se anota una ${net<0?'retirada':'aportación'} de ${EUR(Math.abs(net))} fuera del fondo el ${fdate(g.last)}. Es un movimiento de capital, así que no cambia tu rentabilidad. `:''}La cartera, la rentabilidad, las estadísticas y la actividad dejan de contar estas operaciones. Si vuelves a importar el archivo de Trade Republic, se omiten.</p>
+ ${g.pos?`<div class="warn">Todavía tienes ${E(g.pos.qty,4)} títulos, que hoy valen ${EUR(g.pos.mv)}. Salen de la cartera del fondo aunque sigan en Trade Republic, así que tu patrimonio en la app baja esa cantidad.</div>`:''}
+ ${nv.length?`<div class="warn">${nv.length>1?'Tus cierres de periodo del '+nv.map(fdate).join(', ')+' se guardaron':'Tu cierre de periodo del '+fdate(nv[0])+' se guardó'} con estas operaciones dentro y no cambia${nv.length>1?'n':''}.</div>`:''}
+ <h3 class="k" style="margin:16px 0 6px">Lo que se quita</h3><div class="list">${it.map(a=>`<div class="li"><span class="ic" style="color:${a.k==='buy'?'var(--up)':a.k==='sell'?'var(--dn)':'var(--ac)'}">${IC[a.k]}</span><div><b>${esc(a.t)}</b><small>${fdate(a.d)}</small></div><div class="r"><b>${outSg(a.v)}</b></div></div>`).join('')}</div>
+ <label class="outw">Motivo<input id="outWhy" maxlength="140" autocomplete="off" value="Operación de riesgo anterior al fondo, fuera de su criterio"></label>
+ <div class="btns sticky"><button type="button" class="btn gh" id="outBack">Atrás</button><button type="button" class="btn p" id="outGo" data-k="${esc(g.key)}">Quitar del registro</button></div>
+ <p class="mu" style="margin:6px 0 0;font-size:13px">No se borra nada: puedes devolverlas desde Más → Quitar del fondo.</p>`;
+ $('outA').hidden=true;$('outB').hidden=false;$('outB').closest('dialog').scrollTop=0}
+async function outCommit(btn){const g=outGroups().find(x=>x.key===btn.dataset.k);if(!g)return;const why=($('outWhy').value||'').trim()||'No sigue el criterio del fondo',stamp=new Date().toISOString(),all=g.t.length+g.f.length;
+ btn.disabled=true;BULK=true;let n=0;
+ try{for(const t of g.t){const d={...t};delete d.id;d.void=true;d.voidReason='Fuera del fondo: '+why;d.voidAt=stamp;await put('trades',t.id,d);n++}
+  for(const f of g.f){const d={...f};delete d.id;d.out=stamp;d.outWhy=why;await put('flows',f.id,d);n++}
+  const net=r2(g.cash);
+  if(Math.abs(net)>=0.005)await put('flows',uid(),{date:g.last,type:net<0?'withdrawal':'deposit',amount:Math.abs(net),ticker:'',note:'Fuera del fondo · resultado de operaciones quitadas del registro',src:'adj',og:stamp,createdAt:stamp});
+  const st={...S.settings};delete st.id;st.outRules=[...(st.outRules||[]),{at:stamp,label:g.name,name:outNm(g.name),isin:g.isin||'',tk:g.tk||'',until:g.last}];
+  await put('settings','main',st);S.settings={...S.settings,outRules:st.outRules};HC=null;
+  $('dOut').close();toast(`${g.name}: ${n} registro${n>1?'s':''} fuera del fondo`,'Deshacer',()=>outRestore(stamp))}
+ catch{toast(`Se quitaron ${n} de ${all}. Vuelve a intentarlo para el resto`);btn.disabled=false}
+ finally{BULK=false;render()}}
+async function outRestore(at,btn){const R=new Set(S.trades.map(t=>t.restoredFrom).filter(Boolean)),T=(S.outT||[]).filter(t=>t.voidAt===at&&!R.has(t.id)),F=(S.outF||[]).filter(f=>f.out===at),A=S.flows.filter(f=>f.og===at);
+ if(btn)btn.disabled=true;BULK=true;
+ try{for(const t of T){const d={...t};delete d.id;delete d.voidReason;delete d.voidAt;d.void=false;d.restoredFrom=t.id;await put('trades',uid(),d)}
+  for(const f of F){const d={...f};delete d.id;delete d.out;delete d.outWhy;await put('flows',f.id,d)}
+  for(const a of A)await db.collection('flows').doc(a.id).delete();
+  const st={...S.settings};delete st.id;st.outRules=(st.outRules||[]).filter(r=>r.at!==at);await put('settings','main',st);S.settings={...S.settings,outRules:st.outRules};HC=null;
+  toast('Devueltas al registro: vuelven a contar');if($('dOut').open)setTimeout(()=>outList($('outQ').value),120)}
+ catch{toast('No se pudo devolver del todo. Prueba otra vez');if(btn)btn.disabled=false}
+ finally{BULK=false;render()}}
+document.body.insertAdjacentHTML('beforeend','<dialog class="dr sheet" id="dOut"><div class="drh"><div><h2>Quitar del fondo</h2><p class="mu">Para operaciones que no siguieron el criterio del fondo. Dejan de contar en todo, tu efectivo sigue cuadrando con Trade Republic y lo demás queda igual.</p></div><button class="btn gh sm" data-close>Cerrar</button></div><div class="memo"><div id="outA"><label class="incq"><span class="vh">Buscar una empresa</span><input type="search" id="outQ" placeholder="Busca la empresa" autocomplete="off" enterkeyhint="search"></label><div id="outS"></div></div><div id="outB" hidden></div></div></dialog>');
+$('outQ').addEventListener('input',()=>outList($('outQ').value));
+$('dOut').addEventListener('click',ev=>{const k=ev.target.closest('[data-outk]');if(k){outConfirm(k.dataset.outk);return}
+ const r=ev.target.closest('[data-outr]');if(r){confirmBtn(r,()=>outRestore(r.dataset.outr,r));return}
+ const b=ev.target.closest('button');if(!b)return;
+ if(b.id==='outBack'){$('outB').hidden=true;$('outA').hidden=false;outList($('outQ').value)}
+ else if(b.id==='outGo')confirmBtn(b,()=>outCommit(b))});
+function lockRows(){const L=window.AMS_LOCK;if(!L)return '';const on=L.bio(),w=L.wait();
+ return (on||L.availNow()?`<button type="button" class="li" data-act="biotoggle" role="switch" aria-checked="${on}"><span class="ic">${IC.finger}</span><div><b>Entrar con ${esc(L.label)}</b><small style="white-space:normal">${on?'Activado en este dispositivo. Tu código sigue valiendo':'Para no tener que teclear el código'}</small></div><div class="r"><span class="swt ${on?'on':''}"><i></i></span></div></button>`:'')+
+ `<div class="li lw"><span class="ic">${IC.clock}</span><div><b>Volver a pedir el código</b><small style="white-space:normal">Si vuelves a la app antes, entras sin código</small><div class="seg3" role="group" aria-label="Volver a pedir el código">${[[0,'Al salir'],[300000,'5 min'],[3600000,'1 hora'],[86400000,'1 día']].map(([v,t])=>`<button type="button" data-lockwait="${v}" class="${w===v?'on':''}" aria-pressed="${w===v}">${t}</button>`).join('')}</div></div></div>`}
+Object.assign(ACT,{outsheet:k=>outSheet(k),
+ biotoggle:()=>{const L=window.AMS_LOCK;if(!L)return;if(L.bio()){L.off();toast('Ya no se usa '+L.labelT+' para entrar');moreSheet();return}
+  L.setup().then(()=>{toast('Listo: la próxima vez entras con '+L.labelT);moreSheet()}).catch(e=>toast(e&&e.name==='NotAllowedError'?'No se activó. Puedes probar otra vez':'Este navegador no deja usar '+L.labelT+' aquí'))}});
 /* ---------- conexión ---------- */
 render();document.documentElement.setAttribute('data-booted','1');
 addEventListener('ams-update',()=>toast('Hay una versión nueva de la app','Actualizar',()=>location.reload()));
@@ -2784,6 +2879,8 @@ window.AMS_ONERR=m=>toast('Algo ha fallado: '+String(m).slice(0,90),'Reparar',()
    const rows=snap.docs.map(d=>({...d.data(),id:d.id}));
    if(c==='settings')S.settings=rows.find(r=>r.id==='main')||{};
    else if(c==='marks'){S.marks={};rows.forEach(r=>S.marks[r.id]=r)}
+   else if(c==='trades'){const o=r=>r.void&&/^Fuera del fondo/.test(r.voidReason||'');S.outT=rows.filter(o);S.trades=rows.filter(r=>!o(r))}
+   else if(c==='flows'){S.outF=rows.filter(r=>r.out);S.flows=rows.filter(r=>!r.out)}
    else S[c]=rows;
    if(!snap.metadata.fromCache){S.loaded.add(c);if(S.loaded.size===COLS.length){clearTimeout(timer);$('sync').textContent=window.AMS_MODE_LABEL||'Sincronizado';if(!liveRefresh.started){liveRefresh.started=1;setTimeout(()=>liveRefresh(true),300)}}}
    if(!rq)rq=requestAnimationFrame(()=>{rq=0;render()});
